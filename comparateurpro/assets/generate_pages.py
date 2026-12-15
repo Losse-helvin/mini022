@@ -12,6 +12,21 @@ import posixpath
 import shutil
 from pathlib import Path
 
+from business_content import PROFESSION_COPY, PROFESSION_POINTS, SECTOR_POINTS
+from editorial_data import (
+    DEFAULT_EDITORIAL_IMAGE,
+    FAQ_ITEMS,
+    GLOSSARY_ITEMS,
+    GUIDE_CONTENT,
+    IMAGE_BY_ROUTE_PREFIX,
+    INFO_COPY,
+    LEGAL_VALIDATION_ROUTES,
+    METIER_PRODUCT_LINKS,
+    PROFILE_POINTS,
+    QUALIFICATION_POINTS,
+    SERVICE_COPY,
+)
+
 REPO = Path(__file__).resolve().parents[2]
 SITE = Path(__file__).resolve().parents[1]
 INVENTORY = REPO / "urls.csv"
@@ -34,9 +49,17 @@ NAV_LABELS = {
 }
 CTA_ROUTES = {
     "Demander des devis": "/contact/devis",
-    "Envoyer ma demande": "#formulaire",
+    "Envoyer ma demande": "#parcours-demande",
     "Être rappelé": "/contact/rappel",
     "Identifier mes besoins": "/contact/diagnostic-assurances",
+    "Identifier mon besoin": "/contact/diagnostic-assurances",
+    "Découvrir les offres TNS": "/assurances/sante-prevoyance",
+    "Découvrir les solutions": "/assurances/epargne-retraite",
+    "Découvrir le PER individuel": "/assurances/epargne-retraite/per-individuel",
+    "Demander un rendez-vous": "/contact/rappel",
+    "Être mis en relation": "/contact/devis",
+    "Contacter mon assureur": "#contact-assureur",
+    "Contacter Comparateur Pro": "/assistance/nous-contacter",
     "Découvrir les offres": "/assurances",
     "Découvrir les offres adaptées": "/assurances",
     "Trouver des offres adaptées": "/assurances",
@@ -87,6 +110,15 @@ def visitor_copy(page: dict[str, str]) -> str:
     kind = page.get("type_page", "")
     label = page_label(page)
     source = page.get("objectif_contenu", "")
+
+    if route in PROFESSION_COPY:
+        return PROFESSION_COPY[route]
+    if route in GUIDE_CONTENT:
+        return GUIDE_CONTENT[route]["intro"]
+    if route in SERVICE_COPY:
+        return SERVICE_COPY[route]["intro"]
+    if route in INFO_COPY:
+        return INFO_COPY[route]["intro"]
 
     fixed = {
         "/": "Responsabilité, locaux, matériel, protection sociale ou retraite : découvrez les assurances à examiner selon votre activité et votre situation.",
@@ -164,15 +196,19 @@ def visitor_copy(page: dict[str, str]) -> str:
         "/conseils/assurances-obligatoires": "Les assurances à prévoir varient selon votre activité. Consultez les repères par métier et vérifiez les règles applicables à votre situation.",
         "/conseils/prix-assurance-pro": "Le prix d’une assurance professionnelle dépend de votre activité, de vos besoins et des garanties choisies. Les tarifs varient selon les contrats : demandez des devis pour les étudier.",
         "/conseils/rc-pro-ou-multirisque": "Responsabilité civile professionnelle et multirisque répondent à des besoins différents. Faites le point sur votre activité, vos biens et les garanties à examiner.",
+        "/conseils/faq": "Des réponses générales aux questions sur les assurances professionnelles et le fonctionnement du service.",
+        "/conseils/glossaire": "Des définitions simples pour mieux lire les principaux termes d’un contrat d’assurance professionnelle."
     }
     if route in fixed:
         return fixed[route]
     if kind == "Page métier":
-        return f"En tant que {label.lower()}, découvrez les assurances à examiner selon votre activité et les risques associés à votre métier."
-    if kind in {"Page offre / LP de lead", "Page offre / mise en relation"}:
-        return f"Découvrez les critères de choix, les garanties et les exclusions à examiner pour {label.lower()}. Les protections proposées varient selon les contrats."
+        return "Selon votre activité, examinez les responsabilités liées à vos missions, les lieux et le matériel utilisés, puis vérifiez les conditions de chaque contrat."
+    if kind == "Page offre / mise en relation":
+        return f"Pour « {label} », précisez votre situation et les questions que vous souhaitez étudier. Une mise en relation dépend des partenaires disponibles et de leurs critères."
+    if kind == "Page offre / LP de lead":
+        return f"Pour « {label} », examinez le besoin concerné puis comparez les conditions indiquées par chaque assureur. Les garanties et exclusions dépendent du contrat et de votre situation."
     if kind == "Page catégorie / LP de lead":
-        return f"Explorez les protections liées à {label.lower()} et les points à examiner selon votre activité. Les garanties varient selon les contrats."
+        return f"Cette rubrique rassemble les sujets liés à {label.lower()}. Les garanties, les exclusions et l’éligibilité varient selon les contrats et les situations."
     if kind == "Page intention / LP de lead":
         return f"Faites le point sur votre situation et les besoins d’assurance liés à votre activité."
     if kind == "Guide" and not any(term in source.lower() for term in ("lp ", "sea", "seo", "partenaire", "mise en relation", "lead", "formulaire")):
@@ -444,14 +480,22 @@ def cta_target(page: dict[str, str]) -> tuple[str, bool]:
     if route in LP_BY_ROUTE:
         return LP_BY_ROUTE[route], True
     label = page.get("cta_principal", "")
+    if route in {"/assistance/nous-contacter", "/assistance/suivi-demande"} and label == "Contacter Comparateur Pro":
+        return "/informations/fonctionnement", False
     if label in CTA_ROUTES:
         target = CTA_ROUTES[label]
-        if target == "#formulaire":
+        if target == route and page.get("type_page") in {"Page rubrique", "Page univers"}:
+            return route + "#explorer-les-rubriques", False
+        if target.startswith("#"):
+            if route in {"/assistance/qui-contacter-sinistre", "/assistance/attestations-contrats"}:
+                return route + target, False
             if route in {"/contact/devis", "/contact/rappel", "/contact/diagnostic-assurances"}:
-                return route + "#formulaire", False
-            return "/contact/devis#formulaire", False
+                return route + target, False
+            return "/contact/devis" + target, False
         if target == route and route in {"/contact/devis", "/contact/rappel", "/contact/diagnostic-assurances"}:
-            return route + "#formulaire", False
+            return route + "#parcours-demande", False
+        if target == route == "/assistance/nous-contacter":
+            return route + "#service-role", False
         return target, False
     return "/contact/devis", False
 
@@ -459,14 +503,18 @@ def cta_target(page: dict[str, str]) -> tuple[str, bool]:
 def get_related(page: dict[str, str], by_levels: dict[tuple[str, ...], dict[str, str]], pages: list[dict[str, str]]) -> list[dict[str, str]]:
     levels = tuple(page.get(f"niveau_{n}", "") for n in range(1, 5) if page.get(f"niveau_{n}"))
     related: list[dict[str, str]] = []
-    for n in range(len(levels) - 1, 0, -1):
-        parent = by_levels.get(levels[:n])
+    for depth in range(len(levels) - 1, 0, -1):
+        parent = by_levels.get(levels[:depth])
         if parent and parent["url_proposee"] != page["url_proposee"]:
             related.append(parent)
             break
     for other in pages:
+        if other["url_proposee"] == page["url_proposee"]:
+            continue
         other_levels = tuple(other.get(f"niveau_{n}", "") for n in range(1, 5) if other.get(f"niveau_{n}"))
-        if len(other_levels) == len(levels) + 1 and other_levels[:len(levels)] == levels:
+        is_sibling = len(other_levels) == len(levels) and other_levels[:-1] == levels[:-1]
+        is_child = len(other_levels) == len(levels) + 1 and other_levels[:len(levels)] == levels
+        if (is_sibling or is_child) and other not in related:
             related.append(other)
     return related
 
@@ -488,51 +536,346 @@ def render_breadcrumb(page: dict[str, str], by_levels: dict[tuple[str, ...], dic
     return '<nav class="breadcrumbs" aria-label="Fil d’Ariane"><ol>' + ''.join(f'<li>{x}</li>' for x in crumbs) + '</ol></nav>'
 
 
-def render_form_slot(page: dict[str, str]) -> str:
-    route = page["url_proposee"]
-    if route == "/contact/diagnostic-assurances":
-        return '''<section class="form-placeholder" id="formulaire" aria-labelledby="form-heading">
-  <h2 id="form-heading">Faire le point sur mes besoins</h2>
-  <p>Quelques étapes pour préciser votre demande :</p>
-  <ol>
-    <li>Votre activité</li><li>La taille et le statut de votre entreprise</li><li>Vos locaux et vos besoins</li><li>Vos coordonnées et les informations associées à votre demande</li><li>Confirmation</li>
-  </ol>
+def direct_children(page: dict[str, str], pages: list[dict[str, str]]) -> list[dict[str, str]]:
+    levels = tuple(page.get(f"niveau_{n}", "") for n in range(1, 5) if page.get(f"niveau_{n}"))
+    return [
+        other for other in pages
+        if other["url_proposee"] != page["url_proposee"]
+        and len(tuple(other.get(f"niveau_{n}", "") for n in range(1, 5) if other.get(f"niveau_{n}"))) == len(levels) + 1
+        and tuple(other.get(f"niveau_{n}", "") for n in range(1, 5) if other.get(f"niveau_{n}"))[:len(levels)] == levels
+    ]
+
+
+def render_points_section(title: str, intro: str, points: list[str], section_id: str = "") -> str:
+    id_attr = f' id="{esc(section_id)}"' if section_id else ""
+    items = "\n".join(f"      <li>{esc(point)}</li>" for point in points)
+    intro_html = f'  <p class="editorial-lead">{esc(intro)}</p>\n' if intro else ""
+    return f'''<section class="editorial-section"{id_attr}>
+  <h2>{esc(title)}</h2>
+{intro_html}  <ul class="editorial-points">
+{items}
+  </ul>
 </section>'''
-    if route == "/contact/devis":
-        return '''<section class="form-placeholder" id="formulaire" aria-labelledby="form-heading"><h2 id="form-heading">Demander des devis</h2><p>Cette zone accueillera le formulaire de demande. Les informations demandées et l’usage de vos coordonnées seront précisés ici.</p></section>'''
-    if route == "/contact/rappel":
-        return '''<section class="form-placeholder" id="formulaire" aria-labelledby="form-heading"><h2 id="form-heading">Être rappelé</h2><p>Cette zone accueillera les informations nécessaires à votre demande de rappel.</p></section>'''
-    if page.get("type_page") in FORM_TYPES and route not in LP_BY_ROUTE:
-        return '''<section class="form-placeholder" id="formulaire" aria-labelledby="form-heading"><h2 id="form-heading">Préparer votre demande</h2><p>Cette zone accueillera les questions utiles à votre recherche d’assurance.</p></section>'''
+
+
+def render_link_section(title: str, items: list[dict[str, str]], current_route: str, intro: str = "") -> str:
+    unique = []
+    seen = set()
+    for item in items:
+        route = item.get("url_proposee", "")
+        if not route or route == current_route or route in seen:
+            continue
+        seen.add(route)
+        unique.append(item)
+    if not unique:
+        return ""
+    entries = []
+    for item in unique:
+        entries.append(f'''    <li>
+      <h3>{route_anchor(item["url_proposee"], page_label(item), current_route=current_route)}</h3>
+      <p>{esc(visitor_copy(item))}</p>
+    </li>''')
+    intro_html = f'<p class="editorial-lead">{esc(intro)}</p>' if intro else ""
+    section_id = ' id="explorer-les-rubriques"' if title == "Explorer les rubriques" else ""
+    return f'''<section class="editorial-section editorial-directory"{section_id} aria-label="{esc(title)}">
+  <h2>{esc(title)}</h2>
+  {intro_html}
+  <ul class="editorial-link-list">
+{chr(10).join(entries)}
+  </ul>
+</section>'''
+
+
+def get_metier_sector(page: dict[str, str], by_levels: dict[tuple[str, ...], dict[str, str]]) -> str:
+    levels = tuple(page.get(f"niveau_{n}", "") for n in range(1, 5) if page.get(f"niveau_{n}"))
+    for depth in range(len(levels), 0, -1):
+        ancestor = by_levels.get(levels[:depth])
+        if ancestor and ancestor.get("type_page") == "Page secteur" and ancestor["url_proposee"].startswith("/metiers/"):
+            return ancestor["url_proposee"]
     return ""
 
 
-def render_home_discovery(pages: list[dict[str, str]], current_route: str = "/") -> str:
-    routes = [
-        ("/assurances/activite-professionnelle", "Assurances de l’activité professionnelle"),
-        ("/assurances/protection-sociale", "Protection sociale"),
-        ("/assurances/epargne-retraite", "Épargne, retraite et patrimoine"),
+def get_context_links(page: dict[str, str], by_levels: dict[tuple[str, ...], dict[str, str]], pages: list[dict[str, str]]) -> list[dict[str, str]]:
+    routes = []
+    route = page["url_proposee"]
+    sector_route = get_metier_sector(page, by_levels)
+    if sector_route:
+        routes.extend(METIER_PRODUCT_LINKS.get(sector_route, []))
+    profile_links = {
+        "/entreprises/micro-entrepreneurs": ["/assurances/rc-pro", "/assurances/sante-prevoyance", "/assurances/epargne-retraite/per-individuel"],
+        "/entreprises/creation-entreprise": ["/assurances/activite-professionnelle", "/assurances/multirisque-pro/locaux-professionnels", "/contact/diagnostic-assurances"],
+        "/entreprises/tpe-pme": ["/assurances/rc-pro", "/assurances/sante-prevoyance/protection-sociale-collective", "/assurances/multirisque-pro"],
+        "/entreprises/eti-grandes-entreprises": ["/assurances/multirisque-pro", "/assurances/cyber", "/assurances/sante-prevoyance/protection-sociale-collective"],
+    }
+    routes.extend(profile_links.get(route, []))
+    guide_links = {
+        "/assurances/sante-prevoyance/loi-madelin": ["/assurances/sante-prevoyance", "/assurances/epargne-retraite/per-individuel"],
+        "/assurances/epargne-retraite/retraite-dirigeant": ["/assurances/epargne-retraite/per-individuel", "/assurances/epargne-retraite/retraite-collective"],
+        "/conseils/assurances-obligatoires": ["/metiers", "/assurances/activite-professionnelle"],
+        "/conseils/prix-assurance-pro": ["/assurances", "/contact/devis"],
+        "/conseils/rc-pro-ou-multirisque": ["/assurances/rc-pro", "/assurances/multirisque-pro"],
+        "/conseils/prevention-risques": ["/assurances/multirisque-pro", "/assurances/cyber", "/assurances/vehicules-pro"],
+        "/conseils/faq": ["/informations/fonctionnement", "/assistance"],
+        "/conseils/glossaire": ["/assurances", "/informations/fonctionnement"],
+    }
+    routes.extend(guide_links.get(route, []))
+    known = {item["url_proposee"]: item for item in pages}
+    return [known[target] for target in routes if target in known and target != route]
+
+
+def contract_points(page: dict[str, str]) -> list[str]:
+    route = page["url_proposee"]
+    if "/rc-pro" in route:
+        return [
+            "Les activités, missions et prestations effectivement déclarées.",
+            "Les dommages concernés et les limites prévues au contrat.",
+            "Les exclusions, franchises et conditions de mise en jeu de la responsabilité.",
+        ]
+    if "locaux-professionnels" in route or "multirisque-pro" in route:
+        return [
+            "L’usage du local, votre situation de propriétaire ou de locataire et les biens concernés.",
+            "Les équipements, stocks ou marchandises que vous souhaitez faire examiner.",
+            "Les conditions, limites, franchises et exclusions applicables à chaque garantie.",
+        ]
+    if "construction" in route:
+        return [
+            "La nature des travaux, votre rôle et les activités déclarées.",
+            "Les phases du projet et les périodes prévues par le contrat.",
+            "Les conditions d’intervention, limites et exclusions propres à l’offre.",
+        ]
+    if "vehicules-pro" in route:
+        return [
+            "Le type de véhicules, leur usage professionnel et les personnes qui les conduisent.",
+            "Les déplacements, les marchandises transportées et les sites concernés.",
+            "Les garanties, exclusions et franchises prévues pour chaque véhicule ou flotte.",
+        ]
+    if "cyber" in route:
+        return [
+            "Les outils numériques, données et activités essentielles à votre entreprise.",
+            "Les situations visées et les démarches prévues en cas d’incident.",
+            "Les conditions de déclaration, limites et exclusions décrites au contrat.",
+        ]
+    if "sante-prevoyance" in route or "protection-sociale" in route:
+        return [
+            "Votre statut et les personnes concernées par la demande.",
+            "Les besoins de santé ou de prévoyance à examiner, en individuel ou en collectif.",
+            "Les conditions d’adhésion, délais, limites et exclusions indiqués par l’assureur.",
+        ]
+    if "epargne-retraite" in route or "per-individuel" in route:
+        return [
+            "Votre statut, vos objectifs et les contrats déjà détenus.",
+            "Les frais, règles de versement et modalités de sortie indiqués dans les documents.",
+            "Les conséquences fiscales, à vérifier au regard des règles en vigueur et de votre situation.",
+        ]
+    if "protection-juridique" in route:
+        return [
+            "Les domaines d’intervention et les démarches prévues par le contrat.",
+            "Les plafonds éventuels, frais, délais et choix du conseil.",
+            "Les litiges exclus et les conditions applicables à un dossier déjà engagé.",
+        ]
+    return [
+        "Votre activité, les situations et les personnes concernées.",
+        "Le périmètre prévu, les limites et les franchises éventuelles.",
+        "Les exclusions et conditions indiquées dans les documents contractuels.",
     ]
-    by_route = {page["url_proposee"]: page for page in pages}
-    entries = []
-    for route, label in routes:
-        page = by_route[route]
-        entries.append(f'''    <li>
-      <h3>{route_anchor(route, label, current_route=current_route)}</h3>
-      <p>{esc(visitor_copy(page))}</p>
-    </li>''')
-    return f'''<section class="home-univers" id="univers" aria-labelledby="univers-heading">
-  <div class="home-univers-intro">
-    <p class="section-note">Les grands sujets</p>
-    <h2 id="univers-heading">Vos responsabilités. Vos locaux. Vos équipes.</h2>
-    <p>Explorez les assurances professionnelles selon les besoins de votre activité et les projets de votre entreprise.</p>
-  </div>
-  <nav class="home-univers-nav" aria-label="Explorer les assurances professionnelles">
-    <ul>
-{chr(10).join(entries)}
-    </ul>
-  </nav>
+
+
+def render_guide(page: dict[str, str], current_route: str) -> str:
+    route = page["url_proposee"]
+    if route == "/conseils/faq":
+        entries = "\n".join(f"    <dt>{esc(question)}</dt><dd>{esc(answer)}</dd>" for question, answer in FAQ_ITEMS)
+        return f'''<section class="editorial-section editorial-faq">
+  <h2>Questions fréquentes</h2>
+  <dl class="editorial-definitions">{entries}
+  </dl>
 </section>'''
+    if route == "/conseils/glossaire":
+        entries = "\n".join(f"    <dt>{esc(term)}</dt><dd>{esc(definition)}</dd>" for term, definition in GLOSSARY_ITEMS)
+        return f'''<section class="editorial-section editorial-faq">
+  <h2>Quelques termes à connaître</h2>
+  <p class="editorial-lead">Ces définitions sont générales. Le sens précis d’un terme dépend des documents contractuels.</p>
+  <dl class="editorial-definitions">{entries}
+  </dl>
+</section>'''
+    guide = GUIDE_CONTENT.get(route)
+    if not guide:
+        return render_points_section("Repères pour avancer", visitor_copy(page), [
+            "Définir votre activité et le besoin concerné.",
+            "Vérifier les conditions indiquées par l’assureur avant de comparer des propositions.",
+            "Consulter les informations officielles lorsque votre démarche dépend d’une règle juridique ou fiscale.",
+        ])
+    points = render_points_section(guide["heading"], "", guide["points"])
+    note = f'<aside class="editorial-note">{esc(guide["note"])}</aside>' if guide.get("note") else ""
+    source = guide.get("source")
+    if source:
+        source_link = f'<p class="editorial-source">Source officielle : <a href="{esc(source[1])}" target="_blank" rel="noopener noreferrer">{esc(source[0])}</a>. Vérifiez le texte en vigueur.</p>'
+    else:
+        source_link = ""
+    return points + note + source_link
+
+
+def render_conversion_content(page: dict[str, str], pages: list[dict[str, str]]) -> str:
+    route = page["url_proposee"]
+    if route == "/contact/devis":
+        routes = [
+            "/assurances/sante-prevoyance",
+            "/assurances/sante-prevoyance/protection-sociale-collective",
+            "/metiers/services-conseil/consultant",
+            "/metiers/agriculture",
+        ]
+        known = {item["url_proposee"]: item for item in pages}
+        choices = [known[path] for path in routes if path in known]
+        links = render_link_section("Parcours disponibles sur le site", choices, route, "Les parcours suivants sont rattachés à des destinations existantes. Ils ne représentent pas toutes les assurances du marché.")
+        note = '<aside class="editorial-note">Aucun devis instantané ni souscription directe n’est proposé par Comparateur Pro. Les conditions éventuelles sont précisées par l’assureur.</aside>'
+        return f'''<section id="parcours-demande" class="editorial-section">
+  <h2>Choisir un parcours de demande</h2>
+  <p class="editorial-lead">La destination dépend de l’assurance recherchée. Sélectionnez une page correspondant à votre situation pour consulter les informations disponibles.</p>
+</section>{links}{note}'''
+    if route == "/contact/rappel":
+        points = QUALIFICATION_POINTS[route]
+        intro = "Les modalités d’un éventuel rappel dépendent du parcours suivi. Vérifiez les informations affichées avant toute transmission de coordonnées."
+        return render_points_section("Avant de demander un rappel", intro, points, "parcours-demande")
+    if route == "/contact/diagnostic-assurances":
+        steps = [
+            "Décrire l’activité exercée.",
+            "Préciser la taille et le statut de l’entreprise.",
+            "Indiquer les locaux, les risques et les besoins à examiner.",
+            "Lire l’information relative aux destinataires avant de transmettre des coordonnées.",
+            "Choisir séparément tout besoin complémentaire pertinent.",
+        ]
+        return render_points_section("Les étapes pour préparer votre recherche", "Ce parcours est un guide de préparation; il ne présélectionne pas de garanties et ne remplace pas l’étude d’un assureur.", steps, "parcours-demande")
+    return ""
+
+
+def render_service_content(page: dict[str, str]) -> str:
+    content = SERVICE_COPY.get(page["url_proposee"])
+    if not content:
+        return render_points_section("À qui s’adresser ?", visitor_copy(page), [
+            "Pour le fonctionnement de la mise en relation, consultez les informations du service.",
+            "Pour les garanties, documents ou sinistres, contactez l’assureur qui gère le contrat.",
+        ])
+    section = render_points_section(content["heading"], "", content["points"], "service-role" if page["url_proposee"] == "/assistance/nous-contacter" else "contact-assureur" if page["url_proposee"] in {"/assistance/qui-contacter-sinistre", "/assistance/attestations-contrats"} else "")
+    return section
+
+
+def render_information_content(page: dict[str, str]) -> str:
+    content = INFO_COPY.get(page["url_proposee"])
+    if not content:
+        return render_points_section("À propos de cette rubrique", visitor_copy(page), ["Consultez les informations de fonctionnement et les pages d’aide du service."])
+    section = render_points_section(content["heading"], "", content["points"] )
+    if page["url_proposee"] in LEGAL_VALIDATION_ROUTES:
+        section += '<aside class="editorial-validation-note"><strong>Information à valider avant publication.</strong> Les éléments juridiques, de confidentialité, de consentement ou de contact doivent correspondre aux pratiques et mentions effectivement approuvées.</aside>'
+    return section
+
+
+def render_business_content(page: dict[str, str], by_levels: dict[tuple[str, ...], dict[str, str]]) -> str:
+    route = page["url_proposee"]
+    if page.get("type_page") == "Page profil":
+        points = PROFILE_POINTS.get(route, [
+            "Votre statut et les activités exercées.",
+            "Les personnes, biens ou lieux concernés.",
+            "Les conditions à vérifier selon les offres réellement accessibles.",
+        ])
+        return render_points_section("Les éléments à prendre en compte", "Le statut et l’organisation de l’entreprise influencent les questions à poser; ils ne déterminent pas à eux seuls une offre ou une garantie.", points)
+    if page.get("type_page") == "Page intention / LP de lead":
+        points = QUALIFICATION_POINTS.get(route, [
+            "Votre activité et le besoin concerné.",
+            "La situation ou l’échéance à prendre en compte.",
+            "Les conditions et destinataires présentés avant toute transmission.",
+        ])
+        return render_points_section("Les éléments utiles à préparer", "Rassembler ces informations aide à décrire votre recherche sans présélectionner de couverture.", points)
+    if page.get("type_page") == "Page métier" and route in PROFESSION_POINTS:
+        return render_points_section("Repères pour votre métier", "Ces points aident à décrire l’activité et les situations à examiner; ils ne présument pas des garanties disponibles.", PROFESSION_POINTS[route])
+    if page.get("type_page") == "Page secteur" and route in SECTOR_POINTS:
+        return render_points_section("Les enjeux à examiner dans ce secteur", "Le périmètre dépend de l’activité réellement exercée et des contrats accessibles auprès des assureurs.", SECTOR_POINTS[route])
+    sector_route = get_metier_sector(page, by_levels)
+    if sector_route:
+        points = [
+            "Décrire les activités et missions exercées, ainsi que les éventuelles évolutions récentes.",
+            "Repérer les locaux, véhicules, équipements, marchandises ou personnes liés à l’activité.",
+            "Comparer uniquement les garanties, exclusions et conditions réellement indiquées par chaque assureur.",
+        ]
+        return render_points_section("Faire le point sur votre activité", "Ces repères servent à préparer une recherche; ils ne signifient pas que chaque protection existe ou convient à tous les métiers.", points)
+    return render_points_section("Préparer votre recherche", "Le point de départ est votre activité réelle et les conséquences possibles pour les personnes, les biens et les engagements de l’entreprise.", [
+        "Délimiter les missions et les activités exercées.",
+        "Repérer les locaux, équipements, déplacements et équipes concernés.",
+        "Comparer les conditions et limites des contrats proposés pour votre situation.",
+    ])
+
+
+def render_service_note(page: dict[str, str]) -> str:
+    kind = page.get("type_page", "")
+    if page["url_proposee"] == "/":
+        return ""
+    if page["url_proposee"].startswith("/informations/"):
+        return ""
+    if kind in {"Accueil", "Information"}:
+        return ""
+    return '''<aside class="service-note" aria-label="Le rôle de Comparateur Pro">
+  <strong>Le rôle du service</strong>
+  <p>Comparateur Pro n’est pas un assureur. Selon le parcours et les informations communiquées, une demande peut être transmise à un assureur partenaire. Les offres, conditions, garanties et contrats relèvent des assureurs.</p>
+</aside>'''
+
+
+def render_content_sections(page: dict[str, str], pages: list[dict[str, str]], by_levels: dict[tuple[str, ...], dict[str, str]]) -> str:
+    route = page["url_proposee"]
+    kind = page.get("type_page", "")
+    sections = []
+    children = direct_children(page, pages)
+    if kind in {"Page rubrique", "Page univers"} and children:
+        sections.append(render_link_section("Explorer les rubriques", children, route, "Choisissez un sujet pour consulter les repères et pages associés à votre recherche."))
+    elif kind in {"Page catégorie / LP de lead", "Page offre / LP de lead", "Page offre / mise en relation"}:
+        sections.append(render_points_section("Les points à examiner", "Ces repères ne décrivent pas une garantie disponible : vérifiez toujours le périmètre et les conditions du contrat proposé.", contract_points(page)))
+    elif kind in {"Page secteur", "Page métier", "Page profil", "Page intention / LP de lead"}:
+        sections.append(render_business_content(page, by_levels))
+    elif route in SERVICE_COPY:
+        sections.append(render_service_content(page))
+    elif kind == "Guide" or route in GUIDE_CONTENT:
+        sections.append(render_guide(page, route))
+    elif kind == "Conversion":
+        sections.append(render_conversion_content(page, pages))
+    elif kind == "Service":
+        sections.append(render_service_content(page))
+    elif kind == "Information":
+        sections.append(render_information_content(page))
+    elif route == "/":
+        sections.append('''<section class="home-service-note editorial-section">
+  <h2>Un service de mise en relation, pas un assureur</h2>
+  <p>Vous explorez votre besoin et pouvez, selon le parcours, transmettre une demande à un assureur partenaire. Celui-ci étudie votre situation et reste responsable de ses offres, conditions et contrats.</p>
+  <p>Les assurances, garanties et tarifs dépendent de votre situation et des contrats proposés. Aucun devis instantané ni comparaison exhaustive n’est promis.</p>
+</section>''')
+    else:
+        sections.append(render_points_section("Repères pour avancer", visitor_copy(page), [
+            "Définir l’activité et la situation concernées.",
+            "Comparer le périmètre et les conditions des offres réellement proposées.",
+            "Vérifier les informations avec l’assureur avant de prendre une décision.",
+        ]))
+
+    if kind not in {"Page rubrique", "Page univers"} and route != "/":
+        related = get_related(page, by_levels, pages)
+        related.extend(get_context_links(page, by_levels, pages))
+        linked_section = render_link_section("Pages complémentaires", related, route, "Poursuivez votre recherche avec les pages de l’arborescence associées à ce sujet.")
+        if linked_section:
+            sections.append(linked_section)
+    note = render_service_note(page)
+    if note:
+        sections.append(note)
+    return "\n".join(section for section in sections if section)
+
+
+def page_image(page: dict[str, str], asset_prefix: str) -> str:
+    route = page["url_proposee"]
+    kind = page.get("type_page", "")
+    if kind in {"Information", "Service"}:
+        return ""
+    filename, alt = DEFAULT_EDITORIAL_IMAGE
+    for prefixes, candidate, candidate_alt in IMAGE_BY_ROUTE_PREFIX:
+        if any(route.startswith(prefix) for prefix in prefixes):
+            filename, alt = candidate, candidate_alt
+            break
+    return f'''<figure class="page-visual">
+  <img src="{asset_prefix}img/{esc(filename)}" alt="{esc(alt)}" width="1264" height="848" decoding="async">
+</figure>'''
 
 
 def render_home_discovery(pages: list[dict[str, str]], current_route: str = "/") -> str:
@@ -615,44 +958,34 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
     label = page_label(page)
     objective = visitor_copy(page)
     cta_label = page.get("cta_principal", "Demander des devis")
+    cta_overrides = {
+        "/contact/devis": "Voir les parcours existants",
+        "/contact/rappel": "Consulter les options de contact",
+        "/contact/diagnostic-assurances": "Voir les étapes du parcours",
+        "/assurances/epargne-retraite/per-individuel": "Consulter les options de contact",
+        "/assistance/nous-contacter": "Comprendre le fonctionnement du service",
+        "/assistance/suivi-demande": "Comprendre le fonctionnement du service",
+    }
+    cta_label = cta_overrides.get(route, cta_label)
     cta_url, external = cta_target(page)
     depth = len(route.strip("/").split("/")) if route != "/" else 0
     asset_prefix = "../" * depth
-    title = "Assurance professionnelle, selon votre métier" if route == "/" else label
+    title = "Assurance professionnelle selon votre activité | Comparateur Pro" if route == "/" else f"{label} | Comparateur Pro"
     description = objective
     if len(description) > 155:
         description = description[:152].rsplit(" ", 1)[0] + "…"
-    cta = f'<a class="primary-cta" href="{esc(cta_url if external else index_href(cta_url, route))}"' + (' rel="noopener"' if external else '') + f'>{esc(cta_label)}</a>'
-    related = get_related(page, by_levels, pages)
-    related_section = ""
-    if related:
-        related_links = "\n".join(
-            "      <li>" + route_anchor(item["url_proposee"], page_label(item), current_route=route) + "</li>"
-            for item in related
-        )
-        related_section = f'''<section aria-labelledby="related-heading">
-      <h2 id="related-heading">À découvrir aussi</h2>
-      <ul>
-{related_links}
-      </ul>
-    </section>'''
-    slot = render_form_slot(page)
+    cta = f'<a class="primary-cta" href="{esc(cta_url if external else index_href(cta_url, route))}"' + (' rel="noopener noreferrer"' if external else '') + f'>{esc(cta_label)}</a>'
+    content_sections = render_content_sections(page, pages, by_levels)
     if route == "/":
-        image_slot = f'<figure class="home-hero-visual"><img src="{asset_prefix}img/reportage-dirigeants.jpg" alt="Deux professionnels échangent autour d’un plan dans leur atelier." width="1264" height="848"></figure>'
-    elif page.get("type_page") in {"Page univers", "Page secteur", "Page métier", "Page profil"}:
-        image_slot = '<figure class="media-placeholder"><figcaption>Emplacement du visuel de page — à définir.</figcaption></figure>'
+        image_slot = f'<figure class="home-hero-visual"><img src="{asset_prefix}img/reportage-dirigeants.jpg" alt="Deux professionnels échangent autour d’un plan dans leur atelier." width="1264" height="848" fetchpriority="high" decoding="async"></figure>'
     else:
-        image_slot = ""
+        image_slot = page_image(page, asset_prefix)
     home_modules = (render_home_discovery(pages, route) + "\n" + render_home_shortcuts(pages, route)) if route == "/" else ""
-    legal_note = ''
-    if page.get("type_page") == "Information":
-        legal_note = '<p class="editorial-validation-note">Les informations détaillées de cette rubrique seront présentées ici.</p>'
     if external:
-        cta_url_value = cta_url
-        # Keep the provided LP URL, including all query parameters, exactly as supplied.
-        assert cta_url_value == LP_BY_ROUTE[route]
+        # Keep each existing LP destination and its tracking parameters exactly as supplied.
+        assert cta_url == LP_BY_ROUTE[route]
     body_class = "home-page" if route == "/" else "content-page"
-    intro_class = "home-masthead" if route == "/" else "page-intro"
+    intro_class = "home-masthead" if route == "/" else ("page-intro page-intro--with-image" if image_slot else "page-intro")
     return f'''<!doctype html>
 <html lang="fr" data-page-priority="{esc(page.get('priorite', ''))}">
 <head>
@@ -675,10 +1008,8 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
       {cta}
       {image_slot}
     </header>
-    {legal_note}
     {home_modules}
-    {related_section}
-    {slot}
+    {content_sections}
   </article>
 </main>
 {render_footer(tree, route).replace('{ASSET_PREFIX}', asset_prefix)}
