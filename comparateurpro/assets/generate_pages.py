@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import html
+import posixpath
 import shutil
 from pathlib import Path
 
@@ -226,25 +227,28 @@ def make_tree(pages: list[dict[str, str]]) -> dict:
     return root
 
 
-def index_href(route: str) -> str:
-    """Resolve every internal page link to the actual static index.html file."""
+def index_href(route: str, current_route: str = "/") -> str:
+    """Point to a real static index.html using a path that works on file:// and HTTP."""
     if not route or route.startswith("#") or "://" in route:
         return route
     split_at = min((route.find(mark) for mark in ("?", "#") if mark in route), default=len(route))
     path, suffix = route[:split_at], route[split_at:]
-    if path.endswith(".html"):
-        return route
-    if path == "/":
-        return "/index.html" + suffix
-    return path.rstrip("/") + "/index.html" + suffix
+    target = path.lstrip("/")
+    if not target:
+        target = "index.html"
+    elif not target.endswith(".html"):
+        target = target.rstrip("/") + "/index.html"
+    source_directory = current_route.strip("/")
+    relative = posixpath.relpath(target, start=source_directory or ".")
+    return relative + suffix
 
 
-def route_anchor(route: str, label: str, cls: str = "") -> str:
+def route_anchor(route: str, label: str, cls: str = "", current_route: str = "/") -> str:
     class_attr = f' class="{esc(cls)}"' if cls else ""
-    return f'<a{class_attr} href="{esc(index_href(route))}">{esc(label)}</a>'
+    return f'<a{class_attr} href="{esc(index_href(route, current_route))}">{esc(label)}</a>'
 
 
-def render_tree_list(node: dict, depth: int = 0) -> str:
+def render_tree_list(node: dict, depth: int = 0, current_route: str = "/") -> str:
     if not node["children"]:
         return ""
     indent = "  " * depth
@@ -252,11 +256,11 @@ def render_tree_list(node: dict, depth: int = 0) -> str:
     for child in node["children"].values():
         if not child["route"]:
             continue
-        nested = render_tree_list(child, depth + 1)
-        links = [route_anchor(child["route"], child["label"])]
+        nested = render_tree_list(child, depth + 1, current_route)
+        links = [route_anchor(child["route"], child["label"], current_route=current_route)]
         lp = LP_BY_ROUTE.get(child["route"])
         if lp:
-            links.append(route_anchor(lp, "Demander des devis"))
+            links.append(route_anchor(lp, "Demander des devis", current_route=current_route))
         inner = "\n".join("  " * (depth + 2) + link for link in links)
         if nested:
             inner += "\n" + nested
@@ -264,7 +268,7 @@ def render_tree_list(node: dict, depth: int = 0) -> str:
     return indent + "<ul>\n" + "\n".join(items) + "\n" + indent + "</ul>"
 
 
-def render_header(tree: dict) -> str:
+def render_header(tree: dict, current_route: str) -> str:
     nav = []
     for family in NAV_ORDER:
         item = tree["children"].get(family)
@@ -273,44 +277,44 @@ def render_header(tree: dict) -> str:
         nav.append(f'''      <details class="nav-menu">
         <summary>{esc(NAV_LABELS[family])}</summary>
         <div class="mega-menu">
-          {route_anchor(item["route"], "Voir toute la rubrique", "menu-overview")}
-{render_tree_list(item, depth=5)}
+          {route_anchor(item["route"], "Voir toute la rubrique", "menu-overview", current_route)}
+{render_tree_list(item, depth=5, current_route=current_route)}
         </div>
       </details>''')
     nav_markup = "\n".join(nav)
     return f'''<a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="/index.html" aria-label="Comparateur Pro — accueil"><img src="{{ASSET_PREFIX}}img/black_logo_comparateurpro-p-1080.png" alt="Comparateur Pro" width="240" height="52"></a>
+    <a class="brand" href="{esc(index_href('/', current_route))}" aria-label="Comparateur Pro — accueil"><img src="{{ASSET_PREFIX}}img/black_logo_comparateurpro-p-1080.png" alt="Comparateur Pro" width="240" height="52"></a>
     <nav class="main-navigation" aria-label="Navigation principale">
 {nav_markup}
-      <a class="header-cta" href="/contact/devis/index.html">Demander des devis</a>
+      <a class="header-cta" href="{esc(index_href('/contact/devis', current_route))}">Demander des devis</a>
     </nav>
   </div>
 </header>'''
 
 
-def render_footer(tree: dict) -> str:
+def render_footer(tree: dict, current_route: str) -> str:
     sections = []
     for family in NAV_ORDER:
         item = tree["children"].get(family)
         if item and item["route"]:
-            sections.append("    <li>" + route_anchor(item["route"], NAV_LABELS[family]) + "</li>")
+            sections.append("    <li>" + route_anchor(item["route"], NAV_LABELS[family], current_route=current_route) + "</li>")
     links = sections + [
-        "    <li>" + route_anchor("/contact", "Devis et contact") + "</li>",
-        "    <li>" + route_anchor("/assistance", "Aide et contact") + "</li>",
-        "    <li>" + route_anchor("/informations/qui-sommes-nous", "Qui sommes-nous ?") + "</li>",
-        "    <li>" + route_anchor("/informations/fonctionnement", "Fonctionnement du service") + "</li>",
-        "    <li>" + route_anchor("/informations/partenaires-transparence", "Partenaires et transparence") + "</li>",
-        "    <li>" + route_anchor("/informations/mentions-legales", "Mentions légales") + "</li>",
-        "    <li>" + route_anchor("/informations/confidentialite", "Confidentialité") + "</li>",
-        "    <li>" + route_anchor("/informations/cookies", "Gestion des cookies") + "</li>",
-        "    <li>" + route_anchor("/informations/reclamations", "Réclamations et médiation") + "</li>",
-        "    <li>" + route_anchor("/informations/accessibilite", "Accessibilité") + "</li>",
+        "    <li>" + route_anchor("/contact", "Devis et contact", current_route=current_route) + "</li>",
+        "    <li>" + route_anchor("/assistance", "Aide et contact", current_route=current_route) + "</li>",
+        "    <li>" + route_anchor("/informations/qui-sommes-nous", "Qui sommes-nous ?", current_route=current_route) + "</li>",
+        "    <li>" + route_anchor("/informations/fonctionnement", "Fonctionnement du service", current_route=current_route) + "</li>",
+        "    <li>" + route_anchor("/informations/partenaires-transparence", "Partenaires et transparence", current_route=current_route) + "</li>",
+        "    <li>" + route_anchor("/informations/mentions-legales", "Mentions légales", current_route=current_route) + "</li>",
+        "    <li>" + route_anchor("/informations/confidentialite", "Confidentialité", current_route=current_route) + "</li>",
+        "    <li>" + route_anchor("/informations/cookies", "Gestion des cookies", current_route=current_route) + "</li>",
+        "    <li>" + route_anchor("/informations/reclamations", "Réclamations et médiation", current_route=current_route) + "</li>",
+        "    <li>" + route_anchor("/informations/accessibilite", "Accessibilité", current_route=current_route) + "</li>",
     ]
     return f'''<footer class="site-footer">
   <div class="footer-brand">
-    <a href="/index.html" aria-label="Comparateur Pro — accueil"><img src="{{ASSET_PREFIX}}img/black_logo_comparateurpro-p-1080.png" alt="Comparateur Pro" width="200" height="43"></a>
+    <a href="{esc(index_href('/', current_route))}" aria-label="Comparateur Pro — accueil"><img src="{{ASSET_PREFIX}}img/black_logo_comparateurpro-p-1080.png" alt="Comparateur Pro" width="200" height="43"></a>
     <p>Explorez les assurances professionnelles selon votre activité et vos besoins. Les offres, leurs conditions et les contrats relèvent des assureurs. Nous ne sommes pas un assureur.</p>
   </div>
   <nav aria-label="Liens de pied de page">
@@ -352,11 +356,11 @@ def get_related(page: dict[str, str], by_levels: dict[tuple[str, ...], dict[str,
     return related
 
 
-def render_breadcrumb(page: dict[str, str], by_levels: dict[tuple[str, ...], dict[str, str]]) -> str:
+def render_breadcrumb(page: dict[str, str], by_levels: dict[tuple[str, ...], dict[str, str]], current_route: str) -> str:
     if page["url_proposee"] == "/":
         return '<nav class="breadcrumbs" aria-label="Fil d’Ariane"><ol><li><span aria-current="page">Accueil</span></li></ol></nav>'
     levels = tuple(page.get(f"niveau_{n}", "") for n in range(1, 5) if page.get(f"niveau_{n}"))
-    crumbs = [route_anchor("/", "Accueil")]
+    crumbs = [route_anchor("/", "Accueil", current_route=current_route)]
     for n in range(1, len(levels) + 1):
         ancestor = by_levels.get(levels[:n])
         if not ancestor:
@@ -365,7 +369,7 @@ def render_breadcrumb(page: dict[str, str], by_levels: dict[tuple[str, ...], dic
         if ancestor["url_proposee"] == page["url_proposee"]:
             crumbs.append(f'<span aria-current="page">{esc(label)}</span>')
         else:
-            crumbs.append(route_anchor(ancestor["url_proposee"], label))
+            crumbs.append(route_anchor(ancestor["url_proposee"], label, current_route=current_route))
     return '<nav class="breadcrumbs" aria-label="Fil d’Ariane"><ol>' + ''.join(f'<li>{x}</li>' for x in crumbs) + '</ol></nav>'
 
 
@@ -388,7 +392,7 @@ def render_form_slot(page: dict[str, str]) -> str:
     return ""
 
 
-def render_home_shortcuts(pages: list[dict[str, str]]) -> str:
+def render_home_shortcuts(pages: list[dict[str, str]], current_route: str = "/") -> str:
     wanted = [
         "/assurances/activite-professionnelle",
         "/assurances/multirisque-pro/locaux-professionnels",
@@ -418,7 +422,7 @@ def render_home_shortcuts(pages: list[dict[str, str]]) -> str:
     }
     items = [by_route[r] for r in wanted if r in by_route]
     links = "\n".join(
-        "      <li>" + route_anchor(item["url_proposee"], labels[item["url_proposee"]]) + "</li>"
+        "      <li>" + route_anchor(item["url_proposee"], labels[item["url_proposee"]], current_route=current_route) + "</li>"
         for item in items
     )
     return f'''<section aria-labelledby="shortcuts-heading">
@@ -429,7 +433,7 @@ def render_home_shortcuts(pages: list[dict[str, str]]) -> str:
 </section>'''
 
 
-def render_home_discovery(pages: list[dict[str, str]]) -> str:
+def render_home_discovery(pages: list[dict[str, str]], current_route: str = "/") -> str:
     routes = [
         ("/assurances/activite-professionnelle", "Assurances de l’activité professionnelle"),
         ("/assurances/protection-sociale", "Protection sociale"),
@@ -444,7 +448,7 @@ def render_home_discovery(pages: list[dict[str, str]]) -> str:
         page = by_route[route]
         items.append(f'''    <li>
       <figure class="visual-link"><figcaption>Visuel à définir</figcaption></figure>
-      <h3>{route_anchor(route, label)}</h3>
+      <h3>{route_anchor(route, label, current_route=current_route)}</h3>
       <p>{esc(visitor_copy(page))}</p>
     </li>''')
     return f'''<section class="home-discovery" aria-labelledby="discovery-heading">
@@ -467,12 +471,12 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
     description = objective
     if len(description) > 155:
         description = description[:152].rsplit(" ", 1)[0] + "…"
-    cta = f'<a class="primary-cta" href="{esc(cta_url if external else index_href(cta_url))}"' + (' rel="noopener"' if external else '') + f'>{esc(cta_label)}</a>'
+    cta = f'<a class="primary-cta" href="{esc(cta_url if external else index_href(cta_url, route))}"' + (' rel="noopener"' if external else '') + f'>{esc(cta_label)}</a>'
     related = get_related(page, by_levels, pages)
     related_section = ""
     if related:
         related_links = "\n".join(
-            "      <li>" + route_anchor(item["url_proposee"], page_label(item)) + "</li>"
+            "      <li>" + route_anchor(item["url_proposee"], page_label(item), current_route=route) + "</li>"
             for item in related
         )
         related_section = f'''<section aria-labelledby="related-heading">
@@ -483,7 +487,7 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
     </section>'''
     slot = render_form_slot(page)
     image_slot = '<figure class="media-placeholder"><figcaption>Emplacement du visuel de page — à définir.</figcaption></figure>' if page.get("type_page") in {"Accueil", "Page univers", "Page secteur", "Page métier", "Page profil"} else ''
-    home_modules = (render_home_discovery(pages) + "\n" + render_home_shortcuts(pages)) if route == "/" else ""
+    home_modules = (render_home_discovery(pages, route) + "\n" + render_home_shortcuts(pages, route)) if route == "/" else ""
     legal_note = ''
     if page.get("type_page") == "Information":
         legal_note = '<p class="editorial-validation-note">Les informations détaillées de cette rubrique seront présentées ici.</p>'
@@ -502,9 +506,9 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
   <script src="{asset_prefix}script.js" defer></script>
 </head>
 <body>
-{render_header(tree).replace('{ASSET_PREFIX}', asset_prefix)}
+{render_header(tree, route).replace('{ASSET_PREFIX}', asset_prefix)}
 <main id="contenu">
-  {render_breadcrumb(page, by_levels)}
+  {render_breadcrumb(page, by_levels, route)}
   <article data-source-row="{esc(page.get('source_row', ''))}" data-page-type="{esc(page.get('type_page', ''))}">
     <header class="page-intro">
       <p class="eyebrow">{esc(page_kicker(page))}</p>
@@ -519,7 +523,7 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
     {slot}
   </article>
 </main>
-{render_footer(tree).replace('{ASSET_PREFIX}', asset_prefix)}
+{render_footer(tree, route).replace('{ASSET_PREFIX}', asset_prefix)}
 <!-- Source de cette page : onglet Arborescence, ligne Excel {esc(page.get('source_row', ''))}; URL proposée : {esc(route)}; priorité {esc(page.get('priorite', ''))}. -->
 </body>
 </html>
