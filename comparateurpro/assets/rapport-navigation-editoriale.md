@@ -1,26 +1,25 @@
-# Navigation éditoriale — audit et validation
+# Étape 3 — navigation éditoriale sans défilement interne
 
-## Audit de départ
+## Principes retenus
 
-Le header utilisait cinq éléments `<details>` indépendants; chacun embarquait son propre méga-menu dans le DOM. Le JavaScript synchronisait leur ouverture, mais les panneaux restaient dupliqués et la navigation mobile exposait toute la liste imbriquée sans sous-rubriques dépliables dédiées.
-
-## Système livré pour validation
-
-- Un seul conteneur visible `#site-navigation-panel` sous le header. Les cinq contenus sont des `<template>` inertes; la sélection d’un univers remplace le contenu du panneau unique.
-- Composition asymétrique : titre, introduction issue du contenu de l’univers, lien d’aperçu, puis index typographique des rubriques. Les catégories, intitulés et routes proviennent exclusivement de l’arborescence validée (`urls.csv`) et des textes déjà associés aux pages.
-- Déclinaisons propres aux assurances, métiers, entreprises, besoins et conseils. Les liens de mise en relation existants sont conservés avec leurs paramètres de suivi; les destinations répétées sont dédupliquées dans un panneau.
-- Sur mobile, seules les branches ayant de véritables pages enfants proposent un contrôle tactile. Un seul groupe de sous-rubriques est déplié à la fois; les familles plates restent de simples index de liens.
-- Gestion centralisée des clics, de l’état ARIA, du focus, d’Échap et des fermetures; aucune ouverture au survol. Le panneau est superposé au contenu, sans déplacer la page.
-- Transition brève à l’ouverture et au remplacement; fermeture immédiate; prise en compte de `prefers-reduced-motion`.
+- Le panneau partagé garde un seul état ouvert; sélectionner une rubrique remplace son contenu. Clic extérieur, second clic, Échap et sélection d’un lien ferment le panneau.
+- Le panneau desktop est une composition horizontale : titre et introduction courts en tête, liens d’accès en regard, puis colonnes éditoriales équilibrées. Il n’a ni hauteur maximale, ni `overflow:auto`/`scroll`; son contenu reste dans le flux du panneau et les liens ne sont pas coupés par un conteneur défilant.
+- Assurances : regroupement par familles de solutions, y compris les sous-familles de l’activité professionnelle.
+- Métiers : index typographique des professions et secteurs.
+- Entreprises : accès distincts selon le profil et la taille de l’entreprise.
+- Besoins : accès directs organisés par démarche.
+- Conseils : index simple de ressources.
+- Les groupes, intitulés, liens et routes proviennent de l’arborescence générée depuis `urls.csv`. L’ensemble des pages de chaque univers reste accessible. Les paramètres des liens LP existants sont préservés.
+- Sur mobile, les catégories avec des pages enfants se déplient tactilement; un seul groupe reste ouvert. Le panneau suit la hauteur de la page, sans scroll interne ni défilement horizontal.
+- Pour la comparaison dans l’aperçu, `?menu=assurances`, `?menu=metiers`, `?menu=entreprises` et `?menu=besoins` ouvrent chacun un seul panneau.
 
 ## Contrôles réalisés
 
-- Génération des 111 pages statiques : chaque header contient exactement un panneau, cinq déclencheurs et cinq templates.
-- Vérification, par univers, de toutes les routes présentes sous les cinq branches de l’arborescence; les quatre destinations LP avec paramètres sont conservées sans doublon dans les panneaux.
-- Tests DOM en séquences répétées et aléatoires : remplacement de contenu, second clic, clic extérieur, Échap et retour du focus, sélection de liens, synchronisation ARIA.
-- Simulation mobile à 390 px : ouverture et fermeture des groupes, un seul groupe actif, changement d’univers et état des familles sans sous-pages.
-- Liens et ressources locales contrôlés via `file://` et HTTP; 115 destinations locales vérifiées. CSS et JavaScript analysés; `git diff --check` réussi.
+- Regénération des 111 routes HTML avec le header partagé.
+- Couverture des destinations locales contrôlée dans chaque panneau : Assurances 40, Métiers 35, Entreprises 5, Besoins 5, Conseils 7; aucun lien local de sitemap manquant ni doublon.
+- Tests DOM aux dimensions simulées 1920×1080, 1440×900, 1366×768, 1024×768 et 390×844 : cinq panneaux, remplacement direct, état ARIA et interactions; tous les sous-menus testés en mode mobile.
+- CSS analysé; aucun scroll/hauteur maximale déclaré sur le panneau partagé; JavaScript et générateur valides; `git diff --check` réussi.
 
 ## Limite du contrôle visuel
 
-Le conteneur ne possède pas les bibliothèques système nécessaires au lancement de Chromium. Les comportements ont donc été testés dans un DOM de test avec des largeurs desktop/mobile simulées; aucune capture visuelle multi-navigateur réelle n’a été effectuée ici. La prévisualisation du site est disponible pour validation à l’écran.
+Le navigateur Chromium fourni temporairement pour le test n’a pas pu démarrer : la bibliothèque système `libnspr4.so` manque dans le conteneur. Les dimensions ont donc été utilisées pour les tests DOM/états responsive, mais cela ne remplace pas une mesure de rendu et une inspection visuelle réelle dans un navigateur. Le site est disponible dans l’aperçu pour comparer les panneaux individuellement avant validation.

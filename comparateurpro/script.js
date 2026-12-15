@@ -18,13 +18,6 @@
   let lastMobileMode = mobileQuery.matches;
   let transitionToken = 0;
 
-  function updatePanelHeight() {
-    if (panel.hidden) return;
-    const headerBottom = header.getBoundingClientRect().bottom;
-    const available = Math.max(120, window.innerHeight - Math.max(0, headerBottom) - 16);
-    panel.style.setProperty("--panel-available-height", `${available}px`);
-  }
-
   function configureSubmenus(reset = false) {
     const isMobile = mobileQuery.matches;
     const modeChanged = isMobile !== lastMobileMode;
@@ -38,9 +31,9 @@
       toggle.setAttribute("aria-expanded", "false");
       list.hidden = isMobile;
       const label = toggle.querySelector(".menu-toggle-label");
-      if (label) label.textContent = "Afficher";
+      if (label) label.textContent = "Ouvrir";
       const title = toggle.closest(".menu-group-heading")?.querySelector(".menu-group-title")?.textContent.trim();
-      if (title) toggle.setAttribute("aria-label", `Afficher les sous-rubriques de ${title}`);
+      if (title) toggle.setAttribute("aria-label", `Ouvrir les sous-rubriques de ${title}`);
     }
   }
 
@@ -66,11 +59,9 @@
     }
     activeTrigger = trigger;
     panel.replaceChildren(template.content.cloneNode(true));
-    panel.scrollTop = 0;
     panel.setAttribute("aria-labelledby", trigger.id);
     panel.hidden = false;
     configureSubmenus(true);
-    updatePanelHeight();
 
     if (replacing) {
       panel.classList.add("is-open", "is-switching");
@@ -98,9 +89,9 @@
       other.setAttribute("aria-expanded", String(expanded));
       if (otherList) otherList.hidden = !expanded;
       const label = other.querySelector(".menu-toggle-label");
-      if (label) label.textContent = expanded ? "Masquer" : "Afficher";
+      if (label) label.textContent = expanded ? "Masquer" : "Ouvrir";
       const title = other.closest(".menu-group-heading")?.querySelector(".menu-group-title")?.textContent.trim();
-      if (title) other.setAttribute("aria-label", `${expanded ? "Masquer" : "Afficher"} les sous-rubriques de ${title}`);
+      if (title) other.setAttribute("aria-label", `${expanded ? "Masquer" : "Ouvrir"} les sous-rubriques de ${title}`);
     }
   }
 
@@ -148,6 +139,10 @@
 
   window.addEventListener("resize", () => {
     configureSubmenus();
-    updatePanelHeight();
   }, { passive: true });
+
+  // Optional deep link for reviewing one panel in isolation (for example ?menu=metiers).
+  const requestedMenu = new URLSearchParams(window.location.search).get("menu");
+  const requestedTrigger = triggers.find((trigger) => trigger.dataset.menuKey === requestedMenu);
+  if (requestedTrigger) openPanel(requestedTrigger);
 })();

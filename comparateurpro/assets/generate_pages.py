@@ -248,65 +248,89 @@ def route_anchor(route: str, label: str, cls: str = "", current_route: str = "/"
     return f'<a{class_attr} href="{esc(index_href(route, current_route))}">{esc(label)}</a>'
 
 
-def render_menu_links(
-    node: dict,
-    current_route: str = "/",
-    list_id: str = "",
-    list_class: str = "menu-links",
-    seen_lp: set[str] | None = None,
-) -> str:
-    """Render sitemap descendants, preserving hierarchy and deduplicating LP targets."""
-    if seen_lp is None:
-        seen_lp = set()
-    if not node["children"]:
+def menu_categories(family: str, item: dict) -> tuple[list[dict], str]:
+    """Choose readable editorial groups without dropping any sitemap destination."""
+    if family == "Assurances à comparer":
+        activity = item["children"].get("Assurances de l’activité professionnelle")
+        categories = list(activity["children"].values()) if activity else []
+        categories.extend(
+            child for label, child in item["children"].items()
+            if label != "Assurances de l’activité professionnelle"
+        )
+        feature_route = activity["route"] if activity else ""
+        return categories, feature_route
+    return list(item["children"].values()), ""
+
+
+def render_descendant_links(node: dict, current_route: str, list_id: str, seen_lp: set[str]) -> str:
+    """Render every descendant once in a compact, flat list while keeping its sitemap label."""
+    descendants = []
+
+    def collect(parent: dict) -> None:
+        for child in parent["children"].values():
+            if not child["route"]:
+                continue
+            descendants.append(child)
+            collect(child)
+
+    collect(node)
+    if not descendants:
         return ""
-    id_attr = f' id="{esc(list_id)}"' if list_id else ""
-    class_attr = f' class="{esc(list_class)}"' if list_class else ""
     items = []
-    for child in node["children"].values():
-        if not child["route"]:
-            continue
+    for child in descendants:
         links = [route_anchor(child["route"], child["label"], "menu-leaf-link", current_route)]
         lp = LP_BY_ROUTE.get(child["route"])
         if lp and lp not in seen_lp:
             links.append(route_anchor(lp, "Demander des devis", "menu-lead-link", current_route))
             seen_lp.add(lp)
-        nested = render_menu_links(child, current_route, seen_lp=seen_lp)
-        content = "\n".join(f"        {link}" for link in links)
-        if nested:
-            content += "\n" + "\n".join("  " + line for line in nested.splitlines())
-        items.append(f"      <li>\n{content}\n      </li>")
-    return f'<ul{id_attr}{class_attr}>\n' + "\n".join(items) + "\n    </ul>"
+        items.append("      <li>" + " ".join(links) + "</li>")
+    return f'<ul id="{esc(list_id)}" class="menu-links">\n' + "\n".join(items) + "\n    </ul>"
 
 
-def render_menu_groups(item: dict, menu_index: int, current_route: str) -> str:
-    groups = []
+def render_menu_groups(family: str, item: dict, menu_index: int, current_route: str) -> str:
+    categories, _ = menu_categories(family, item)
+    column_count = 2 if family in {"Votre entreprise", "Votre besoin", "Conseils et ressources"} else 3
+    columns: list[list[dict]] = [[] for _ in range(column_count)]
+    loads = [0] * column_count
+
+    def weight(node: dict) -> int:
+        return 1 + sum(weight(child) for child in node["children"].values() if child["route"])
+
+    for child in categories:
+        column = min(range(column_count), key=lambda index: loads[index])
+        columns[column].append(child)
+        loads[column] += weight(child)
+
     seen_lp: set[str] = set()
-    for group_index, child in enumerate(item["children"].values(), start=1):
-        if not child["route"]:
-            continue
-        label = child["label"]
-        group_id = f"menu-links-{menu_index}-{group_index}"
-        children = render_menu_links(child, current_route, group_id, "menu-links", seen_lp)
-        lp = LP_BY_ROUTE.get(child["route"])
-        lead_link = ""
-        if lp and lp not in seen_lp:
-            lead_link = route_anchor(lp, "Demander des devis", "menu-lead-link", current_route)
-            seen_lp.add(lp)
-        toggle = ""
-        if children:
-            toggle = f'''
-          <button class="menu-group-toggle" type="button" aria-controls="{group_id}" aria-expanded="false" aria-label="Afficher les sous-rubriques de {esc(label)}" hidden>
-            <span class="menu-toggle-label" aria-hidden="true">Afficher</span>
-          </button>'''
-        groups.append(f'''    <li class="menu-group">
-      <div class="menu-group-heading">
-        {route_anchor(child["route"], label, "menu-group-title", current_route)}{toggle}
-      </div>
-{("      " + lead_link) if lead_link else ""}
-{("      " + children.replace(chr(10), chr(10) + "      ")) if children else ""}
-    </li>''')
-    return "\n".join(groups)
+    rendered_columns = []
+    group_index = 0
+    for column in columns:
+        groups = []
+        for child in column:
+            if not child["route"]:
+                continue
+            group_index += 1
+            label = child["label"]
+            group_id = f"menu-links-{menu_index}-{group_index}"
+            children = render_descendant_links(child, current_route, group_id, seen_lp)
+            lp = LP_BY_ROUTE.get(child["route"])
+            lead_link = ""
+            if lp and lp not in seen_lp:
+                lead_link = route_anchor(lp, "Demander des devis", "menu-lead-link", current_route)
+                seen_lp.add(lp)
+            toggle = ""
+            if children:
+                toggle = f'''<button class="menu-group-toggle" type="button" aria-controls="{group_id}" aria-expanded="false" aria-label="Afficher les sous-rubriques de {esc(label)}" hidden><span class="menu-toggle-label" aria-hidden="true">Ouvrir</span></button>'''
+            markup = f'''<li class="menu-group">
+  <div class="menu-group-heading">
+    {route_anchor(child["route"], label, "menu-group-title", current_route)}{toggle}
+  </div>
+{("  " + lead_link) if lead_link else ""}
+{("  " + children.replace(chr(10), chr(10) + "  ")) if children else ""}
+</li>'''
+            groups.append("\n".join(line.rstrip() for line in markup.splitlines() if line.strip()))
+        rendered_columns.append('<ul class="menu-column">\n' + "\n".join(groups) + "\n</ul>")
+    return "\n".join(rendered_columns)
 
 
 def render_menu_template(family: str, item: dict, menu_index: int, current_route: str) -> str:
@@ -320,18 +344,35 @@ def render_menu_template(family: str, item: dict, menu_index: int, current_route
         "Conseils et ressources": "conseils",
     }[family]
     heading_id = f"site-menu-heading-{menu_index}"
+    directory_titles = {
+        "Assurances à comparer": "Par grande famille",
+        "Votre métier": "Professions et secteurs",
+        "Votre entreprise": "Selon la taille de l’entreprise",
+        "Votre besoin": "Choisir une démarche",
+        "Conseils et ressources": "À lire et à comprendre",
+    }
+    _, feature_route = menu_categories(family, item)
+    feature = route_anchor(feature_route, "Assurances de l’activité professionnelle", "menu-feature-link", current_route) if feature_route else ""
+    actions = route_anchor(item["route"], "Voir toute la rubrique", "menu-overview", current_route)
+    if feature:
+        actions += "\n        " + feature
     return f'''<template id="site-navigation-template-{menu_index}">
   <div class="mega-panel mega-panel--{slug}">
-    <div class="mega-panel-intro">
-      <p class="mega-panel-kicker">{esc(page_kicker(page))}</p>
-      <h2 id="{heading_id}">{esc(panel_title)}</h2>
-      <p>{esc(visitor_copy(page))}</p>
-      {route_anchor(item["route"], "Voir toute la rubrique", "menu-overview", current_route)}
+    <div class="mega-panel-head">
+      <div class="mega-panel-intro">
+        <p class="mega-panel-kicker">{esc(page_kicker(page))}</p>
+        <h2 id="{heading_id}">{esc(panel_title)}</h2>
+        <p>{esc(visitor_copy(page))}</p>
+      </div>
+      <div class="mega-panel-actions">
+        {actions}
+      </div>
     </div>
     <nav class="mega-panel-directory" aria-label="Rubriques : {esc(panel_title)}">
-      <ul class="menu-groups">
-{render_menu_groups(item, menu_index, current_route)}
-      </ul>
+      <h3 class="menu-directory-title">{esc(directory_titles[family])}</h3>
+      <div class="menu-columns">
+{render_menu_groups(family, item, menu_index, current_route)}
+      </div>
     </nav>
   </div>
 </template>'''
@@ -346,7 +387,14 @@ def render_header(tree: dict, current_route: str) -> str:
             continue
         trigger_id = f"nav-trigger-{menu_index}"
         template_id = f"site-navigation-template-{menu_index}"
-        nav.append(f'''      <button class="nav-trigger" type="button" id="{trigger_id}" aria-controls="site-navigation-panel" aria-expanded="false" data-menu-template="{template_id}">{esc(NAV_LABELS[family])}</button>''')
+        menu_key = {
+            "Assurances à comparer": "assurances",
+            "Votre métier": "metiers",
+            "Votre entreprise": "entreprises",
+            "Votre besoin": "besoins",
+            "Conseils et ressources": "conseils",
+        }[family]
+        nav.append(f'''      <button class="nav-trigger" type="button" id="{trigger_id}" aria-controls="site-navigation-panel" aria-expanded="false" data-menu-template="{template_id}" data-menu-key="{menu_key}">{esc(NAV_LABELS[family])}</button>''')
         templates.append(render_menu_template(family, item, menu_index, current_route))
     return f'''<a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header">
