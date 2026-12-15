@@ -1,0 +1,124 @@
+# Sitemap — Comparateur Pro
+
+> Source : onglet 1 « Arborescence » du classeur fourni. Les chemins internes ci-dessous sont tous des **URLs proposées** par le classeur, non des URLs définitives validées. Priorités et types sont conservés. Aucune donnée de l’onglet 4 n’est utilisée.
+
+## Vue hiérarchique
+
+- **Accueil** — `/` — P1; Accueil; URL proposée
+- **Assurances à comparer** — `/assurances` — P1; Page rubrique; URL proposée
+  - **Assurances de l’activité professionnelle** — `/assurances/activite-professionnelle` — P1; Page univers; URL proposée
+    - **Responsabilité civile professionnelle** — `/assurances/rc-pro` — P1; Page catégorie / LP de lead; URL proposée
+      - **RC exploitation** — `/assurances/rc-pro/rc-exploitation` — P2; Page offre / LP de lead; URL proposée
+      - **RC des dirigeants** — `/assurances/rc-pro/rc-dirigeants` — P2; Page offre / LP de lead; URL proposée
+      - **Responsabilité civile médicale** — `/assurances/rc-pro/rc-medicale` — P2; Page offre / LP de lead; URL proposée
+    - **Multirisque professionnelle** — `/assurances/multirisque-pro` — P1; Page catégorie / LP de lead; URL proposée
+      - **Perte d’exploitation** — `/assurances/multirisque-pro/perte-exploitation` — P2; Page offre / LP de lead; URL proposée
+      - **Matériel et marchandises** — `/assurances/multirisque-pro/materiel-marchandises` — P2; Page offre / LP de lead; URL proposée
+    - **Assurance des locaux professionnels** — `/assurances/multirisque-pro/locaux-professionnels` — P1; Page catégorie / LP de lead; URL proposée
+      - **Assurance local commercial** — `/assurances/multirisque-pro/locaux-professionnels/local-commercial` — P1; Page offre / LP de lead; URL proposée
+      - **Assurance entrepôt** — `/assurances/multirisque-pro/locaux-professionnels/entrepot` — P1; Page offre / LP de lead; URL proposée
+      - **Assurance usine et locaux industriels** — `/assurances/multirisque-pro/locaux-professionnels/usine-locaux-industriels` — P2; Page offre / LP de lead; URL proposée
+      - **Assurance bureaux** — `/assurances/multirisque-pro/locaux-professionnels/bureaux` — P1; Page offre / LP de lead; URL proposée
+      - **Assurance propriétaire non occupant (PNO professionnel)** — `/assurances/multirisque-pro/locaux-professionnels/pno-professionnel` — P2; Page offre / LP de lead; URL proposée
+    - **Assurance construction** — `/assurances/construction` — P1; Page catégorie / LP de lead; URL proposée
+      - **Assurance décennale** — `/assurances/construction/decennale` — P1; Page offre / LP de lead; URL proposée
+      - **Tous risques chantier** — `/assurances/construction/tous-risques-chantier` — P2; Page offre / LP de lead; URL proposée
+      - **Dommages-ouvrage** — `/assurances/construction/dommages-ouvrage` — P2; Page offre / LP de lead; URL proposée
+    - **Assurance véhicules professionnels** — `/assurances/vehicules-pro` — P1; Page catégorie / LP de lead; URL proposée
+      - **Auto et utilitaire professionnel** — `/assurances/vehicules-pro/auto-utilitaire` — P2; Page offre / LP de lead; URL proposée
+      - **Flotte automobile** — `/assurances/vehicules-pro/flotte-automobile` — P2; Page offre / LP de lead; URL proposée
+      - **Marchandises transportées** — `/assurances/vehicules-pro/marchandises-transportees` — P2; Page offre / LP de lead; URL proposée
+    - **Cyberassurance** — `/assurances/cyber` — P1; Page catégorie / LP de lead; URL proposée
+    - **Protection juridique professionnelle** — `/assurances/protection-juridique` — P1; Page catégorie / LP de lead; URL proposée
+  - **Protection sociale** — `/assurances/protection-sociale` — P1; Page univers; URL proposée
+    - **Protection sociale individuelle (TNS)** — `/assurances/sante-prevoyance` — P1; Page catégorie / LP de lead; URL proposée
+      - **Loi Madelin – protection sociale des TNS** — `/assurances/sante-prevoyance/loi-madelin` — P1; Guide; URL proposée; LP SEA associée : https://www.comparateurpro.fr/assurance-tns-pro-v2-adw?ltm_source=ADW&ltm_category=462&ltm_typ=typ-categories
+      - **Santé des indépendants** — `/assurances/sante-prevoyance/sante-independants` — P2; Page offre / LP de lead; URL proposée
+      - **Prévoyance des indépendants** — `/assurances/sante-prevoyance/prevoyance-independants` — P2; Page offre / LP de lead; URL proposée
+      - **Prévoyance du dirigeant** — `/assurances/sante-prevoyance/prevoyance-dirigeant` — P2; Page offre / LP de lead; URL proposée
+    - **Protection sociale collective** — `/assurances/sante-prevoyance/protection-sociale-collective` — P1; Page catégorie / LP de lead; URL proposée; LP SEA associée : https://www.comparateurpro.fr/protection-sociale-collective/?ltm_source=ADW&ltm_category=462&ltm_typ=typ-categories
+      - **Mutuelle collective** — `/assurances/sante-prevoyance/mutuelle-collective` — P1; Page offre / LP de lead; URL proposée
+      - **Prévoyance collective** — `/assurances/sante-prevoyance/prevoyance-collective` — P2; Page offre / LP de lead; URL proposée
+  - **Épargne, retraite et patrimoine** — `/assurances/epargne-retraite` — P1; Page univers; URL proposée
+    - **Retraite du dirigeant** — `/assurances/epargne-retraite/retraite-dirigeant` — P2; Guide; URL proposée
+    - **Retraite individuelle (PERin)** — `/assurances/epargne-retraite/per-individuel` — P1; Page offre / LP de lead; URL proposée
+    - **Gestion de patrimoine des dirigeants** — `/assurances/epargne-retraite/gestion-patrimoine-dirigeants` — P1; Page offre / mise en relation; URL proposée
+    - **Épargne salariale** — `/assurances/epargne-retraite/epargne-salariale` — P2; Page offre / LP de lead; URL proposée
+    - **Retraite collective** — `/assurances/epargne-retraite/retraite-collective` — P2; Page offre / LP de lead; URL proposée
+- **Votre métier** — `/metiers` — P1; Page rubrique; URL proposée
+  - **Bâtiment et travaux publics** — `/metiers/btp` — P1; Page secteur; URL proposée
+    - **Plombier-chauffagiste** — `/metiers/btp/plombier` — P2; Page métier; URL proposée
+    - **Électricien** — `/metiers/btp/electricien` — P2; Page métier; URL proposée
+    - **Maçon** — `/metiers/btp/macon` — P2; Page métier; URL proposée
+    - **Peintre** — `/metiers/btp/peintre` — P2; Page métier; URL proposée
+  - **Commerce de proximité** — `/metiers/commerces` — P1; Page secteur; URL proposée
+    - **Boulangerie-pâtisserie** — `/metiers/commerces/boulangerie` — P2; Page métier; URL proposée
+    - **Commerce alimentaire** — `/metiers/commerces/commerce-alimentaire` — P2; Page métier; URL proposée
+  - **Commerce de gros et distribution B2B** — `/metiers/commerce-de-gros` — P2; Page secteur; URL proposée
+  - **Hôtellerie et restauration** — `/metiers/hotellerie-restauration` — P1; Page secteur; URL proposée
+    - **Restaurant** — `/metiers/hotellerie-restauration/restaurant` — P2; Page métier; URL proposée
+    - **Hôtel** — `/metiers/hotellerie-restauration/hotel` — P2; Page métier; URL proposée
+  - **Artisanat** — `/metiers/artisanat` — P2; Page secteur; URL proposée
+    - **Coiffure et esthétique** — `/metiers/artisanat/coiffure-esthetique` — P2; Page métier; URL proposée
+  - **Industrie** — `/metiers/industrie` — P1; Page secteur; URL proposée
+  - **Services, conseil et numérique** — `/metiers/services-conseil` — P1; Page secteur; URL proposée
+    - **Consultant** — `/metiers/services-conseil/consultant` — P1; Page métier; URL proposée; LP SEA associée : https://www.comparateurpro.fr/assurance-consultant-societe-conseil-v2/?ltm_source=ADW&ltm_category=462&ltm_typ=typ-categories
+    - **Freelance informatique** — `/metiers/services-conseil/freelance-informatique` — P2; Page métier; URL proposée
+    - **Agence de communication** — `/metiers/services-conseil/agence-communication` — P2; Page métier; URL proposée
+  - **Santé et professions libérales** — `/metiers/sante-professions-liberales` — P1; Page secteur; URL proposée
+    - **Professionnels de santé** — `/metiers/sante-professions-liberales/professionnels-sante` — P2; Page métier; URL proposée
+    - **Professions du droit et du chiffre** — `/metiers/sante-professions-liberales/droit-chiffre` — P2; Page métier; URL proposée
+  - **Immobilier** — `/metiers/immobilier` — P2; Page secteur; URL proposée
+    - **Syndics et gestionnaires immobiliers** — `/metiers/immobilier/syndics-gestionnaires` — P2; Page métier; URL proposée
+  - **Transport et logistique** — `/metiers/transport-logistique` — P2; Page secteur; URL proposée
+    - **Taxi et VTC** — `/metiers/transport-logistique/taxi-vtc` — P2; Page métier; URL proposée
+  - **Associations** — `/metiers/associations` — P2; Page secteur; URL proposée
+  - **Agriculture** — `/metiers/agriculture` — P1; Page secteur; URL proposée; LP SEA associée : https://www.comparateurpro.fr/assurance/agriculteur?ltm_source=ADW&ltm_category=462&ltm_typ=typ-categories
+  - **Garages et professionnels de l’automobile** — `/metiers/garages-automobile` — P2; Page secteur; URL proposée
+  - **E-commerce** — `/metiers/e-commerce` — P2; Page secteur; URL proposée
+  - **Franchisés** — `/metiers/franchises` — P2; Page secteur; URL proposée
+  - **Entreprises de nettoyage** — `/metiers/nettoyage` — P2; Page secteur; URL proposée
+  - **Entreprises de sécurité** — `/metiers/securite` — P2; Page secteur; URL proposée
+  - **Organismes de formation** — `/metiers/formation` — P2; Page secteur; URL proposée
+- **Votre entreprise** — `/entreprises` — P1; Page rubrique; URL proposée
+  - **Micro-entrepreneurs et freelances** — `/entreprises/micro-entrepreneurs` — P1; Page profil; URL proposée
+  - **Créateurs d’entreprise** — `/entreprises/creation-entreprise` — P1; Page profil; URL proposée
+  - **TPE et PME** — `/entreprises/tpe-pme` — P1; Page profil; URL proposée
+  - **ETI et grandes entreprises** — `/entreprises/eti-grandes-entreprises` — P2; Page profil; URL proposée
+- **Votre besoin** — `/besoins` — P1; Page rubrique; URL proposée
+  - **Changer d’assurance professionnelle** — `/besoins/changer-assurance-professionnelle` — P1; Page intention / LP de lead; URL proposée
+  - **Renouveler mon assurance professionnelle** — `/besoins/renouvellement-assurance-professionnelle` — P1; Page intention / LP de lead; URL proposée
+  - **Assurance professionnelle après résiliation** — `/besoins/assurance-apres-resiliation` — P2; Page intention / LP de lead; URL proposée
+  - **Assurer plusieurs établissements** — `/besoins/assurance-multi-etablissements` — P2; Page intention / LP de lead; URL proposée
+- **Conseils et ressources** — `/conseils` — P1; Page rubrique; URL proposée
+  - **Assurances obligatoires** — `/conseils/assurances-obligatoires` — P1; Guide; URL proposée
+  - **Combien coûte une assurance pro ?** — `/conseils/prix-assurance-pro` — P1; Guide; URL proposée
+  - **RC pro ou multirisque ?** — `/conseils/rc-pro-ou-multirisque` — P1; Guide; URL proposée
+  - **Prévention des risques** — `/conseils/prevention-risques` — P2; Guide; URL proposée
+  - **FAQ assurance professionnelle** — `/conseils/faq` — P1; Guide; URL proposée
+  - **Glossaire** — `/conseils/glossaire` — P2; Guide; URL proposée
+- **Devis et mise en relation** — `/contact` — P1; Page rubrique; URL proposée
+  - **Demander des devis** — `/contact/devis` — P1; Conversion; URL proposée
+  - **Être rappelé** — `/contact/rappel` — P1; Conversion; URL proposée
+  - **Diagnostic des besoins en assurance** — `/contact/diagnostic-assurances` — P1; Conversion; URL proposée
+- **Aide et contact** — `/assistance` — P2; Page rubrique; URL proposée
+  - **Suivre ma demande** — `/assistance/suivi-demande` — P2; Service; URL proposée
+  - **À qui déclarer un sinistre ?** — `/assistance/qui-contacter-sinistre` — P2; Guide; URL proposée
+  - **Où obtenir mes attestations et contrats ?** — `/assistance/attestations-contrats` — P2; Guide; URL proposée
+  - **Nous contacter** — `/assistance/nous-contacter` — P1; Service; URL proposée
+- **À propos et informations légales** — `/informations` — P1; Page rubrique; URL proposée
+  - **Qui sommes-nous ?** — `/informations/qui-sommes-nous` — P1; Information; URL proposée
+  - **Comment fonctionne Comparateur Pro ?** — `/informations/fonctionnement` — P1; Information; URL proposée
+  - **Partenaires et transparence** — `/informations/partenaires-transparence` — P1; Information; URL proposée
+  - **Mentions légales** — `/informations/mentions-legales` — P1; Information; URL proposée
+  - **Politique de confidentialité** — `/informations/confidentialite` — P1; Information; URL proposée
+  - **Gestion des cookies** — `/informations/cookies` — P1; Information; URL proposée
+  - **Réclamations et médiation** — `/informations/reclamations` — P1; Information; URL proposée
+  - **Accessibilité** — `/informations/accessibilite` — P2; Information; URL proposée
+
+## Synthèse
+
+- **111 pages proposées** : 56 en P1 et 55 en P2 (comptage de l’onglet Arborescence).
+- Les quatre URL LP SEA explicitement renseignées dans la colonne « URL LP SEA existante » sont reprises sans modification dans `urls.csv`. Les CTA de leurs pages associées doivent pointer vers ces destinations après validation de l’adéquation.
+- **Aucune redirection HTTP 301/302 n’est définie dans la source.** Les consignes indiquent de réutiliser les LP et d’y orienter les visiteurs ; cela ne vaut pas autorisation de remplacer une URL proposée ou d’effectuer une redirection automatique.
+- Les URL des LP SEA ne doivent pas être modifiées, et leurs paramètres doivent être conservés.
