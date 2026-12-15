@@ -13,6 +13,7 @@ import shutil
 from pathlib import Path
 
 from business_content import PROFESSION_COPY, PROFESSION_POINTS, SECTOR_POINTS
+from preview_content import PREVIEW_PAGES
 from editorial_data import (
     DEFAULT_EDITORIAL_IMAGE,
     FAQ_ITEMS,
@@ -817,12 +818,41 @@ def render_service_note(page: dict[str, str]) -> str:
 </aside>'''
 
 
+def render_rich_content(page: dict[str, str], content: dict) -> str:
+    rendered = []
+    for index, section in enumerate(content["sections"], 1):
+        kind = section["type"]
+        heading = f'<h2>{esc(section["title"])}</h2>'
+        lead = f'<p class="rich-lead">{esc(section["lead"])}</p>' if section.get("lead") else ""
+        body = ""
+        if kind == "copy":
+            body = "".join(f'<p>{esc(paragraph)}</p>' for paragraph in section.get("paragraphs", []))
+        elif kind in {"list", "criteria"}:
+            list_items = "".join(f'<li>{esc(item)}</li>' for item in section["items"])
+            body = f'<ul class="rich-list">{list_items}</ul>'
+        elif kind == "steps":
+            list_items = "".join(f'<li><span class="step-number">{index:02d}</span><span>{esc(step)}</span></li>' for index, step in enumerate(section["steps"], 1))
+            body = f'<ol class="rich-steps">{list_items}</ol>'
+        elif kind == "table":
+            headers = "".join(f'<th scope="col">{esc(value)}</th>' for value in section["headers"])
+            rows = "".join('<tr>' + "".join(f'<td>{esc(value)}</td>' for value in row) + '</tr>' for row in section["rows"])
+            body = f'<div class="rich-table-wrap"><table><thead><tr>{headers}</tr></thead><tbody>{rows}</tbody></table></div>'
+        elif kind == "faq":
+            entries = "".join(f'<details><summary>{esc(question)}</summary><p>{esc(answer)}</p></details>' for question, answer in section["items"])
+            body = f'<div class="rich-faq">{entries}</div>'
+        note = f'<aside class="rich-note">{esc(section["note"])}</aside>' if section.get("note") else ""
+        rendered.append(f'<section class="rich-section rich-section--{esc(kind)} rich-section--{index}">{heading}{lead}{body}{note}</section>')
+    return "\n".join(rendered)
+
+
 def render_content_sections(page: dict[str, str], pages: list[dict[str, str]], by_levels: dict[tuple[str, ...], dict[str, str]]) -> str:
     route = page["url_proposee"]
     kind = page.get("type_page", "")
     sections = []
     children = direct_children(page, pages)
-    if kind in {"Page rubrique", "Page univers"} and children:
+    if route in PREVIEW_PAGES:
+        sections.append(render_rich_content(page, PREVIEW_PAGES[route]))
+    elif kind in {"Page rubrique", "Page univers"} and children:
         sections.append(render_link_section("Explorer les rubriques", children, route, "Choisissez un sujet pour consulter les repères et pages associés à votre recherche."))
     elif kind in {"Page catégorie / LP de lead", "Page offre / LP de lead", "Page offre / mise en relation"}:
         sections.append(render_points_section("Les points à examiner", "Ces repères ne décrivent pas une garantie disponible : vérifiez toujours le périmètre et les conditions du contrat proposé.", contract_points(page)))
@@ -868,8 +898,14 @@ def page_image(page: dict[str, str], asset_prefix: str) -> str:
     kind = page.get("type_page", "")
     if kind in {"Information", "Service"}:
         return ""
-    filename, alt = DEFAULT_EDITORIAL_IMAGE
+    preview = PREVIEW_PAGES.get(route)
+    if preview:
+        filename, alt = preview["image"], preview["alt"]
+    else:
+        filename, alt = DEFAULT_EDITORIAL_IMAGE
     for prefixes, candidate, candidate_alt in IMAGE_BY_ROUTE_PREFIX:
+        if preview:
+            break
         if any(route.startswith(prefix) for prefix in prefixes):
             filename, alt = candidate, candidate_alt
             break
@@ -956,8 +992,9 @@ def render_home_shortcuts(pages: list[dict[str, str]], current_route: str = "/")
 def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_levels: dict[tuple[str, ...], dict[str, str]]) -> str:
     route = page["url_proposee"]
     label = page_label(page)
-    objective = visitor_copy(page)
-    cta_label = page.get("cta_principal", "Demander des devis")
+    preview = PREVIEW_PAGES.get(route)
+    objective = preview["description"] if preview else visitor_copy(page)
+    cta_label = preview.get("cta", page.get("cta_principal", "Demander des devis")) if preview else page.get("cta_principal", "Demander des devis")
     cta_overrides = {
         "/contact/devis": "Voir les parcours existants",
         "/contact/rappel": "Consulter les options de contact",
@@ -967,17 +1004,18 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
         "/assistance/suivi-demande": "Comprendre le fonctionnement du service",
     }
     cta_label = cta_overrides.get(route, cta_label)
-    cta_url, external = cta_target(page)
+    cta_url, external = (preview["cta_route"], False) if preview else cta_target(page)
     depth = len(route.strip("/").split("/")) if route != "/" else 0
     asset_prefix = "../" * depth
-    title = "Assurance professionnelle selon votre activité | Comparateur Pro" if route == "/" else f"{label} | Comparateur Pro"
-    description = objective
+    title = preview["title"] if preview else ("Assurance professionnelle selon votre activité | Comparateur Pro" if route == "/" else f"{label} | Comparateur Pro")
+    description = preview["description"] if preview else objective
+    h1 = preview["h1"] if preview else (label if route != "/" else "Votre métier change tout.")
     if len(description) > 155:
         description = description[:152].rsplit(" ", 1)[0] + "…"
     cta = f'<a class="primary-cta" href="{esc(cta_url if external else index_href(cta_url, route))}"' + (' rel="noopener noreferrer"' if external else '') + f'>{esc(cta_label)}</a>'
     content_sections = render_content_sections(page, pages, by_levels)
     if route == "/":
-        image_slot = f'<figure class="home-hero-visual"><img src="{asset_prefix}img/reportage-dirigeants.jpg" alt="Deux professionnels échangent autour d’un plan dans leur atelier." width="1264" height="848" fetchpriority="high" decoding="async"></figure>'
+        image_slot = f'<figure class="home-hero-visual"><img src="{asset_prefix}img/accueil/dirigeants-atelier.jpg" alt="Deux professionnels échangent autour d’un plan dans leur atelier." width="1264" height="848" fetchpriority="high" decoding="async"></figure>'
     else:
         image_slot = page_image(page, asset_prefix)
     home_modules = (render_home_discovery(pages, route) + "\n" + render_home_shortcuts(pages, route)) if route == "/" else ""
@@ -985,7 +1023,10 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
         # Keep each existing LP destination and its tracking parameters exactly as supplied.
         assert cta_url == LP_BY_ROUTE[route]
     body_class = "home-page" if route == "/" else "content-page"
+    if preview:
+        body_class += f' editorial-preview editorial-preview--{esc(preview["layout"])}'
     intro_class = "home-masthead" if route == "/" else ("page-intro page-intro--with-image" if image_slot else "page-intro")
+    canonical = f'<link rel="canonical" href="https://www.comparateurpro.fr{route if route != "/" else "/"}">' if preview else ""
     return f'''<!doctype html>
 <html lang="fr" data-page-priority="{esc(page.get('priorite', ''))}">
 <head>
@@ -993,6 +1034,7 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
+{canonical}
   <link rel="stylesheet" href="{asset_prefix}style.css">
   <script src="{asset_prefix}script.js" defer></script>
 </head>
@@ -1003,7 +1045,7 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
   <article data-source-row="{esc(page.get('source_row', ''))}" data-page-type="{esc(page.get('type_page', ''))}">
     <header class="{intro_class}">
       <p class="eyebrow">{esc(page_kicker(page))}</p>
-      <h1>{esc(label if route != '/' else 'Votre métier change tout.')}</h1>
+      <h1>{esc(h1)}</h1>
       <p class="intro-copy">{esc(objective)}</p>
       {cta}
       {image_slot}
