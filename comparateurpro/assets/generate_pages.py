@@ -14,6 +14,13 @@ from pathlib import Path
 
 from business_content import PROFESSION_COPY, PROFESSION_POINTS, SECTOR_POINTS
 from preview_content import PREVIEW_PAGES
+from insurance_content import INSURANCE_DETAILS
+from business_details import BUSINESS_DETAILS
+from service_details import SERVICE_DETAILS
+from legal_details import LEGAL_DETAILS
+from p2_insurance_details import P2_INSURANCE_DETAILS
+from p2_trade_details import P2_TRADE_DETAILS
+from p2_remaining_details import P2_REMAINING_DETAILS
 from editorial_data import (
     DEFAULT_EDITORIAL_IMAGE,
     FAQ_ITEMS,
@@ -27,6 +34,8 @@ from editorial_data import (
     QUALIFICATION_POINTS,
     SERVICE_COPY,
 )
+
+RICH_DETAILS = {**BUSINESS_DETAILS, **INSURANCE_DETAILS, **SERVICE_DETAILS, **LEGAL_DETAILS, **P2_INSURANCE_DETAILS, **P2_TRADE_DETAILS, **P2_REMAINING_DETAILS, **PREVIEW_PAGES}
 
 REPO = Path(__file__).resolve().parents[2]
 SITE = Path(__file__).resolve().parents[1]
@@ -55,20 +64,28 @@ CTA_ROUTES = {
     "Identifier mes besoins": "/contact/diagnostic-assurances",
     "Identifier mon besoin": "/contact/diagnostic-assurances",
     "Découvrir les offres TNS": "/assurances/sante-prevoyance",
-    "Découvrir les solutions": "/assurances/epargne-retraite",
+    "Découvrir les solutions": "/assurances/epargne-retraite/per-individuel",
     "Découvrir le PER individuel": "/assurances/epargne-retraite/per-individuel",
     "Demander un rendez-vous": "/contact/rappel",
     "Être mis en relation": "/contact/devis",
     "Contacter mon assureur": "#contact-assureur",
     "Contacter Comparateur Pro": "/assistance/nous-contacter",
-    "Découvrir les offres": "/assurances",
+    "Découvrir les offres": "/assurances/activite-professionnelle",
     "Découvrir les offres adaptées": "/assurances",
     "Trouver des offres adaptées": "/assurances",
     "Trouver une assurance adaptée": "/assurances",
-    "Lire les conseils": "/conseils",
+    "Lire les conseils": "/conseils/faq",
     "Voir les assurances": "/assurances",
     "Comprendre le service": "/informations/fonctionnement",
     "Nous contacter": "/assistance/nous-contacter",
+}
+CTA_ROUTE_OVERRIDES = {
+    "/assurances/activite-professionnelle": "/assurances/rc-pro",
+    "/contact/devis": "/assurances",
+    "/contact/rappel": "/assistance/nous-contacter",
+    "/contact/diagnostic-assurances": "/contact/devis",
+    "/assistance/qui-contacter-sinistre": "/informations/reclamations",
+    "/assistance/attestations-contrats": "/informations/reclamations",
 }
 LP_BY_ROUTE = {
     "/assurances/sante-prevoyance": "https://www.comparateurpro.fr/assurance-tns-pro-v2-adw?ltm_source=ADW&ltm_category=462&ltm_typ=typ-categories",
@@ -83,6 +100,21 @@ FORM_TYPES = {
     "Page offre / mise en relation",
     "Page intention / LP de lead",
     "Conversion",
+}
+PAGE_LAYOUTS = {
+    "Page rubrique": "universe",
+    "Page univers": "universe",
+    "Page catégorie / LP de lead": "product",
+    "Page offre / LP de lead": "product",
+    "Page offre / mise en relation": "product",
+    "Page secteur": "trade",
+    "Page métier": "trade",
+    "Page profil": "profile",
+    "Page intention / LP de lead": "journey",
+    "Guide": "guide",
+    "Conversion": "journey",
+    "Service": "guide",
+    "Information": "guide",
 }
 
 
@@ -480,6 +512,8 @@ def cta_target(page: dict[str, str]) -> tuple[str, bool]:
     route = page["url_proposee"]
     if route in LP_BY_ROUTE:
         return LP_BY_ROUTE[route], True
+    if route in CTA_ROUTE_OVERRIDES:
+        return CTA_ROUTE_OVERRIDES[route], False
     label = page.get("cta_principal", "")
     if route in {"/assistance/nous-contacter", "/assistance/suivi-demande"} and label == "Contacter Comparateur Pro":
         return "/informations/fonctionnement", False
@@ -819,6 +853,12 @@ def render_service_note(page: dict[str, str]) -> str:
 
 
 def render_rich_content(page: dict[str, str], content: dict) -> str:
+    if "sections" not in content:
+        content = {"sections": [
+            {"type": "copy", "title": content["focus_heading"], "lead": content["focus"], "paragraphs": content["paragraphs"]},
+            {"type": "criteria", "title": content["checks_heading"], "items": content["checks"]},
+            {"type": "faq", "title": "Questions fréquentes", "items": content["faq"]},
+        ]}
     rendered = []
     for index, section in enumerate(content["sections"], 1):
         kind = section["type"]
@@ -841,7 +881,9 @@ def render_rich_content(page: dict[str, str], content: dict) -> str:
             entries = "".join(f'<details><summary>{esc(question)}</summary><p>{esc(answer)}</p></details>' for question, answer in section["items"])
             body = f'<div class="rich-faq">{entries}</div>'
         note = f'<aside class="rich-note">{esc(section["note"])}</aside>' if section.get("note") else ""
-        rendered.append(f'<section class="rich-section rich-section--{esc(kind)} rich-section--{index}">{heading}{lead}{body}{note}</section>')
+        source = section.get("source")
+        source_html = f'<p class="rich-source">Source officielle : <a href="{esc(source[1])}" target="_blank" rel="noopener noreferrer">{esc(source[0])}</a>.</p>' if source else ""
+        rendered.append(f'<section class="rich-section rich-section--{esc(kind)} rich-section--{index}">{heading}{lead}{body}{source_html}{note}</section>')
     return "\n".join(rendered)
 
 
@@ -850,8 +892,8 @@ def render_content_sections(page: dict[str, str], pages: list[dict[str, str]], b
     kind = page.get("type_page", "")
     sections = []
     children = direct_children(page, pages)
-    if route in PREVIEW_PAGES:
-        sections.append(render_rich_content(page, PREVIEW_PAGES[route]))
+    if route in RICH_DETAILS:
+        sections.append(render_rich_content(page, RICH_DETAILS[route]))
     elif kind in {"Page rubrique", "Page univers"} and children:
         sections.append(render_link_section("Explorer les rubriques", children, route, "Choisissez un sujet pour consulter les repères et pages associés à votre recherche."))
     elif kind in {"Page catégorie / LP de lead", "Page offre / LP de lead", "Page offre / mise en relation"}:
@@ -895,16 +937,13 @@ def render_content_sections(page: dict[str, str], pages: list[dict[str, str]], b
 
 def page_image(page: dict[str, str], asset_prefix: str) -> str:
     route = page["url_proposee"]
-    kind = page.get("type_page", "")
-    if kind in {"Information", "Service"}:
-        return ""
-    preview = PREVIEW_PAGES.get(route)
-    if preview:
-        filename, alt = preview["image"], preview["alt"]
+    detail = RICH_DETAILS.get(route)
+    if detail:
+        filename, alt = detail["image"], detail["alt"]
     else:
         filename, alt = DEFAULT_EDITORIAL_IMAGE
     for prefixes, candidate, candidate_alt in IMAGE_BY_ROUTE_PREFIX:
-        if preview:
+        if detail:
             break
         if any(route.startswith(prefix) for prefix in prefixes):
             filename, alt = candidate, candidate_alt
@@ -993,7 +1032,8 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
     route = page["url_proposee"]
     label = page_label(page)
     preview = PREVIEW_PAGES.get(route)
-    objective = preview["description"] if preview else visitor_copy(page)
+    custom_content = RICH_DETAILS.get(route)
+    objective = custom_content["description"] if custom_content else visitor_copy(page)
     cta_label = preview.get("cta", page.get("cta_principal", "Demander des devis")) if preview else page.get("cta_principal", "Demander des devis")
     cta_overrides = {
         "/contact/devis": "Voir les parcours existants",
@@ -1007,8 +1047,8 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
     cta_url, external = (preview["cta_route"], False) if preview else cta_target(page)
     depth = len(route.strip("/").split("/")) if route != "/" else 0
     asset_prefix = "../" * depth
-    title = preview["title"] if preview else ("Assurance professionnelle selon votre activité | Comparateur Pro" if route == "/" else f"{label} | Comparateur Pro")
-    description = preview["description"] if preview else objective
+    title = custom_content["title"] if custom_content else ("Assurance professionnelle selon votre activité | Comparateur Pro" if route == "/" else f"{label} | Comparateur Pro")
+    description = custom_content["description"] if custom_content else objective
     h1 = preview["h1"] if preview else (label if route != "/" else "Votre métier change tout.")
     if len(description) > 155:
         description = description[:152].rsplit(" ", 1)[0] + "…"
@@ -1023,10 +1063,11 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
         # Keep each existing LP destination and its tracking parameters exactly as supplied.
         assert cta_url == LP_BY_ROUTE[route]
     body_class = "home-page" if route == "/" else "content-page"
-    if preview:
-        body_class += f' editorial-preview editorial-preview--{esc(preview["layout"])}'
+    layout = custom_content["layout"] if custom_content else PAGE_LAYOUTS.get(page.get("type_page", ""), "product")
+    if route != "/":
+        body_class += f' content-system content-system--{esc(layout)}'
     intro_class = "home-masthead" if route == "/" else ("page-intro page-intro--with-image" if image_slot else "page-intro")
-    canonical = f'<link rel="canonical" href="https://www.comparateurpro.fr{route if route != "/" else "/"}">' if preview else ""
+    canonical = f'<link rel="canonical" href="https://www.comparateurpro.fr{route if route != "/" else "/"}">'
     return f'''<!doctype html>
 <html lang="fr" data-page-priority="{esc(page.get('priorite', ''))}">
 <head>

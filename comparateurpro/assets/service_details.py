@@ -1,0 +1,108 @@
+"""Copy for priority orientation, contact and legal-information routes.
+
+Unknown legal/company data is explicitly left for owner validation rather than invented.
+"""
+
+SERVICE_DETAILS = {
+    "/assurances": {
+        "layout": "universe", "image": "assurances/equipe-salaries.jpg", "alt": "Une équipe échange sur l’organisation de son activité professionnelle.",
+        "title": "Assurances professionnelles : explorer par besoin et activité | Comparateur Pro",
+        "description": "Responsabilité, locaux, véhicules, protection sociale et retraite : explorez les rubriques d’assurance professionnelle selon votre situation.",
+        "sections": [
+            {"type": "copy", "title": "Trouver un point de départ adapté", "lead": "Les assurances professionnelles répondent à des besoins différents : responsabilité liée à l’activité, protection des locaux et des biens, véhicules ou protection sociale. Commencez par le sujet qui correspond à votre recherche.", "paragraphs": ["Les pages du site orientent vers des catégories, des profils et des explications. Elles ne représentent pas un inventaire exhaustif du marché ni une garantie que chaque produit sera disponible.", "Pour mieux cadrer une demande, décrivez l’activité réelle, les personnes, les lieux et les équipements concernés."]},
+            {"type": "list", "title": "Explorer les grandes familles", "items": ["Responsabilité civile et risques liés aux prestations professionnelles.", "Locaux, matériels, marchandises et continuité de l’activité.", "Construction, véhicules, transport et risques numériques.", "Santé et prévoyance individuelles ou collectives, épargne et retraite : des sujets distincts à examiner séparément."]},
+            {"type": "criteria", "title": "Lire une proposition avec méthode", "items": ["Vérifier l’activité déclarée et les personnes ou biens concernés.", "Comparer garanties, limites, franchises, exclusions et conditions.", "Confirmer les obligations, échéances et mesures de prévention applicables.", "Demander à l’assureur d’expliquer les différences avant toute décision."], "note": "Comparateur Pro facilite certaines mises en relation avec des assureurs partenaires; les contrats et conditions relèvent des assureurs."},
+        ],
+    },
+    "/metiers": {
+        "layout": "universe", "image": "metiers/artisan-atelier.jpg", "alt": "Une artisane façonne une pièce dans son atelier de travail.",
+        "title": "Assurance professionnelle par métier et secteur | Comparateur Pro",
+        "description": "BTP, commerce, conseil, santé, industrie et autres activités : trouvez des repères d’assurance selon votre métier.",
+        "sections": [
+            {"type": "copy", "title": "Les risques se décrivent dans le travail quotidien", "lead": "Le secteur d’activité donne un contexte, mais les tâches réellement effectuées comptent davantage pour préparer une recherche d’assurance. Deux entreprises d’un même métier peuvent utiliser des locaux, outils ou modes d’intervention différents.", "paragraphs": ["Les pages métiers aident à recenser les responsabilités, les équipements, les déplacements et les personnes concernés. Elles orientent ensuite vers les assurances à examiner selon le besoin.", "Elles ne déterminent ni les obligations légales ni les garanties disponibles. Celles-ci doivent être vérifiées selon l’activité et les contrats proposés."]},
+            {"type": "steps", "title": "Comment choisir votre parcours", "steps": ["Sélectionnez le secteur qui ressemble le plus à votre activité principale.", "Ouvrez la page du métier ou des prestations réellement exercées.", "Repérez les biens, responsabilités et situations utiles à décrire.", "Consultez les pages d’assurance liées et comparez leurs conditions avec l’assureur."]},
+        ],
+    },
+    "/entreprises": {
+        "layout": "universe", "image": "equipe/equipe-dirigeants.jpg", "alt": "Une petite équipe professionnelle échange autour d’un plan de travail.",
+        "title": "Assurance professionnelle selon le profil de l’entreprise | Comparateur Pro",
+        "description": "Création, activité indépendante, TPE, PME ou grande entreprise : repérez les questions d’assurance selon votre organisation.",
+        "sections": [
+            {"type": "copy", "title": "Le statut est un repère, pas une réponse automatique", "lead": "Le profil de l’entreprise aide à organiser la recherche, mais les assurances dépendent d’abord de l’activité, des biens, des personnes et des engagements concernés.", "paragraphs": ["Un créateur, un indépendant et une entreprise avec plusieurs équipes ne rencontrent pas les mêmes questions. La taille, le statut, les sites et les contrats existants permettent d’orienter les sujets à examiner.", "La situation du dirigeant doit être distinguée des protections collectives et des biens de l’entreprise."]},
+            {"type": "list", "title": "Choisir une entrée", "items": ["Création : activité prévue, statut, date de lancement et locaux.", "Indépendant : missions, équipements, déplacements et protection personnelle.", "TPE et PME : sites, responsabilités, salariés et biens professionnels.", "Entreprise de taille plus importante : organisation, implantations et risques par activité."]},
+        ],
+    },
+    "/besoins": {
+        "layout": "journey", "image": "besoins/revoir-contrat.jpg", "alt": "Un dirigeant examine des documents de contrat et les prochaines échéances.",
+        "title": "Assurance professionnelle : trouver un parcours par besoin | Comparateur Pro",
+        "description": "Changer ou renouveler une assurance, assurer des locaux ou plusieurs sites : choisissez un parcours correspondant à votre demande.",
+        "sections": [
+            {"type": "copy", "title": "Partir de la question qui vous amène", "lead": "Une recherche peut commencer par un contrat à renouveler, une évolution de l’entreprise ou un bien à assurer. Les pages par besoin aident à rassembler les éléments pertinents avant de comparer.", "paragraphs": ["La date d’échéance, les biens concernés, l’activité et les changements récents orientent la démarche. Les règles de résiliation et les garanties éventuelles dépendent toutefois du contrat et de la situation.", "Choisissez la page correspondant au problème rencontré, puis vérifiez les modalités propres à votre contrat auprès de l’assureur concerné."]},
+            {"type": "steps", "title": "Un cheminement utile", "steps": ["Identifiez le contrat ou le bien concerné.", "Rassemblez les dates, documents et changements d’activité.", "Consultez les points de vigilance liés à ce besoin.", "Faites confirmer les modalités et conditions par l’assureur avant d’agir."]},
+        ],
+    },
+    "/conseils": {
+        "layout": "guide", "image": "conseils/analyser-cotisation.jpg", "alt": "Un artisan examine un dossier de dépenses à son bureau dans l’atelier.",
+        "title": "Conseils en assurance professionnelle : comprendre et comparer | Comparateur Pro",
+        "description": "Prix, obligations, prévention et choix d’un contrat : consultez des repères pour préparer votre recherche d’assurance professionnelle.",
+        "sections": [
+            {"type": "copy", "title": "Des repères pour poser les bonnes questions", "lead": "Les guides présentent des notions générales pour mieux comprendre les contrats et préparer une demande. Ils ne remplacent pas une lecture des conditions d’assurance ni un conseil adapté à votre situation.", "paragraphs": ["Les obligations et garanties varient selon l’activité, les textes en vigueur et les propositions de chaque assureur. Pour toute question juridique ou fiscale, consultez une source officielle ou un professionnel compétent.", "Utilisez les guides pour repérer les termes à vérifier, puis confirmez les réponses dans les documents contractuels."]},
+            {"type": "list", "title": "Parcourir les sujets", "items": ["Comprendre les facteurs qui font varier une cotisation, sans tarif inventé.", "Distinguer responsabilité professionnelle et protection des biens.", "Vérifier les obligations selon les métiers et les textes applicables.", "Préparer des mesures de prévention adaptées au risque réel de l’entreprise."]},
+        ],
+    },
+    "/contact": {
+        "layout": "journey", "image": "illustrations/role-du-service.svg", "alt": "Schéma du rôle de la personne, de Comparateur Pro et de l’assureur dans une demande.",
+        "title": "Devis et contact : choisir le bon parcours | Comparateur Pro",
+        "description": "Accédez aux parcours de demande, de rappel ou de diagnostic selon l’assurance professionnelle que vous souhaitez étudier.",
+        "sections": [
+            {"type": "copy", "title": "Choisir la démarche correspondant à votre besoin", "lead": "Les parcours du site ont des destinations différentes. Sélectionnez une page correspondant au sujet recherché et lisez les informations affichées avant de transmettre des coordonnées.", "paragraphs": ["Selon le parcours, une demande peut être mise en relation avec un assureur partenaire. Les conditions, propositions et décisions relèvent de l’assureur qui étudie le dossier.", "Aucun devis instantané ni souscription directe n’est proposé par Comparateur Pro. Les pages disponibles ne représentent pas toutes les assurances du marché."]},
+            {"type": "list", "title": "Avant d’envoyer une demande", "items": ["Décrivez votre activité et le besoin à examiner.", "Vérifiez les informations et coordonnées requises dans le parcours.", "Lisez les destinataires et modalités de transmission affichés avant l’envoi.", "Pour une question sur un contrat existant ou un sinistre, contactez l’assureur qui le gère."]},
+        ],
+    },
+    "/informations": {
+        "layout": "guide", "image": "illustrations/mentions-a-verifier.svg", "alt": "Liste des informations publiques à vérifier avant publication.",
+        "title": "Informations sur Comparateur Pro et son fonctionnement | Comparateur Pro",
+        "description": "Comprenez le rôle du service et consultez les informations publiques à vérifier sur son éditeur, ses partenaires et ses modalités.",
+        "sections": [
+            {"type": "copy", "title": "Comprendre le service et ses limites", "lead": "Comparateur Pro est un service de mise en relation pour certaines demandes d’assurance professionnelle. Il n’est pas un assureur et ne fixe pas les conditions des contrats.", "paragraphs": ["Les assureurs partenaires étudient les demandes et déterminent leurs propres offres, garanties et conditions. Les parcours, destinataires et informations à communiquer doivent être précisés sur chaque page concernée.", "Les informations juridiques, de confidentialité et de transparence nécessitent une validation par le responsable compétent avant publication."]},
+            {"type": "list", "title": "Les informations à consulter", "items": ["Fonctionnement du service et étapes de la mise en relation.", "Rôle des assureurs et éléments de transparence sur les partenaires.", "Informations relatives aux données, cookies et réclamations.", "Identité de l’éditeur et coordonnées, à confirmer dans les mentions validées."]},
+        ],
+    },
+    "/contact/devis": {
+        "layout": "journey", "image": "illustrations/role-du-service.svg", "alt": "Schéma du parcours de demande entre la personne, le service et l’assureur.",
+        "title": "Demander des devis d’assurance professionnelle | Comparateur Pro",
+        "description": "Choisissez un parcours existant et préparez les informations sur votre activité avant une éventuelle transmission à un assureur partenaire.",
+        "sections": [
+            {"type": "copy", "title": "Un devis dépend de l’assurance recherchée", "lead": "La destination d’une demande dépend du produit et du parcours disponible. Sélectionnez une page correspondant à votre besoin afin de consulter les étapes et informations qui s’y appliquent.", "paragraphs": ["Les éléments demandés peuvent varier selon l’activité et l’assureur susceptible d’étudier la situation. Avant tout envoi, prenez connaissance des destinataires et de l’usage de vos coordonnées.", "Comparateur Pro ne fournit ni devis instantané, ni souscription directe, ni comparaison exhaustive de l’ensemble du marché."]},
+            {"type": "steps", "title": "Avant de poursuivre", "steps": ["Choisissez une catégorie d’assurance ou une page liée à votre métier.", "Décrivez précisément l’activité, les biens et le besoin concernés.", "Consultez les informations de transmission et de confidentialité du parcours.", "L’assureur destinataire, s’il étudie la demande, précise ses propres conditions."]},
+        ],
+    },
+    "/contact/rappel": {
+        "layout": "journey", "image": "illustrations/role-du-service.svg", "alt": "Schéma du rôle du service et de l’assureur dans le traitement d’une demande.",
+        "title": "Demande de rappel pour une assurance professionnelle | Comparateur Pro",
+        "description": "Consultez les modalités du parcours de rappel et vérifiez qui recevra votre demande avant de communiquer vos coordonnées.",
+        "sections": [
+            {"type": "copy", "title": "Vérifier les modalités du parcours", "lead": "Les modalités de rappel dépendent de la page ou du partenaire concerné. Consultez les informations présentées dans le parcours avant de transmettre vos coordonnées.", "paragraphs": ["Précisez le sujet de votre recherche, votre activité et toute échéance utile lorsque le parcours le demande. Ne transmettez que les informations nécessaires à la démarche choisie.", "La disponibilité d’un rappel, son délai et l’identité de son interlocuteur ne sont pas garantis par cette page; ils doivent être indiqués dans le parcours concerné."]},
+            {"type": "list", "title": "À vérifier avant l’envoi", "items": ["Quel sujet ou besoin concerne votre demande ?", "À quelle organisation vos coordonnées seront-elles transmises ?", "Quelles sont les modalités et disponibilités affichées ?", "Où trouver l’information relative à l’usage des données ?"]},
+        ],
+    },
+    "/contact/diagnostic-assurances": {
+        "layout": "journey", "image": "illustrations/role-du-service.svg", "alt": "Schéma du parcours de préparation d’une demande d’assurance professionnelle.",
+        "title": "Diagnostic des besoins en assurance professionnelle | Comparateur Pro",
+        "description": "Préparez votre recherche en décrivant activité, statut, locaux et besoins, puis vérifiez les informations avant toute transmission.",
+        "sections": [
+            {"type": "copy", "title": "Un diagnostic pour structurer la réflexion", "lead": "Un parcours de diagnostic aide à rassembler les informations utiles pour décrire une entreprise et les besoins qu’elle souhaite examiner. Il ne détermine pas les garanties ni ne remplace l’étude d’un assureur.", "paragraphs": ["Les réponses peuvent porter sur l’activité, la taille ou le statut, les locaux et les risques identifiés. Les besoins complémentaires doivent rester facultatifs et correspondre à la situation réelle.", "Avant de communiquer vos coordonnées, lisez les informations sur la transmission et les destinataires du parcours."]},
+            {"type": "steps", "title": "Les étapes de préparation", "steps": ["Décrire l’activité exercée.", "Préciser la taille et le statut de l’entreprise.", "Repérer les locaux, les biens et les besoins à examiner.", "Séparer les besoins du dirigeant de ceux des salariés.", "Vérifier les destinataires et informations de confidentialité avant transmission."]},
+            {"type": "faq", "title": "Questions fréquentes", "items": [("Le diagnostic choisit-il automatiquement une garantie ?", "Non. Il sert à préparer une demande; les besoins et garanties doivent être étudiés au regard de votre situation et des offres proposées."), ("La demande implique-t-elle une souscription ?", "Non. Une mise en relation éventuelle n’est pas une souscription. Les contrats sont proposés et gérés par les assureurs.")]},
+        ],
+    },
+    "/assistance/nous-contacter": {
+        "layout": "journey", "image": "illustrations/qui-contacter.svg", "alt": "Schéma qui distingue les demandes liées à un contrat de celles portant sur le service.",
+        "title": "Contacter Comparateur Pro : fonctionnement du service | Comparateur Pro",
+        "description": "Pour une question sur le service de mise en relation, retrouvez les repères de contact; pour un contrat ou un sinistre, écrivez à l’assureur.",
+        "sections": [
+            {"type": "copy", "title": "Contacter le bon interlocuteur", "lead": "Comparateur Pro peut répondre aux questions portant sur le fonctionnement du service et des parcours. Les garanties, documents contractuels et sinistres relèvent de l’assureur qui gère le contrat.", "paragraphs": ["Les coordonnées et modalités de contact doivent être celles qui ont été validées pour le service. Cette page ne publie pas de numéro, d’adresse ou d’horaires non confirmés.", "Si vous avez déjà un contrat, consultez vos documents pour retrouver les coordonnées de l’assureur ou de l’intermédiaire qui le gère."]},
+            {"type": "list", "title": "Choisir le sujet de votre demande", "items": ["Question sur une demande ou sur la mise en relation : utilisez les coordonnées du service validées et affichées ici.", "Question sur une garantie, une attestation ou un sinistre : contactez l’assureur gestionnaire.", "Question sur les données transmises : consultez les mentions de confidentialité et les voies de contact indiquées."]},
+        ],
+    },
+}
