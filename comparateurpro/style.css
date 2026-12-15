@@ -1,23 +1,22 @@
 /*
   COMPARATEUR PRO — direction « Le métier d’abord »
-  Une page composée comme un reportage : image à gauche, champ jaune de marque à droite,
-  puis un index typographique ouvert et une zone de recherche à contraste fort.
-  La déclinaison visuelle reste volontairement limitée à l’accueil pour validation.
+  Composition éditoriale conservée sur l’accueil; navigation et système typographique partagés.
+  Jost pour les titres, Instrument Sans pour les textes; les polices sont servies localement.
 */
 
 @font-face {
-  font-family: "Manrope CP";
-  src: url("assets/fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  font-family: "Instrument Sans CP";
+  src: url("assets/fonts/instrument-sans-latin-wght-normal.woff2") format("woff2");
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 400 700;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "DM Serif Display CP";
-  src: url("assets/fonts/dm-serif-display-latin-400-normal.woff2") format("woff2");
+  font-family: "Jost CP";
+  src: url("assets/fonts/jost-latin-wght-normal.woff2") format("woff2");
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
 }
 
@@ -33,8 +32,8 @@
   --yellow-deep: #d8ad36;
   --sage: #51615b;
   --white: #fffefa;
-  --font-display: "DM Serif Display CP", "Palatino Linotype", Georgia, serif;
-  --font-body: "Manrope CP", "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  --font-display: "Jost CP", "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  --font-body: "Instrument Sans CP", "Avenir Next", Avenir, "Segoe UI", sans-serif;
   --page-width: 86rem;
   --gutter: clamp(1.25rem, 5vw, 5.5rem);
   --space-1: 0.25rem;
@@ -96,12 +95,112 @@ a {
   background: var(--yellow);
 }
 
-/* The interior pages keep their neutral scaffold until the homepage is approved. */
+h1,
+h2,
+h3 {
+  margin: 0 0 0.75em;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.8rem, 5.4vw, 4.6rem);
+}
+
+h2 {
+  font-size: clamp(2.05rem, 3.7vw, 3.2rem);
+}
+
+h3 {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+}
+
+.content-page .breadcrumbs {
+  width: min(100%, 90rem);
+  margin: 1.25rem auto 0;
+  padding-inline: var(--gutter);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.content-page .page-intro {
+  padding: clamp(2rem, 5vw, 4.5rem) var(--gutter) clamp(2.5rem, 6vw, 5rem);
+}
+
+.content-page .page-intro .eyebrow {
+  margin: 0 0 1rem;
+  color: var(--sage);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.content-page .page-intro h1 {
+  max-width: 12ch;
+  margin: 0 0 1rem;
+  font-size: clamp(2.7rem, 5.5vw, 4.8rem);
+  font-weight: 560;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.content-page .page-intro .intro-copy {
+  max-width: 62ch;
+  margin: 0 0 1.5rem;
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 1.15vw, 1.12rem);
+  line-height: 1.7;
+}
+
+.content-page .primary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 3.25rem;
+  padding: 0.8rem 1.3rem;
+  border: 1px solid var(--ink);
+  color: var(--white);
+  background: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.content-page .primary-cta:hover {
+  color: var(--ink);
+  background: transparent;
+}
+
+.content-page article > section {
+  padding: 0 var(--gutter) clamp(2.5rem, 6vw, 5rem);
+}
+
+.content-page article > section h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 3.7vw, 3.1rem);
+  font-weight: 520;
+}
+
+.content-page article > section h3 {
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  font-weight: 520;
+}
+
+/* Shared typography; the established homepage composition is preserved. */
 .home-page {
   background: var(--paper);
 }
 
-.home-page .skip-link {
+.skip-link {
   position: absolute;
   z-index: 100;
   top: 0.75rem;
@@ -113,18 +212,18 @@ a {
   text-decoration: none;
 }
 
-.home-page .skip-link:focus {
+.skip-link:focus {
   transform: translateY(0);
 }
 
 /* Shared navigation, with the browser's own disclosure marker. */
-.home-page .site-header {
+.site-header {
   position: relative;
-  z-index: 10;
+  z-index: 30;
   background: var(--paper);
 }
 
-.home-page .header-inner {
+.header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -135,43 +234,49 @@ a {
   padding: 0 var(--gutter);
 }
 
-.home-page .brand {
+.brand {
   display: inline-flex;
   flex: 0 0 auto;
   width: clamp(10rem, 15vw, 13rem);
 }
 
-.home-page .brand img {
+.brand img {
   width: 100%;
   height: auto;
 }
 
-.home-page .main-navigation {
+.main-navigation {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: clamp(0.85rem, 1.8vw, 1.8rem);
 }
 
-.home-page .nav-menu {
-  position: relative;
+.nav-menu {
+  position: static;
 }
 
-.home-page .nav-menu summary {
+.nav-menu summary {
   display: list-item;
+  min-height: 2.75rem;
   padding: 0.6rem 0;
   color: var(--ink-soft);
   font-size: 0.82rem;
   font-weight: 650;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
-.home-page .nav-menu summary:hover,
-.home-page .nav-menu[open] summary {
+.nav-menu summary:hover,
+.nav-menu[open] summary {
   color: var(--sage);
 }
 
-.home-page .header-cta {
+.nav-menu summary:focus-visible {
+  border-radius: 2px;
+}
+
+.header-cta {
   display: inline-block;
   padding: 0.45rem 0;
   border-bottom: 1px solid var(--ink);
@@ -181,24 +286,40 @@ a {
   text-decoration: none;
 }
 
-.home-page .header-cta:hover {
+.header-cta:hover {
   border-color: var(--yellow-deep);
 }
 
-.home-page .mega-menu {
-  position: absolute;
-  top: calc(100% + 0.7rem);
-  right: -1.25rem;
-  width: min(60rem, calc(100vw - 2rem));
+.mega-menu {
+  position: fixed;
+  z-index: 40;
+  top: var(--menu-top, 6rem);
+  left: var(--menu-left, var(--gutter));
+  right: auto;
+  width: var(--menu-width, min(60rem, calc(100vw - var(--gutter) - var(--gutter))));
+  max-width: calc(100vw - var(--gutter) - var(--gutter));
   max-height: min(72vh, 44rem);
+  max-height: min(72dvh, 44rem, var(--menu-available-height, 72dvh));
   overflow: auto;
+  margin-inline: auto;
   padding: 1.4rem 1.6rem 1.7rem;
   border: 1px solid var(--line);
   border-top: 4px solid var(--yellow);
   background: var(--paper-light);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-0.25rem);
+  transition: opacity 140ms ease, transform 140ms ease, visibility 140ms ease;
+  overscroll-behavior: contain;
 }
 
-.home-page .menu-overview {
+.nav-menu[open] > .mega-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.menu-overview {
   display: inline-block;
   margin-bottom: 1rem;
   color: var(--sage);
@@ -206,24 +327,25 @@ a {
   font-weight: 750;
 }
 
-.home-page .mega-menu ul {
+.mega-menu ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.home-page .mega-menu > ul {
+.mega-menu > ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem 1.6rem;
 }
 
-.home-page .mega-menu li {
+.mega-menu li {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
-.home-page .mega-menu > ul > li > a,
-.home-page .mega-menu > ul > li > ul > li > a {
+.mega-menu > ul > li > a,
+.mega-menu > ul > li > ul > li > a {
   display: inline-block;
   margin-bottom: 0.3rem;
   color: var(--ink);
@@ -232,12 +354,12 @@ a {
   text-decoration: none;
 }
 
-.home-page .mega-menu ul ul {
+.mega-menu ul ul {
   margin: 0.2rem 0 0.2rem 0.15rem;
   padding-left: 0.75rem;
 }
 
-.home-page .mega-menu ul ul a {
+.mega-menu ul ul a {
   display: inline-block;
   padding: 0.18rem 0;
   color: var(--muted);
@@ -246,7 +368,7 @@ a {
   text-decoration: none;
 }
 
-.home-page .mega-menu a:hover {
+.mega-menu a:hover {
   color: var(--sage);
   text-decoration: underline;
 }
@@ -319,12 +441,12 @@ a {
 .home-page .home-masthead h1 {
   grid-row: 2;
   align-self: end;
-  max-width: 8.2ch;
+  max-width: 9.5ch;
   margin-top: 0;
   margin-bottom: 0;
   font-family: var(--font-display);
   font-size: clamp(3.6rem, 5.25vw, 5.7rem);
-  font-weight: 400;
+  font-weight: 560;
   letter-spacing: -0.045em;
   line-height: 0.98;
   text-wrap: balance;
@@ -392,7 +514,7 @@ a {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(2.6rem, 4.15vw, 4.3rem);
-  font-weight: 400;
+  font-weight: 520;
   letter-spacing: -0.045em;
   line-height: 1.04;
   text-wrap: balance;
@@ -433,7 +555,7 @@ a {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 2.7vw, 2.55rem);
-  font-weight: 400;
+  font-weight: 520;
   letter-spacing: -0.025em;
   line-height: 1.14;
 }
@@ -546,7 +668,7 @@ a {
   text-decoration-color: currentColor;
 }
 
-.home-page .site-footer {
+.site-footer {
   display: grid;
   grid-template-columns: minmax(15rem, 0.75fr) minmax(0, 1.25fr);
   gap: 3rem;
@@ -555,13 +677,13 @@ a {
   padding: 3.5rem var(--gutter) 4rem;
 }
 
-.home-page .footer-brand img {
+.footer-brand img {
   width: min(12rem, 100%);
   height: auto;
   margin-bottom: 1rem;
 }
 
-.home-page .footer-brand p {
+.footer-brand p {
   max-width: 31rem;
   margin: 0;
   color: var(--muted);
@@ -569,7 +691,7 @@ a {
   line-height: 1.65;
 }
 
-.home-page .site-footer nav ul {
+.site-footer nav ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.65rem 1rem;
@@ -578,7 +700,7 @@ a {
   list-style: none;
 }
 
-.home-page .site-footer nav a {
+.site-footer nav a {
   color: var(--ink-soft);
   font-size: 0.74rem;
   line-height: 1.45;
@@ -586,22 +708,22 @@ a {
   text-underline-offset: 0.2em;
 }
 
-.home-page .site-footer nav a:hover {
+.site-footer nav a:hover {
   color: var(--sage);
   text-decoration-color: currentColor;
 }
 
 @media (max-width: 1080px) {
-  .home-page .header-inner {
+  .header-inner {
     gap: 1.2rem;
   }
 
-  .home-page .main-navigation {
+  .main-navigation {
     gap: 0.8rem;
   }
 
-  .home-page .nav-menu summary,
-  .home-page .header-cta {
+  .nav-menu summary,
+  .header-cta {
     font-size: 0.76rem;
   }
 
@@ -619,32 +741,28 @@ a {
 }
 
 @media (max-width: 820px) {
-  .home-page .header-inner {
+  .header-inner {
     flex-wrap: wrap;
     gap: 0.8rem 1.5rem;
     padding-block: 0.8rem;
   }
 
-  .home-page .brand {
+  .brand {
     width: 10.5rem;
   }
 
-  .home-page .main-navigation {
+  .main-navigation {
     flex: 1 0 100%;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 0.2rem 0.8rem;
   }
 
-  .home-page .nav-menu summary {
+  .nav-menu summary {
     font-size: 0.78rem;
   }
 
-  .home-page .mega-menu {
-    right: auto;
-    left: 0;
-    width: min(48rem, calc(100vw - 2rem));
-  }
+
 
   .home-page .home-masthead {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
@@ -675,35 +793,40 @@ a {
     --gutter: 1.2rem;
   }
 
-  .home-page .header-inner {
+  .content-page .page-intro h1 {
+    font-size: clamp(2.55rem, 10vw, 3.4rem);
+  }
+
+  .header-inner {
     padding-block: 0.75rem 0.5rem;
   }
 
-  .home-page .main-navigation {
+  .main-navigation {
     justify-content: flex-start;
     column-gap: 1rem;
   }
 
-  .home-page .nav-menu summary {
+  .nav-menu summary {
     font-size: 0.72rem;
   }
 
-  .home-page .header-cta {
+  .header-cta {
     margin-left: auto;
     font-size: 0.72rem;
   }
 
-  .home-page .mega-menu {
-    position: fixed;
-    top: 6.8rem;
-    right: 0.75rem;
-    left: 0.75rem;
-    width: auto;
-    max-height: calc(100dvh - 7.8rem);
+  .mega-menu {
+    max-height: var(--menu-available-height, calc(100dvh - 9rem));
     padding: 1rem;
   }
 
-  .home-page .mega-menu > ul {
+  .nav-menu summary {
+    min-height: 2.75rem;
+    padding-block: 0.65rem;
+    line-height: 1.35;
+  }
+
+  .mega-menu > ul {
     grid-template-columns: 1fr;
     gap: 0.65rem;
   }
@@ -743,7 +866,7 @@ a {
 
   .home-page .home-masthead h1 {
     order: 2;
-    max-width: 9ch;
+    max-width: 10ch;
     font-size: clamp(3.2rem, 13vw, 4.7rem);
   }
 
@@ -801,27 +924,27 @@ a {
     row-gap: 0.1rem;
   }
 
-  .home-page .site-footer {
+  .site-footer {
     display: block;
     padding-block: 2.5rem 3rem;
   }
 
-  .home-page .site-footer nav {
+  .site-footer nav {
     margin-top: 2rem;
   }
 
-  .home-page .site-footer nav ul {
+  .site-footer nav ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 380px) {
-  .home-page .main-navigation {
+  .main-navigation {
     column-gap: 0.6rem;
   }
 
-  .home-page .nav-menu summary,
-  .home-page .header-cta {
+  .nav-menu summary,
+  .header-cta {
     font-size: 0.68rem;
   }
 

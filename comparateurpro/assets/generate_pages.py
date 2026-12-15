@@ -270,13 +270,15 @@ def render_tree_list(node: dict, depth: int = 0, current_route: str = "/") -> st
 
 def render_header(tree: dict, current_route: str) -> str:
     nav = []
-    for family in NAV_ORDER:
+    for index, family in enumerate(NAV_ORDER, start=1):
         item = tree["children"].get(family)
         if not item or not item["route"]:
             continue
+        trigger_id = f"nav-trigger-{index}"
+        panel_id = f"nav-panel-{index}"
         nav.append(f'''      <details class="nav-menu">
-        <summary>{esc(NAV_LABELS[family])}</summary>
-        <div class="mega-menu">
+        <summary id="{trigger_id}" aria-controls="{panel_id}" aria-expanded="false">{esc(NAV_LABELS[family])}</summary>
+        <div class="mega-menu" id="{panel_id}" aria-labelledby="{trigger_id}">
           {route_anchor(item["route"], "Voir toute la rubrique", "menu-overview", current_route)}
 {render_tree_list(item, depth=5, current_route=current_route)}
         </div>
