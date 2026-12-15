@@ -89,7 +89,7 @@ def visitor_copy(page: dict[str, str]) -> str:
     source = page.get("objectif_contenu", "")
 
     fixed = {
-        "/": "Artisan, indépendant, dirigeant ou entreprise : explorez les assurances liées à votre métier et à vos besoins. Locaux, matériel, responsabilité, protection sociale ou retraite : repérez les sujets à examiner pour protéger votre activité.",
+        "/": "Responsabilité, locaux, matériel, protection sociale ou retraite : découvrez les assurances à examiner selon votre activité et votre situation.",
         "/assurances": "Explorez les assurances professionnelles liées à votre activité, vos locaux, vos véhicules, vos responsabilités et votre protection sociale. Découvrez aussi les pistes autour de l’épargne et de la retraite.",
         "/assurances/activite-professionnelle": "Responsabilité civile, locaux, chantiers, véhicules, cyberrisques ou protection juridique : parcourez les protections à étudier selon votre activité.",
         "/assurances/protection-sociale": "Indépendant ou employeur : explorez les solutions de protection sociale individuelle et collective selon votre situation.",
@@ -392,91 +392,108 @@ def render_form_slot(page: dict[str, str]) -> str:
     return ""
 
 
-def render_home_shortcuts(pages: list[dict[str, str]], current_route: str = "/") -> str:
-    wanted = [
-        "/assurances/multirisque-pro/locaux-professionnels",
-        "/assurances/rc-pro",
-        "/assurances/sante-prevoyance/protection-sociale-collective",
-        "/assurances/sante-prevoyance",
-        "/assurances/epargne-retraite/per-individuel",
-        "/besoins/changer-assurance-professionnelle",
-        "/besoins/renouvellement-assurance-professionnelle",
-        "/entreprises/creation-entreprise",
-        "/conseils/prix-assurance-pro",
-        "/contact/diagnostic-assurances",
+def render_home_discovery(pages: list[dict[str, str]], current_route: str = "/") -> str:
+    routes = [
+        ("/assurances/activite-professionnelle", "Assurances de l’activité professionnelle"),
+        ("/assurances/protection-sociale", "Protection sociale"),
+        ("/assurances/epargne-retraite", "Épargne, retraite et patrimoine"),
     ]
-    by_route = {p["url_proposee"]: p for p in pages}
-    labels = {
-        "/assurances/multirisque-pro/locaux-professionnels": "Assurer mes locaux",
-        "/assurances/rc-pro": "Couvrir ma responsabilité",
-        "/assurances/sante-prevoyance/protection-sociale-collective": "Protéger mes salariés",
-        "/assurances/sante-prevoyance": "Me protéger en tant que dirigeant",
-        "/assurances/epargne-retraite/per-individuel": "Préparer ma retraite",
-        "/besoins/changer-assurance-professionnelle": "Changer d’assurance",
-        "/besoins/renouvellement-assurance-professionnelle": "Renouveler mon assurance",
-        "/entreprises/creation-entreprise": "Créer mon entreprise",
-        "/conseils/prix-assurance-pro": "Comparer les tarifs",
-        "/contact/diagnostic-assurances": "Diagnostic des besoins",
-    }
-    items = [by_route[r] for r in wanted if r in by_route]
-    links = "\n".join(
-        "      <li>" + route_anchor(item["url_proposee"], labels[item["url_proposee"]], current_route=current_route) + "</li>"
-        for item in items
-    )
-    return f'''<section class="home-shortcuts" aria-labelledby="shortcuts-heading">
-  <h2 id="shortcuts-heading">Un besoin précis ?</h2>
-  <ul>
-{links}
-  </ul>
+    by_route = {page["url_proposee"]: page for page in pages}
+    entries = []
+    for route, label in routes:
+        page = by_route[route]
+        entries.append(f'''    <li>
+      <h3>{route_anchor(route, label, current_route=current_route)}</h3>
+      <p>{esc(visitor_copy(page))}</p>
+    </li>''')
+    return f'''<section class="home-univers" id="univers" aria-labelledby="univers-heading">
+  <div class="home-univers-intro">
+    <p class="section-note">Les grands sujets</p>
+    <h2 id="univers-heading">Vos responsabilités. Vos locaux. Vos équipes.</h2>
+    <p>Explorez les assurances professionnelles selon les besoins de votre activité et les projets de votre entreprise.</p>
+  </div>
+  <nav class="home-univers-nav" aria-label="Explorer les assurances professionnelles">
+    <ul>
+{chr(10).join(entries)}
+    </ul>
+  </nav>
 </section>'''
 
 
 def render_home_discovery(pages: list[dict[str, str]], current_route: str = "/") -> str:
-    solution_routes = [
-        ("/assurances/activite-professionnelle", "Assurer mon entreprise"),
+    routes = [
+        ("/assurances/activite-professionnelle", "Assurances de l’activité professionnelle"),
         ("/assurances/protection-sociale", "Protection sociale"),
         ("/assurances/epargne-retraite", "Épargne, retraite et patrimoine"),
     ]
-    entry_routes = [
-        ("/metiers", "Choisir selon mon métier"),
-        ("/entreprises", "Choisir selon mon entreprise"),
-        ("/besoins", "Partir de ma situation"),
-    ]
     by_route = {page["url_proposee"]: page for page in pages}
-
-    def entries(routes: list[tuple[str, str]], class_name: str) -> str:
-        rendered = []
-        for number, (route, label) in enumerate(routes, start=1):
-            page = by_route[route]
-            rendered.append(f'''    <li class="{class_name}">
-      <span class="entry-number" aria-hidden="true">0{number}</span>
-      <div class="entry-copy">
-        <h3>{route_anchor(route, label, current_route=current_route)}</h3>
-        <p>{esc(visitor_copy(page))}</p>
-      </div>
+    entries = []
+    for route, label in routes:
+        page = by_route[route]
+        entries.append(f'''    <li>
+      <h3>{route_anchor(route, label, current_route=current_route)}</h3>
+      <p>{esc(visitor_copy(page))}</p>
     </li>''')
-        return "\n".join(rendered)
-
-    return f'''<section class="home-discovery" aria-labelledby="discovery-heading">
-  <header class="section-heading">
-    <p class="section-kicker">Des repères pour les professionnels</p>
-    <h2 id="discovery-heading">La protection qui suit votre activité</h2>
-    <p>Parcourez les grands sujets d’assurance professionnelle et trouvez celui qui correspond à votre situation.</p>
-  </header>
-  <ul class="solution-list">
-{entries(solution_routes, "solution-entry")}
-  </ul>
-</section>
-<section class="home-paths" aria-labelledby="paths-heading">
-  <header class="section-heading">
-    <p class="section-kicker">À votre façon</p>
-    <h2 id="paths-heading">Commencer par ce qui vous concerne</h2>
-  </header>
-  <ul class="path-list">
-{entries(entry_routes, "path-entry")}
-  </ul>
+    return f'''<section class="home-univers" id="univers" aria-labelledby="univers-heading">
+  <div class="home-univers-intro">
+    <p class="section-note">Les grands sujets</p>
+    <h2 id="univers-heading">Vos responsabilités. Vos locaux. Vos équipes.</h2>
+    <p>Explorez les assurances professionnelles selon les besoins de votre activité et les projets de votre entreprise.</p>
+  </div>
+  <nav class="home-univers-nav" aria-label="Explorer les assurances professionnelles">
+    <ul>
+{chr(10).join(entries)}
+    </ul>
+  </nav>
 </section>'''
 
+
+def render_home_shortcuts(pages: list[dict[str, str]], current_route: str = "/") -> str:
+    origins = [
+        ("/metiers", "Par métier"),
+        ("/entreprises", "Par entreprise"),
+        ("/besoins", "Par besoin"),
+    ]
+    wanted = [
+        ("/assurances/multirisque-pro/locaux-professionnels", "Assurer mes locaux"),
+        ("/assurances/rc-pro", "Couvrir ma responsabilité"),
+        ("/assurances/sante-prevoyance/protection-sociale-collective", "Protéger mes salariés"),
+        ("/assurances/sante-prevoyance", "Me protéger comme dirigeant"),
+        ("/assurances/epargne-retraite/per-individuel", "Préparer ma retraite"),
+        ("/besoins/changer-assurance-professionnelle", "Changer d’assurance"),
+        ("/besoins/renouvellement-assurance-professionnelle", "Renouveler mon assurance"),
+        ("/entreprises/creation-entreprise", "Créer mon entreprise"),
+        ("/conseils/prix-assurance-pro", "Comprendre les prix"),
+        ("/contact/diagnostic-assurances", "Faire le point sur mes besoins"),
+    ]
+    origins_html = "\n".join(
+        "      <li>" + route_anchor(route, label, current_route=current_route) + "</li>"
+        for route, label in origins
+    )
+    needs_html = "\n".join(
+        "      <li>" + route_anchor(route, label, current_route=current_route) + "</li>"
+        for route, label in wanted
+    )
+    return f'''<section class="home-needs" aria-labelledby="needs-heading">
+  <div class="home-needs-inner">
+    <div class="home-needs-intro">
+      <p class="section-note">Un point de départ concret</p>
+      <h2 id="needs-heading">Que cherchez-vous à protéger&nbsp;?</h2>
+      <p>Choisissez votre métier, votre entreprise ou le besoin qui vous amène.</p>
+      <nav aria-label="Choisir un point de départ">
+        <ul class="origin-links">
+{origins_html}
+        </ul>
+      </nav>
+    </div>
+    <div class="home-needs-list">
+      <p class="needs-label">Quelques recherches fréquentes</p>
+      <ul>
+{needs_html}
+      </ul>
+    </div>
+  </div>
+</section>'''
 
 def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_levels: dict[tuple[str, ...], dict[str, str]]) -> str:
     route = page["url_proposee"]
@@ -486,7 +503,7 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
     cta_url, external = cta_target(page)
     depth = len(route.strip("/").split("/")) if route != "/" else 0
     asset_prefix = "../" * depth
-    title = "Assurance professionnelle : protégez votre activité" if route == "/" else label
+    title = "Assurance professionnelle, selon votre métier" if route == "/" else label
     description = objective
     if len(description) > 155:
         description = description[:152].rsplit(" ", 1)[0] + "…"
@@ -506,7 +523,7 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
     </section>'''
     slot = render_form_slot(page)
     if route == "/":
-        image_slot = f'<figure class="home-hero-visual"><img src="{asset_prefix}img/hero-entrepreneuse.jpg" alt="Une artisane façonne une pièce dans son atelier." width="848" height="1272"><figcaption>Le savoir-faire au cœur de chaque activité.</figcaption></figure>'
+        image_slot = f'<figure class="home-hero-visual"><img src="{asset_prefix}img/reportage-dirigeants.jpg" alt="Deux professionnels échangent autour d’un plan dans leur atelier." width="1264" height="848"></figure>'
     elif page.get("type_page") in {"Page univers", "Page secteur", "Page métier", "Page profil"}:
         image_slot = '<figure class="media-placeholder"><figcaption>Emplacement du visuel de page — à définir.</figcaption></figure>'
     else:
@@ -520,6 +537,7 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
         # Keep the provided LP URL, including all query parameters, exactly as supplied.
         assert cta_url_value == LP_BY_ROUTE[route]
     body_class = "home-page" if route == "/" else "content-page"
+    intro_class = "home-masthead" if route == "/" else "page-intro"
     return f'''<!doctype html>
 <html lang="fr" data-page-priority="{esc(page.get('priorite', ''))}">
 <head>
@@ -535,9 +553,9 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
 <main id="contenu">
   {render_breadcrumb(page, by_levels, route)}
   <article data-source-row="{esc(page.get('source_row', ''))}" data-page-type="{esc(page.get('type_page', ''))}">
-    <header class="page-intro">
+    <header class="{intro_class}">
       <p class="eyebrow">{esc(page_kicker(page))}</p>
-      <h1>{esc(label if route != '/' else 'Protégez votre activité professionnelle')}</h1>
+      <h1>{esc(label if route != '/' else 'Votre métier change tout.')}</h1>
       <p class="intro-copy">{esc(objective)}</p>
       {cta}
       {image_slot}
