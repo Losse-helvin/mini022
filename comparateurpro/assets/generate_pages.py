@@ -394,7 +394,6 @@ def render_form_slot(page: dict[str, str]) -> str:
 
 def render_home_shortcuts(pages: list[dict[str, str]], current_route: str = "/") -> str:
     wanted = [
-        "/assurances/activite-professionnelle",
         "/assurances/multirisque-pro/locaux-professionnels",
         "/assurances/rc-pro",
         "/assurances/sante-prevoyance/protection-sociale-collective",
@@ -408,7 +407,6 @@ def render_home_shortcuts(pages: list[dict[str, str]], current_route: str = "/")
     ]
     by_route = {p["url_proposee"]: p for p in pages}
     labels = {
-        "/assurances/activite-professionnelle": "Assurer mon entreprise",
         "/assurances/multirisque-pro/locaux-professionnels": "Assurer mes locaux",
         "/assurances/rc-pro": "Couvrir ma responsabilité",
         "/assurances/sante-prevoyance/protection-sociale-collective": "Protéger mes salariés",
@@ -425,8 +423,8 @@ def render_home_shortcuts(pages: list[dict[str, str]], current_route: str = "/")
         "      <li>" + route_anchor(item["url_proposee"], labels[item["url_proposee"]], current_route=current_route) + "</li>"
         for item in items
     )
-    return f'''<section aria-labelledby="shortcuts-heading">
-  <h2 id="shortcuts-heading">Entrer par mon besoin</h2>
+    return f'''<section class="home-shortcuts" aria-labelledby="shortcuts-heading">
+  <h2 id="shortcuts-heading">Un besoin précis ?</h2>
   <ul>
 {links}
   </ul>
@@ -434,27 +432,48 @@ def render_home_shortcuts(pages: list[dict[str, str]], current_route: str = "/")
 
 
 def render_home_discovery(pages: list[dict[str, str]], current_route: str = "/") -> str:
-    routes = [
-        ("/assurances/activite-professionnelle", "Assurances de l’activité professionnelle"),
+    solution_routes = [
+        ("/assurances/activite-professionnelle", "Assurer mon entreprise"),
         ("/assurances/protection-sociale", "Protection sociale"),
         ("/assurances/epargne-retraite", "Épargne, retraite et patrimoine"),
-        ("/metiers", "Découvrir par métier"),
-        ("/entreprises", "Selon la taille de votre entreprise"),
-        ("/besoins", "Selon votre besoin"),
+    ]
+    entry_routes = [
+        ("/metiers", "Choisir selon mon métier"),
+        ("/entreprises", "Choisir selon mon entreprise"),
+        ("/besoins", "Partir de ma situation"),
     ]
     by_route = {page["url_proposee"]: page for page in pages}
-    items = []
-    for route, label in routes:
-        page = by_route[route]
-        items.append(f'''    <li>
-      <figure class="visual-link"><figcaption>Visuel à définir</figcaption></figure>
-      <h3>{route_anchor(route, label, current_route=current_route)}</h3>
-      <p>{esc(visitor_copy(page))}</p>
+
+    def entries(routes: list[tuple[str, str]], class_name: str) -> str:
+        rendered = []
+        for number, (route, label) in enumerate(routes, start=1):
+            page = by_route[route]
+            rendered.append(f'''    <li class="{class_name}">
+      <span class="entry-number" aria-hidden="true">0{number}</span>
+      <div class="entry-copy">
+        <h3>{route_anchor(route, label, current_route=current_route)}</h3>
+        <p>{esc(visitor_copy(page))}</p>
+      </div>
     </li>''')
+        return "\n".join(rendered)
+
     return f'''<section class="home-discovery" aria-labelledby="discovery-heading">
-  <h2 id="discovery-heading">Explorez selon votre activité et vos projets</h2>
-  <ul>
-{chr(10).join(items)}
+  <header class="section-heading">
+    <p class="section-kicker">Des repères pour les professionnels</p>
+    <h2 id="discovery-heading">La protection qui suit votre activité</h2>
+    <p>Parcourez les grands sujets d’assurance professionnelle et trouvez celui qui correspond à votre situation.</p>
+  </header>
+  <ul class="solution-list">
+{entries(solution_routes, "solution-entry")}
+  </ul>
+</section>
+<section class="home-paths" aria-labelledby="paths-heading">
+  <header class="section-heading">
+    <p class="section-kicker">À votre façon</p>
+    <h2 id="paths-heading">Commencer par ce qui vous concerne</h2>
+  </header>
+  <ul class="path-list">
+{entries(entry_routes, "path-entry")}
   </ul>
 </section>'''
 
@@ -486,7 +505,12 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
       </ul>
     </section>'''
     slot = render_form_slot(page)
-    image_slot = '<figure class="media-placeholder"><figcaption>Emplacement du visuel de page — à définir.</figcaption></figure>' if page.get("type_page") in {"Accueil", "Page univers", "Page secteur", "Page métier", "Page profil"} else ''
+    if route == "/":
+        image_slot = f'<figure class="home-hero-visual"><img src="{asset_prefix}img/hero-entrepreneuse.jpg" alt="Une artisane façonne une pièce dans son atelier." width="848" height="1272"><figcaption>Le savoir-faire au cœur de chaque activité.</figcaption></figure>'
+    elif page.get("type_page") in {"Page univers", "Page secteur", "Page métier", "Page profil"}:
+        image_slot = '<figure class="media-placeholder"><figcaption>Emplacement du visuel de page — à définir.</figcaption></figure>'
+    else:
+        image_slot = ""
     home_modules = (render_home_discovery(pages, route) + "\n" + render_home_shortcuts(pages, route)) if route == "/" else ""
     legal_note = ''
     if page.get("type_page") == "Information":
@@ -495,6 +519,7 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
         cta_url_value = cta_url
         # Keep the provided LP URL, including all query parameters, exactly as supplied.
         assert cta_url_value == LP_BY_ROUTE[route]
+    body_class = "home-page" if route == "/" else "content-page"
     return f'''<!doctype html>
 <html lang="fr" data-page-priority="{esc(page.get('priorite', ''))}">
 <head>
@@ -505,7 +530,7 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
   <link rel="stylesheet" href="{asset_prefix}style.css">
   <script src="{asset_prefix}script.js" defer></script>
 </head>
-<body>
+<body class="{body_class}">
 {render_header(tree, route).replace('{ASSET_PREFIX}', asset_prefix)}
 <main id="contenu">
   {render_breadcrumb(page, by_levels, route)}
@@ -544,8 +569,12 @@ def main() -> None:
     LOGO_TARGET.parent.mkdir(parents=True, exist_ok=True)
     if LOGO_SOURCE.exists():
         shutil.copy2(LOGO_SOURCE, LOGO_TARGET)
-    (SITE / "style.css").write_text("/* Étape 2 : emplacement du système CSS à réaliser à l’étape 3. */\n", encoding="utf-8")
-    (SITE / "script.js").write_text("// Étape 2 : emplacement du JavaScript ; le menu natif <details> fonctionne sans script.\n", encoding="utf-8")
+    css_file = SITE / "style.css"
+    js_file = SITE / "script.js"
+    if not css_file.exists():
+        css_file.write_text("/* Système CSS du site. */\n", encoding="utf-8")
+    if not js_file.exists():
+        js_file.write_text("// Le menu natif <details> fonctionne sans script.\n", encoding="utf-8")
     print(f"Généré : {len(pages)} routes HTML sous {SITE}")
 
 
