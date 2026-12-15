@@ -248,53 +248,118 @@ def route_anchor(route: str, label: str, cls: str = "", current_route: str = "/"
     return f'<a{class_attr} href="{esc(index_href(route, current_route))}">{esc(label)}</a>'
 
 
-def render_tree_list(node: dict, depth: int = 0, current_route: str = "/") -> str:
+def render_menu_links(
+    node: dict,
+    current_route: str = "/",
+    list_id: str = "",
+    list_class: str = "menu-links",
+    seen_lp: set[str] | None = None,
+) -> str:
+    """Render sitemap descendants, preserving hierarchy and deduplicating LP targets."""
+    if seen_lp is None:
+        seen_lp = set()
     if not node["children"]:
         return ""
-    indent = "  " * depth
+    id_attr = f' id="{esc(list_id)}"' if list_id else ""
+    class_attr = f' class="{esc(list_class)}"' if list_class else ""
     items = []
     for child in node["children"].values():
         if not child["route"]:
             continue
-        nested = render_tree_list(child, depth + 1, current_route)
-        links = [route_anchor(child["route"], child["label"], current_route=current_route)]
+        links = [route_anchor(child["route"], child["label"], "menu-leaf-link", current_route)]
         lp = LP_BY_ROUTE.get(child["route"])
-        if lp:
-            links.append(route_anchor(lp, "Demander des devis", current_route=current_route))
-        inner = "\n".join("  " * (depth + 2) + link for link in links)
+        if lp and lp not in seen_lp:
+            links.append(route_anchor(lp, "Demander des devis", "menu-lead-link", current_route))
+            seen_lp.add(lp)
+        nested = render_menu_links(child, current_route, seen_lp=seen_lp)
+        content = "\n".join(f"        {link}" for link in links)
         if nested:
-            inner += "\n" + nested
-        items.append("  " * (depth + 1) + "<li>\n" + inner + "\n" + "  " * (depth + 1) + "</li>")
-    return indent + "<ul>\n" + "\n".join(items) + "\n" + indent + "</ul>"
+            content += "\n" + "\n".join("  " + line for line in nested.splitlines())
+        items.append(f"      <li>\n{content}\n      </li>")
+    return f'<ul{id_attr}{class_attr}>\n' + "\n".join(items) + "\n    </ul>"
+
+
+def render_menu_groups(item: dict, menu_index: int, current_route: str) -> str:
+    groups = []
+    seen_lp: set[str] = set()
+    for group_index, child in enumerate(item["children"].values(), start=1):
+        if not child["route"]:
+            continue
+        label = child["label"]
+        group_id = f"menu-links-{menu_index}-{group_index}"
+        children = render_menu_links(child, current_route, group_id, "menu-links", seen_lp)
+        lp = LP_BY_ROUTE.get(child["route"])
+        lead_link = ""
+        if lp and lp not in seen_lp:
+            lead_link = route_anchor(lp, "Demander des devis", "menu-lead-link", current_route)
+            seen_lp.add(lp)
+        toggle = ""
+        if children:
+            toggle = f'''
+          <button class="menu-group-toggle" type="button" aria-controls="{group_id}" aria-expanded="false" aria-label="Afficher les sous-rubriques de {esc(label)}" hidden>
+            <span class="menu-toggle-label" aria-hidden="true">Afficher</span>
+          </button>'''
+        groups.append(f'''    <li class="menu-group">
+      <div class="menu-group-heading">
+        {route_anchor(child["route"], label, "menu-group-title", current_route)}{toggle}
+      </div>
+{("      " + lead_link) if lead_link else ""}
+{("      " + children.replace(chr(10), chr(10) + "      ")) if children else ""}
+    </li>''')
+    return "\n".join(groups)
+
+
+def render_menu_template(family: str, item: dict, menu_index: int, current_route: str) -> str:
+    panel_title = NAV_LABELS[family]
+    page = item["page"]
+    slug = {
+        "Assurances à comparer": "assurances",
+        "Votre métier": "metiers",
+        "Votre entreprise": "entreprises",
+        "Votre besoin": "besoins",
+        "Conseils et ressources": "conseils",
+    }[family]
+    heading_id = f"site-menu-heading-{menu_index}"
+    return f'''<template id="site-navigation-template-{menu_index}">
+  <div class="mega-panel mega-panel--{slug}">
+    <div class="mega-panel-intro">
+      <p class="mega-panel-kicker">{esc(page_kicker(page))}</p>
+      <h2 id="{heading_id}">{esc(panel_title)}</h2>
+      <p>{esc(visitor_copy(page))}</p>
+      {route_anchor(item["route"], "Voir toute la rubrique", "menu-overview", current_route)}
+    </div>
+    <nav class="mega-panel-directory" aria-label="Rubriques : {esc(panel_title)}">
+      <ul class="menu-groups">
+{render_menu_groups(item, menu_index, current_route)}
+      </ul>
+    </nav>
+  </div>
+</template>'''
 
 
 def render_header(tree: dict, current_route: str) -> str:
     nav = []
-    for index, family in enumerate(NAV_ORDER, start=1):
+    templates = []
+    for menu_index, family in enumerate(NAV_ORDER, start=1):
         item = tree["children"].get(family)
         if not item or not item["route"]:
             continue
-        trigger_id = f"nav-trigger-{index}"
-        panel_id = f"nav-panel-{index}"
-        nav.append(f'''      <details class="nav-menu">
-        <summary id="{trigger_id}" aria-controls="{panel_id}" aria-expanded="false">{esc(NAV_LABELS[family])}</summary>
-        <div class="mega-menu" id="{panel_id}" aria-labelledby="{trigger_id}">
-          {route_anchor(item["route"], "Voir toute la rubrique", "menu-overview", current_route)}
-{render_tree_list(item, depth=5, current_route=current_route)}
-        </div>
-      </details>''')
-    nav_markup = "\n".join(nav)
+        trigger_id = f"nav-trigger-{menu_index}"
+        template_id = f"site-navigation-template-{menu_index}"
+        nav.append(f'''      <button class="nav-trigger" type="button" id="{trigger_id}" aria-controls="site-navigation-panel" aria-expanded="false" data-menu-template="{template_id}">{esc(NAV_LABELS[family])}</button>''')
+        templates.append(render_menu_template(family, item, menu_index, current_route))
     return f'''<a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="{esc(index_href('/', current_route))}" aria-label="Comparateur Pro — accueil"><img src="{{ASSET_PREFIX}}img/black_logo_comparateurpro-p-1080.png" alt="Comparateur Pro" width="240" height="52"></a>
     <nav class="main-navigation" aria-label="Navigation principale">
-{nav_markup}
+{chr(10).join(nav)}
       <a class="header-cta" href="{esc(index_href('/contact/devis', current_route))}">Demander des devis</a>
     </nav>
   </div>
+  <div class="mega-menu" id="site-navigation-panel" role="region" aria-label="Navigation secondaire" hidden></div>
+{chr(10).join(templates)}
 </header>'''
-
 
 def render_footer(tree: dict, current_route: str) -> str:
     sections = []

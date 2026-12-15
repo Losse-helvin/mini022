@@ -1,132 +1,153 @@
-// Menus de navigation partagés : un état central pour les interactions souris,
-// clavier et tactile. La structure <details>/<summary> reste fonctionnelle sans JS.
+// Navigation éditoriale à panneau unique. Les boutons natifs assurent l'activation
+// clavier et tactile; un seul état central pilote le panneau et ses sous-rubriques.
 (() => {
   "use strict";
 
   const navigation = document.querySelector(".main-navigation");
-  if (!navigation) return;
+  const header = navigation?.closest(".site-header");
+  const panel = header?.querySelector("#site-navigation-panel");
+  if (!navigation || !header || !panel) return;
 
-  const menus = Array.from(navigation.querySelectorAll(":scope > details.nav-menu"));
-  if (menus.length === 0) return;
+  const triggers = Array.from(navigation.querySelectorAll(".nav-trigger[data-menu-template]"));
+  if (triggers.length === 0) return;
 
-  let activeMenu = menus.find((menu) => menu.open) || null;
+  const mobileQuery = window.matchMedia
+    ? window.matchMedia("(max-width: 680px)")
+    : { matches: window.innerWidth <= 680 };
+  let activeTrigger = null;
+  let lastMobileMode = mobileQuery.matches;
+  let transitionToken = 0;
 
-  const summaryFor = (menu) => menu.querySelector(":scope > summary");
-
-  function reflectState(menu, expanded) {
-    const summary = summaryFor(menu);
-    if (summary) summary.setAttribute("aria-expanded", String(expanded));
+  function updatePanelHeight() {
+    if (panel.hidden) return;
+    const headerBottom = header.getBoundingClientRect().bottom;
+    const available = Math.max(120, window.innerHeight - Math.max(0, headerBottom) - 16);
+    panel.style.setProperty("--panel-available-height", `${available}px`);
   }
 
-  function positionPanel(menu) {
-    const summary = summaryFor(menu);
-    const panel = menu.querySelector(":scope > .mega-menu");
-    if (!summary || !panel || !navigation.isConnected || !menu.isConnected) return;
+  function configureSubmenus(reset = false) {
+    const isMobile = mobileQuery.matches;
+    const modeChanged = isMobile !== lastMobileMode;
+    if (!reset && !modeChanged) return;
+    lastMobileMode = isMobile;
 
-    const triggerRect = summary.getBoundingClientRect();
-    const headerInner = navigation.closest(".header-inner");
-    const headerStyles = headerInner ? window.getComputedStyle(headerInner) : null;
-    const gutter = Number.parseFloat(headerStyles?.paddingInlineStart || "") || 20;
-    const rootFontSize = Number.parseFloat(
-      window.getComputedStyle(document.documentElement).fontSize || "16",
-    ) || 16;
-    const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
-    const viewportHeight = window.innerHeight;
-    const panelWidth = Math.max(0, Math.min(60 * rootFontSize, viewportWidth - 2 * gutter));
-    const left = Math.max(gutter, Math.min(triggerRect.left, viewportWidth - gutter - panelWidth));
-    const top = Math.max(0, triggerRect.bottom + 8);
-    const availableHeight = Math.max(80, viewportHeight - top - gutter);
-
-    panel.style.setProperty("--menu-left", `${left}px`);
-    panel.style.setProperty("--menu-top", `${top}px`);
-    panel.style.setProperty("--menu-width", `${panelWidth}px`);
-    panel.style.setProperty("--menu-available-height", `${availableHeight}px`);
-  }
-
-  function setOpenMenu(nextMenu) {
-    for (const menu of menus) {
-      const shouldOpen = menu === nextMenu;
-      if (menu.open !== shouldOpen) menu.open = shouldOpen;
-      reflectState(menu, shouldOpen);
+    for (const toggle of panel.querySelectorAll(".menu-group-toggle")) {
+      const list = document.getElementById(toggle.getAttribute("aria-controls"));
+      if (!list) continue;
+      toggle.hidden = !isMobile;
+      toggle.setAttribute("aria-expanded", "false");
+      list.hidden = isMobile;
+      const label = toggle.querySelector(".menu-toggle-label");
+      if (label) label.textContent = "Afficher";
+      const title = toggle.closest(".menu-group-heading")?.querySelector(".menu-group-title")?.textContent.trim();
+      if (title) toggle.setAttribute("aria-label", `Afficher les sous-rubriques de ${title}`);
     }
-    activeMenu = nextMenu;
-    if (activeMenu) positionPanel(activeMenu);
   }
 
-  function closeMenus({ restoreFocus = false } = {}) {
-    const previouslyActive = activeMenu || menus.find((menu) => menu.open) || null;
-    for (const menu of menus) {
-      if (menu.open) menu.open = false;
-      reflectState(menu, false);
+  function closePanel({ restoreFocus = false } = {}) {
+    transitionToken += 1;
+    const previousTrigger = activeTrigger;
+    for (const trigger of triggers) trigger.setAttribute("aria-expanded", "false");
+    activeTrigger = null;
+    panel.classList.remove("is-open", "is-switching");
+    panel.hidden = true;
+    panel.removeAttribute("aria-labelledby");
+    if (restoreFocus && previousTrigger) previousTrigger.focus();
+  }
+
+  function openPanel(trigger) {
+    const template = document.getElementById(trigger.dataset.menuTemplate);
+    if (!(template instanceof HTMLTemplateElement)) return;
+
+    const replacing = !panel.hidden && activeTrigger !== null;
+    const token = ++transitionToken;
+    for (const candidate of triggers) {
+      candidate.setAttribute("aria-expanded", String(candidate === trigger));
     }
-    activeMenu = null;
-    if (restoreFocus && previouslyActive) summaryFor(previouslyActive)?.focus();
+    activeTrigger = trigger;
+    panel.replaceChildren(template.content.cloneNode(true));
+    panel.scrollTop = 0;
+    panel.setAttribute("aria-labelledby", trigger.id);
+    panel.hidden = false;
+    configureSubmenus(true);
+    updatePanelHeight();
+
+    if (replacing) {
+      panel.classList.add("is-open", "is-switching");
+      requestAnimationFrame(() => {
+        if (token === transitionToken && activeTrigger === trigger) panel.classList.remove("is-switching");
+      });
+    } else {
+      panel.classList.remove("is-switching", "is-open");
+      requestAnimationFrame(() => {
+        if (token === transitionToken && activeTrigger === trigger) panel.classList.add("is-open");
+      });
+    }
   }
 
-  // Keep state coherent if a browser/native details toggle changes a menu outside
-  // the delegated click path (for example, assistive technology activation).
-  for (const menu of menus) {
-    menu.addEventListener("toggle", () => {
-      reflectState(menu, menu.open);
-      if (menu.open) {
-        activeMenu = menu;
-        for (const other of menus) {
-          if (other !== menu && other.open) {
-            other.open = false;
-            reflectState(other, false);
-          }
-        }
-        positionPanel(menu);
-      } else if (activeMenu === menu) {
-        activeMenu = null;
-      }
-    });
+  function toggleSubmenu(toggle) {
+    if (!mobileQuery.matches || !panel.contains(toggle)) return;
+    const list = document.getElementById(toggle.getAttribute("aria-controls"));
+    if (!list) return;
+    const shouldOpen = toggle.getAttribute("aria-expanded") !== "true";
+
+    // Only one first-level branch is expanded in the mobile panel at a time.
+    for (const other of panel.querySelectorAll(".menu-group-toggle")) {
+      const otherList = document.getElementById(other.getAttribute("aria-controls"));
+      const expanded = other === toggle && shouldOpen;
+      other.setAttribute("aria-expanded", String(expanded));
+      if (otherList) otherList.hidden = !expanded;
+      const label = other.querySelector(".menu-toggle-label");
+      if (label) label.textContent = expanded ? "Masquer" : "Afficher";
+      const title = other.closest(".menu-group-heading")?.querySelector(".menu-group-title")?.textContent.trim();
+      if (title) other.setAttribute("aria-label", `${expanded ? "Masquer" : "Afficher"} les sous-rubriques de ${title}`);
+    }
   }
 
-  // Keep the panel anchored to its trigger and inside the viewport after reflow.
-  const repositionActivePanel = () => {
-    if (activeMenu) positionPanel(activeMenu);
-  };
-  window.addEventListener("resize", repositionActivePanel, { passive: true });
-  window.addEventListener("scroll", repositionActivePanel, { passive: true, capture: true });
-
-  // One delegated handler owns menu clicks and outside-click dismissal.
+  // A single delegated click handler arbitrates parent and mobile branch controls.
   document.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
 
-    const summary = target.closest(".main-navigation > .nav-menu > summary");
-    const menu = summary?.closest("details.nav-menu");
-    if (summary && menu && navigation.contains(menu)) {
-      // Prevent the independent native <details> toggles from stacking menus.
+    const trigger = target.closest(".nav-trigger[data-menu-template]");
+    if (trigger && navigation.contains(trigger)) {
       event.preventDefault();
-      setOpenMenu(menu.open ? null : menu);
+      if (activeTrigger === trigger) closePanel();
+      else openPanel(trigger);
       return;
     }
 
-    const clickedMenu = target.closest(".main-navigation > .nav-menu");
-    const clickedLink = target.closest(".mega-menu a[href]");
-    if (clickedLink || (activeMenu && (!clickedMenu || clickedMenu !== activeMenu))) {
-      closeMenus();
+    const submenuToggle = target.closest(".menu-group-toggle");
+    if (submenuToggle && panel.contains(submenuToggle)) {
+      event.preventDefault();
+      toggleSubmenu(submenuToggle);
       return;
     }
 
-    if (!navigation.contains(target)) closeMenus();
+    if (panel.contains(target)) {
+      if (target.closest("a[href]")) closePanel();
+      return;
+    }
+
+    closePanel();
   });
 
-  // Moving keyboard focus out of an open disclosure also dismisses it.
+  // Tabbing away from the open panel dismisses it; its own links remain reachable.
   document.addEventListener("focusin", (event) => {
+    if (!activeTrigger) return;
     const target = event.target instanceof Element ? event.target : null;
-    if (activeMenu && (!target || !activeMenu.contains(target))) closeMenus();
+    if (target && (panel.contains(target) || triggers.includes(target.closest(".nav-trigger")))) return;
+    closePanel();
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || !activeMenu) return;
+    if (event.key !== "Escape" || !activeTrigger) return;
     event.preventDefault();
-    closeMenus({ restoreFocus: true });
+    closePanel({ restoreFocus: true });
   });
 
-  // Support pages rendered with one disclosure already open.
-  for (const menu of menus) reflectState(menu, menu.open);
-  if (activeMenu) setOpenMenu(activeMenu);
+  window.addEventListener("resize", () => {
+    configureSubmenus();
+    updatePanelHeight();
+  }, { passive: true });
 })();
