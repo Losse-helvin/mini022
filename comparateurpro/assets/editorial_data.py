@@ -270,11 +270,11 @@ INFO_COPY = {
 }
 
 IMAGE_BY_ROUTE_PREFIX = [
-    (("/metiers/btp", "/assurances/construction"), "reportage-artisan.jpg", "Deux professionnels du bâtiment consultent un plan dans un atelier."),
-    (("/metiers/commerces", "/metiers/hotellerie-restauration", "/metiers/artisanat", "/assurances/multirisque-pro/locaux-professionnels/local-commercial"), "reportage-commerce.jpg", "Deux professionnelles préparent et organisent le travail dans une boulangerie."),
-    (("/metiers/commerce-de-gros", "/metiers/industrie", "/metiers/transport-logistique", "/assurances/vehicules-pro", "/assurances/multirisque-pro/locaux-professionnels/entrepot", "/assurances/multirisque-pro/locaux-professionnels/usine-locaux-industriels"), "reportage-logistique.jpg", "Deux professionnels vérifient des informations dans un entrepôt."),
+    (("/metiers/btp", "/assurances/construction"), "metiers/batiment-artisan.jpg", "Deux professionnels du bâtiment consultent un plan dans un atelier."),
+    (("/metiers/commerces", "/metiers/hotellerie-restauration", "/metiers/artisanat", "/assurances/multirisque-pro/locaux-professionnels/local-commercial"), "metiers/commerce-boulangerie.jpg", "Deux professionnelles préparent et organisent le travail dans une boulangerie."),
+    (("/metiers/commerce-de-gros", "/metiers/industrie", "/metiers/transport-logistique", "/assurances/vehicules-pro", "/assurances/multirisque-pro/locaux-professionnels/entrepot", "/assurances/multirisque-pro/locaux-professionnels/usine-locaux-industriels"), "metiers/logistique-entrepot.jpg", "Deux professionnels vérifient des informations dans un entrepôt."),
 ]
-DEFAULT_EDITORIAL_IMAGE = ("reportage-dirigeants-equipe.jpg", "Une petite équipe échange autour d’un plan dans son espace de travail.")
+DEFAULT_EDITORIAL_IMAGE = ("equipe/equipe-dirigeants.jpg", "Une petite équipe échange autour d’un plan dans son espace de travail.")
 
 LEGAL_VALIDATION_ROUTES = {
     "/informations/mentions-legales",
