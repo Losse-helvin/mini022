@@ -44,6 +44,11 @@ NON_DIRECT_LEAD_ROUTES = {
     "/metiers/hotellerie-restauration/hotel",
     "/metiers/artisanat",
     "/metiers/artisanat/coiffure-esthetique",
+    "/metiers/industrie",
+    "/metiers/services-conseil",
+    "/metiers/services-conseil/consultant",
+    "/metiers/services-conseil/freelance-informatique",
+    "/metiers/services-conseil/agence-communication",
 }
 EDITORIAL_MOTION_ROUTES = {
     "/assurances/rc-pro/rc-dirigeants",
@@ -1204,6 +1209,11 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
         "/metiers/hotellerie-restauration/hotel": "Consulter les parcours disponibles",
         "/metiers/artisanat": "Consulter les parcours disponibles",
         "/metiers/artisanat/coiffure-esthetique": "Consulter les parcours disponibles",
+        "/metiers/industrie": "Consulter les parcours disponibles",
+        "/metiers/services-conseil": "Consulter les parcours disponibles",
+        "/metiers/services-conseil/consultant": "Consulter le parcours indiqué",
+        "/metiers/services-conseil/freelance-informatique": "Consulter les parcours disponibles",
+        "/metiers/services-conseil/agence-communication": "Consulter les parcours disponibles",
         "/assistance/nous-contacter": "Comprendre le fonctionnement du service",
         "/assistance/suivi-demande": "Comprendre le fonctionnement du service",
     }
