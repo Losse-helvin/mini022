@@ -63,6 +63,11 @@ EDITORIAL_MOTION_ROUTES = {
     "/assurances/sante-prevoyance",
     "/assurances/sante-prevoyance/loi-madelin",
     "/assurances/sante-prevoyance/sante-independants",
+    "/assurances/sante-prevoyance/prevoyance-independants",
+    "/assurances/sante-prevoyance/prevoyance-dirigeant",
+    "/assurances/sante-prevoyance/protection-sociale-collective",
+    "/assurances/sante-prevoyance/mutuelle-collective",
+    "/assurances/sante-prevoyance/prevoyance-collective",
 }
 
 REPO = Path(__file__).resolve().parents[2]
@@ -117,9 +122,13 @@ CTA_ROUTE_OVERRIDES = {
 }
 LP_BY_ROUTE = {
     "/assurances/sante-prevoyance": "https://www.comparateurpro.fr/assurance-tns-pro-v2-adw?ltm_source=ADW&ltm_category=462&ltm_typ=typ-categories",
+    "/assurances/sante-prevoyance/prevoyance-independants": "https://www.comparateurpro.fr/assurance-tns-pro-v2-adw?ltm_source=ADW&ltm_category=462&ltm_typ=typ-categories",
+    "/assurances/sante-prevoyance/prevoyance-dirigeant": "https://www.comparateurpro.fr/assurance-tns-pro-v2-adw?ltm_source=ADW&ltm_category=462&ltm_typ=typ-categories",
     "/assurances/sante-prevoyance/sante-independants": "https://www.comparateurpro.fr/assurance-tns-pro-v2-adw?ltm_source=ADW&ltm_category=462&ltm_typ=typ-categories",
     "/assurances/sante-prevoyance/loi-madelin": "https://www.comparateurpro.fr/assurance-tns-pro-v2-adw?ltm_source=ADW&ltm_category=462&ltm_typ=typ-categories",
     "/assurances/sante-prevoyance/protection-sociale-collective": "https://www.comparateurpro.fr/protection-sociale-collective/?ltm_source=ADW&ltm_category=462&ltm_typ=typ-categories",
+    "/assurances/sante-prevoyance/mutuelle-collective": "https://www.comparateurpro.fr/protection-sociale-collective/?ltm_source=ADW&ltm_category=462&ltm_typ=typ-categories",
+    "/assurances/sante-prevoyance/prevoyance-collective": "https://www.comparateurpro.fr/protection-sociale-collective/?ltm_source=ADW&ltm_category=462&ltm_typ=typ-categories",
     "/metiers/services-conseil/consultant": "https://www.comparateurpro.fr/assurance-consultant-societe-conseil-v2/?ltm_source=ADW&ltm_category=462&ltm_typ=typ-categories",
     "/metiers/agriculture": "https://www.comparateurpro.fr/assurance/agriculteur?ltm_source=ADW&ltm_category=462&ltm_typ=typ-categories",
 }
