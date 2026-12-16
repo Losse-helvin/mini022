@@ -262,4 +262,50 @@ SECTION_VISUALS = {
             "Un propriétaire montre les éléments fixes d’un local à un locataire qui examine des rayonnages mobiles.",
         ),
     },
+    "/assurances/protection-juridique": {
+        "Comprendre le parcours d’assistance": (
+            "generated/pj-mediation-consultation.jpg",
+            "Une cheffe d’entreprise échange avec une personne de médiation lors d’un rendez-vous calme.",
+        ),
+        "Décrire le type de différend possible": (
+            "generated/pj-business-dispute-discussion.jpg",
+            "Deux commerçantes discutent d’un désaccord de livraison dans une réserve professionnelle.",
+        ),
+    },
+    "/assurances/protection-sociale": {
+        "Commencer par les personnes concernées": (
+            "generated/protection-sociale-team-exchange.jpg",
+            "Une responsable RH échange avec des salariés dans l’espace de pause d’une entreprise.",
+        ),
+        "Choisir sans multiplier les étapes": (
+            "generated/protection-sociale-team-questions.jpg",
+            "Une responsable RH répond aux questions de collègues dans leurs locaux professionnels.",
+        ),
+    },
+    "/assurances/sante-prevoyance": {
+        "Comparer les postes de santé avec les documents": (
+            "generated/sante-prevoyance-independent-consult.jpg",
+            "Une indépendante discute avec une professionnelle de santé dans un cabinet de consultation.",
+        ),
+        "Préparer les informations utiles": (
+            "generated/sante-prevoyance-documents-preparation.jpg",
+            "Une boulangère prépare des documents neutres dans l’arrière-boutique de son commerce.",
+        ),
+    },
+    "/assurances/sante-prevoyance/loi-madelin": {
+        "Un nom qui recouvre des contrats et besoins différents": (
+            "generated/madelin-contract-options.jpg",
+            "Une graphiste indépendante et une conseillère consultent des documents sans texte lisible dans un studio.",
+        ),
+        "Référence fiscale": (
+            "generated/madelin-accounting-review.jpg",
+            "Un artisan et une comptable examinent ensemble des feuilles de travail dans un atelier.",
+        ),
+    },
+    "/assurances/sante-prevoyance/sante-independants": {
+        "Comparer à partir des remboursements écrits": (
+            "generated/sante-independants-clinic-visit.jpg",
+            "Un travailleur indépendant échange avec une praticienne dans une salle de consultation.",
+        ),
+    },
 }
