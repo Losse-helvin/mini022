@@ -81,7 +81,7 @@ CTA_ROUTES = {
     "Nous contacter": "/assistance/nous-contacter",
 }
 CTA_ROUTE_OVERRIDES = {
-    "/assurances/activite-professionnelle": "/assurances/rc-pro",
+    "/assurances/activite-professionnelle": "/contact/diagnostic-assurances",
     "/contact/devis": "/assurances",
     "/contact/rappel": "/assistance/nous-contacter",
     "/contact/diagnostic-assurances": "/contact/devis",
@@ -155,7 +155,7 @@ def visitor_copy(page: dict[str, str]) -> str:
         return INFO_COPY[route]["intro"]
 
     fixed = {
-        "/": "Responsabilité, locaux, matériel, protection sociale ou retraite : découvrez les assurances à examiner selon votre activité et votre situation.",
+        "/": "Repérez les assurances professionnelles à étudier selon votre activité, vos responsabilités, vos locaux et les personnes concernées.",
         "/assurances": "Explorez les assurances professionnelles liées à votre activité, vos locaux, vos véhicules, vos responsabilités et votre protection sociale. Découvrez aussi les pistes autour de l’épargne et de la retraite.",
         "/assurances/activite-professionnelle": "Responsabilité civile, locaux, chantiers, véhicules, cyberrisques ou protection juridique : parcourez les protections à étudier selon votre activité.",
         "/assurances/protection-sociale": "Indépendant ou employeur : explorez les solutions de protection sociale individuelle et collective selon votre situation.",
@@ -939,7 +939,19 @@ def render_rich_content(page: dict[str, str], content: dict) -> str:
         elif kind == "table":
             headers = "".join(f'<th scope="col">{esc(value)}</th>' for value in section["headers"])
             rows = "".join('<tr>' + "".join(f'<td>{esc(value)}</td>' for value in row) + '</tr>' for row in section["rows"])
-            body = f'<div class="rich-table-wrap"><table><thead><tr>{headers}</tr></thead><tbody>{rows}</tbody></table></div>'
+            compact_class = " rich-table-wrap--compact" if section.get("compact") else ""
+            body = f'<div class="rich-table-wrap{compact_class}"><table><thead><tr>{headers}</tr></thead><tbody>{rows}</tbody></table></div>'
+        elif kind == "links":
+            cards = []
+            for item in section["items"]:
+                cards.append(f'<li><a class="rich-link-card" href="{esc(index_href(item["route"], page["url_proposee"]))}"><span>{esc(item["label"])}</span><p>{esc(item["description"])}</p></a></li>')
+            body = f'<ul class="rich-link-cards">{"".join(cards)}</ul>'
+        elif kind == "visual":
+            route = page["url_proposee"]
+            depth = len(route.strip("/").split("/")) if route != "/" else 0
+            image_src = "../" * depth + "img/" + section["image"]
+            caption = f'<figcaption>{esc(section["caption"])}</figcaption>' if section.get("caption") else ""
+            body = f'<figure class="rich-visual"><img src="{esc(image_src)}" alt="{esc(section["alt"])}" width="1264" height="848" loading="lazy" decoding="async">{caption}</figure>'
         elif kind == "faq":
             entries = "".join(f'<details><summary>{esc(question)}</summary><p>{esc(answer)}</p></details>' for question, answer in section["items"])
             body = f'<div class="rich-faq">{entries}</div>'
@@ -974,7 +986,17 @@ def render_content_sections(page: dict[str, str], pages: list[dict[str, str]], b
     elif kind == "Information":
         sections.append(render_information_content(page))
     elif route == "/":
-        sections.append('''<section class="home-service-note editorial-section">
+        sections.append(f'''<section class="home-orientation" aria-labelledby="home-orientation-heading">
+  <p class="section-note">Préparer votre recherche</p>
+  <h2 id="home-orientation-heading">Une demande utile commence par votre activité réelle</h2>
+  <p>Avant de comparer, notez les prestations que vous réalisez, les lieux concernés, les personnes impliquées et les biens utilisés. Ces repères aident à décrire un besoin sans supposer qu’une même formule conviendra à toutes les entreprises.</p>
+  <ol class="rich-steps">
+    <li><span class="step-number">01</span><span>Décrivez votre activité principale, vos interventions et les changements récents.</span></li>
+    <li><span class="step-number">02</span><span>Repérez séparément les responsabilités, les locaux, les équipements, les véhicules et les besoins des personnes.</span></li>
+    <li><span class="step-number">03</span><span>Parcourez {route_anchor("/assurances/activite-professionnelle", "les assurances de l’activité professionnelle", current_route=route)} ou les entrées par métier et besoin, puis comparez les conditions écrites avec l’assureur.</span></li>
+  </ol>
+</section>
+<section class="home-service-note editorial-section">
   <h2>Un service de mise en relation, pas un assureur</h2>
   <p>Vous explorez votre besoin et pouvez, selon le parcours, transmettre une demande à un assureur partenaire. Celui-ci étudie votre situation et reste responsable de ses offres, conditions et contrats.</p>
   <p>Les assurances, garanties et tarifs dépendent de votre situation et des contrats proposés. Aucun devis instantané ni comparaison exhaustive n’est promis.</p>
@@ -1099,6 +1121,8 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
     objective = custom_content["description"] if custom_content else visitor_copy(page)
     cta_label = preview.get("cta", page.get("cta_principal", "Demander des devis")) if preview else page.get("cta_principal", "Demander des devis")
     cta_overrides = {
+        "/assurances/activite-professionnelle": "Faire le point sur mes besoins",
+        "/assurances/rc-pro/rc-exploitation": "Préparer ma demande RC exploitation",
         "/contact/devis": "Voir les parcours existants",
         "/contact/rappel": "Consulter les options de contact",
         "/contact/diagnostic-assurances": "Voir les étapes du parcours",
@@ -1112,7 +1136,12 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
     asset_prefix = "../" * depth
     title = custom_content["title"] if custom_content else ("Assurance professionnelle selon votre activité | Comparateur Pro" if route == "/" else f"{label} | Comparateur Pro")
     description = custom_content["description"] if custom_content else objective
-    h1 = preview["h1"] if preview else (label if route != "/" else "Votre métier change tout.")
+    if preview:
+        h1 = preview["h1"]
+    elif custom_content and custom_content.get("h1"):
+        h1 = custom_content["h1"]
+    else:
+        h1 = label if route != "/" else "Votre métier change tout."
     if len(description) > 155:
         description = description[:152].rsplit(" ", 1)[0] + "…"
     cta = f'<a class="primary-cta" href="{esc(cta_url if external else index_href(cta_url, route))}"' + (' rel="noopener noreferrer"' if external else '') + f'>{esc(cta_label)}</a>'

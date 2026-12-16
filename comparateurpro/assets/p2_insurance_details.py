@@ -1,33 +1,41 @@
 """Route-specific editorial details for the first P2 insurance offer cluster."""
 
 
-def _offer(title, description, focus, paragraphs, items, checks, faq, image, alt, layout="product"):
+def _offer(title, description, focus, paragraphs, items, checks, faq, image, alt, layout="product", extra_sections=None, h1=None):
+    sections = [
+        {"type": "copy", "title": "Comprendre le besoin avant de comparer", "lead": focus, "paragraphs": paragraphs},
+        {"type": "list", "title": "Les éléments à décrire", "items": items},
+        {"type": "criteria", "title": "À vérifier dans chaque proposition", "items": checks,
+         "note": "Les garanties, limites, exclusions et critères d’acceptation dépendent de chaque assureur et du contrat proposé."},
+    ]
+    sections.extend(extra_sections or [])
+    sections.append({"type": "faq", "title": "Questions fréquentes", "items": faq})
     return {
         "layout": layout,
         "image": image,
         "alt": alt,
         "title": title,
         "description": description,
-        "sections": [
-            {"type": "copy", "title": "Comprendre le besoin avant de comparer", "lead": focus, "paragraphs": paragraphs},
-            {"type": "list", "title": "Les éléments à décrire", "items": items},
-            {"type": "criteria", "title": "À vérifier dans chaque proposition", "items": checks,
-             "note": "Les garanties, limites, exclusions et critères d’acceptation dépendent de chaque assureur et du contrat proposé."},
-            {"type": "faq", "title": "Questions fréquentes", "items": faq},
-        ],
+        "sections": sections,
+        **({"h1": h1} if h1 else {}),
     }
 
 
 P2_INSURANCE_DETAILS = {
     "/assurances/rc-pro/rc-exploitation": _offer(
-        "RC exploitation : dommages liés à l’activité professionnelle | Comparateur Pro",
-        "Repères pour étudier une responsabilité civile exploitation : activités exercées, accueil du public, interventions et conditions du contrat.",
-        "La responsabilité civile exploitation concerne des dommages susceptibles d’être causés à des tiers dans le cadre de la vie courante de l’entreprise, hors objet propre à certaines autres garanties. Son périmètre exact dépend du contrat.",
-        ["Décrivez les lieux, les opérations, les visiteurs et les interventions de vos équipes. La situation d’un client accueilli dans vos locaux n’est pas forcément la même que celle d’un dommage lié à une prestation livrée.", "Comparez les événements définis, les personnes concernées, les plafonds et les exclusions; ne vous fiez pas au seul nom de la garantie."],
-        ["Activités et opérations habituelles, y compris les prestations annexes.", "Accueil de clients, fournisseurs ou visiteurs dans vos locaux.", "Interventions chez des tiers, événements et déplacements professionnels.", "Présence de salariés, sous-traitants ou matériel appartenant à des tiers."],
-        ["Dommages couverts et distinction avec les dommages après livraison ou liés à une prestation.", "Personnes assurées, limites par événement et franchises.", "Exclusions liées aux activités, aux biens confiés ou aux lieux d’intervention.", "Obligations de déclaration et conduite à tenir en cas de réclamation."],
-        [("La RC exploitation couvre-t-elle une erreur dans une prestation ?", "Pas nécessairement. Les dommages liés à une prestation ou après livraison peuvent relever d’un périmètre distinct. Vérifiez les définitions du contrat."), ("Les visiteurs sont-ils pris en compte ?", "Le contrat précise les personnes et circonstances concernées. Vérifiez les activités et lieux déclarés ainsi que les exclusions."), ("Est-ce la même garantie que la RC professionnelle ?", "Les objets peuvent différer. Comparez les définitions et événements garantis dans les documents de chaque offre." )],
-        "assurances/consultant-projet.jpg", "Des professionnels échangent sur les activités et responsabilités de leur entreprise."),
+        "RC exploitation : périmètre et critères | Comparateur Pro",
+        "Accueil, locaux, interventions et activités quotidiennes : préparez les informations à vérifier pour comparer une responsabilité civile exploitation.",
+        "La responsabilité civile exploitation est une appellation utilisée pour certains dommages causés à des tiers au cours de l’activité. Les définitions et événements retenus diffèrent selon les contrats : il faut donc les lire plutôt que déduire le périmètre du seul nom.",
+        ["Un visiteur accueilli dans vos locaux, une intervention chez un client ou la présence de matériel confié sont des situations à décrire si elles font partie de votre activité. Ces exemples servent à préparer l’étude; ils ne confirment pas qu’un dommage serait pris en charge.", "Décrivez aussi les opérations habituelles, les personnes présentes et les lieux concernés. Comparez ensuite les définitions, les exclusions, les limites et les obligations écrites dans chaque proposition.", "Une réclamation liée à une prestation ou à un produit livré peut relever d’une analyse différente. Demandez à l’assureur de préciser la frontière entre les garanties de responsabilité proposées."],
+        ["Activités et opérations habituelles, y compris les tâches réalisées par les salariés ou sous-traitants.", "Accueil de clients, fournisseurs, visiteurs ou public dans les locaux.", "Interventions chez des tiers, événements et déplacements professionnels.", "Matériel ou biens confiés, utilisés ou déplacés dans le cadre de l’activité."],
+        ["Événements et types de dommages définis dans les documents de l’offre.", "Personnes assurées, lieux et activités effectivement déclarés.", "Limites, franchises, exclusions et conditions particulières applicables.", "Procédure de déclaration et pièces demandées en cas de réclamation."],
+        [("La RC exploitation couvre-t-elle une erreur dans une prestation ?", "Pas nécessairement. Une erreur liée au contenu ou au résultat d’une prestation peut relever d’une définition différente. Vérifiez les mots employés et les événements prévus au contrat."), ("Les visiteurs sont-ils pris en compte ?", "Cela dépend des personnes, lieux et circonstances décrits dans les conditions. Faites confirmer par écrit que la situation déclarée entre dans le périmètre étudié."), ("Est-ce la même garantie que la RC professionnelle ?", "Les appellations ne suffisent pas à distinguer les contrats. Comparez leurs définitions et demandez à l’assureur d’expliquer les événements couverts et les exclusions."), ("Que préparer avant une demande ?", "Listez vos activités, les lieux d’accueil ou d’intervention, les personnes présentes et les biens confiés. Signalez les changements récents et relisez les propositions avec l’assureur.")],
+        "metiers/batiment-artisan.jpg", "Deux professionnels du bâtiment examinent un plan et une installation électrique dans un atelier.",
+        extra_sections=[
+            {"type": "visual", "title": "Les situations à décrire ne se limitent pas au chantier", "image": "assurances/consultant-projet.jpg", "alt": "Deux collègues discutent d’un dossier de travail dans un bureau professionnel.", "caption": "Accueil d’un visiteur, réunion avec un client ou intervention dans un autre local : le contexte concret aide à poser la question à l’assureur, sans présumer de la garantie."},
+            {"type": "table", "title": "Quelques situations à préciser lors de la demande", "compact": True, "headers": ["Contexte illustratif", "Informations utiles à décrire"], "rows": [["Un client ou visiteur est accueilli dans l’entreprise", "Lieu, activité en cours, personnes présentes et circonstances de l’incident éventuel."], ["Une équipe intervient dans les locaux d’un client", "Nature de l’intervention, durée, matériel utilisé et biens éventuellement confiés."], ["Un dommage est signalé après la réalisation ou la livraison d’une prestation", "Date, étape concernée, lien avec la prestation et définition contractuelle à vérifier."]]}
+        ],
+        h1="RC exploitation : les situations à examiner"),
     "/assurances/rc-pro/rc-dirigeants": _offer(
         "Responsabilité civile des dirigeants : périmètre et critères | Comparateur Pro",
         "Comprenez les situations à examiner pour une responsabilité civile des dirigeants, sans présumer de l’éligibilité ni des garanties disponibles.",

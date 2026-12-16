@@ -388,8 +388,29 @@ h3 {
   color: var(--muted);
 }
 
+.home-page .home-orientation {
+  width: min(100% - 2 * var(--gutter), 88rem);
+  margin: 0 auto;
+  padding: clamp(3.5rem, 7vw, 6rem) 0 2.5rem;
+}
+
+.home-page .home-orientation h2 {
+  max-width: 22ch;
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 3.7vw, 3rem);
+}
+
+.home-page .home-orientation > p:not(.section-note) {
+  max-width: 70ch;
+  color: var(--ink-soft);
+}
+
+.home-page .home-orientation .rich-steps {
+  max-width: 74rem;
+}
+
 .home-page .home-service-note {
-  width: min(100%, 88rem);
+  width: min(100% - 2 * var(--gutter), 88rem);
   margin: 0 auto;
   padding-top: 2.5rem;
 }
@@ -1789,6 +1810,68 @@ h3 {
   line-height: 1.65;
 }
 
+.rich-link-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rich-link-cards li {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+}
+
+.rich-link-card {
+  display: block;
+  height: 100%;
+  padding: 1rem 0;
+  text-decoration: none;
+}
+
+.rich-link-card span {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+}
+
+.rich-link-card:hover span,
+.rich-link-card:focus-visible span {
+  text-decoration-color: currentColor;
+}
+
+.rich-link-card p {
+  margin: 0.35rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.rich-section--visual {
+  background: var(--paper-light);
+}
+
+.rich-visual {
+  width: min(100%, 68rem);
+  margin: 0 auto;
+}
+
+.rich-visual img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.rich-visual figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
 .rich-section--criteria {
   width: 100% !important;
   max-width: none !important;
@@ -1948,6 +2031,11 @@ h3 {
   .content-system .page-visual img { min-height: 0; height: 100%; }
   .rich-section--copy { display: block; }
   .rich-section--copy h2 { grid-row: auto; }
-  .rich-list { grid-template-columns: 1fr; }
+  .rich-list,
+  .rich-link-cards { grid-template-columns: 1fr; }
   .rich-table-wrap table { min-width: 38rem; }
+  .rich-table-wrap--compact { overflow-x: visible; }
+  .rich-table-wrap--compact table { min-width: 0; table-layout: fixed; }
+  .rich-table-wrap--compact th,
+  .rich-table-wrap--compact td { padding: 0.65rem 0.55rem; overflow-wrap: anywhere; }
 }
