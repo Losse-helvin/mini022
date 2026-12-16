@@ -170,3 +170,27 @@ BUSINESS_DETAILS["/metiers/btp"]["sections"].extend([
     {"type": "copy", "title": "Qualifications professionnelles dans le bâtiment", "paragraphs": ["Les conditions d’accès à certaines activités artisanales et les règles de qualification varient selon le métier et la situation. Consultez la fiche officielle et les organismes compétents plutôt que de déduire une exigence du seul intitulé BTP."], "source": ("Entreprendre.Service-Public — Entrepreneur en bâtiment : conditions d’accès et d’exercice", "https://entreprendre.service-public.gouv.fr/vosdroits/F39041")},
     {"type": "copy", "title": "Assurance décennale : vérifier le cas précis", "paragraphs": ["Les obligations de responsabilité décennale concernent certaines opérations et responsabilités définies par les textes. Vérifiez si les travaux, le rôle de l’entreprise et les ouvrages entrent dans le champ applicable; les activités doivent aussi correspondre aux documents d’assurance."], "source": ("Service-Public — Garantie décennale des constructeurs", "https://www.service-public.gouv.fr/particuliers/vosdroits/F2034")}
 ])
+
+# Lot 10: broaden the local-commerce sector page beyond the bakery example.
+BUSINESS_DETAILS["/metiers/commerces"]["image"] = "metiers/commerce-proximite.jpg"
+BUSINESS_DETAILS["/metiers/commerces"]["alt"] = "Un commerçant accueille une cliente dans une boutique de quartier."
+BUSINESS_DETAILS["/metiers/commerces"]["sections"].extend([
+    {"type": "table", "title": "Séparer les biens, les lieux et les responsabilités", "compact": True, "headers": ["Élément", "Questions à préciser"], "rows": [
+        ["Local et occupation", "Bail, qualité de locataire ou propriétaire, surface et usages réels."],
+        ["Contenu et équipements", "Mobilier, vitrines, matériel de caisse, équipements et biens confiés."],
+        ["Stocks", "Produits vendus, valeurs, volumes, stockage, saisonnalité et transport."],
+        ["Activité et accueil", "Vente sur place, livraison, dégustation, horaires et présence de salariés."]
+    ]},
+    {"type": "steps", "title": "Préparer une demande pour un commerce", "steps": [
+        "Décrire l’activité et les produits proposés, sans se limiter au code ou au nom du commerce.",
+        "Distinguer bâtiment, aménagements, équipements, stocks et biens appartenant à des tiers.",
+        "Préciser les usages du local, l’accueil du public, les livraisons et les horaires.",
+        "Comparer les événements, limites, exclusions, franchises et obligations indiqués dans chaque proposition."
+    ]},
+    {"type": "criteria", "title": "Points de vigilance", "items": [
+        "Le contenu d’une multirisque varie; vérifier séparément les biens, événements et activités déclarés.",
+        "Les pertes de stock après panne, bris de vitrine ou interruption d’activité ne sont pas présumées indemnisées.",
+        "L’assurance du bailleur ne permet pas de conclure que les biens ou responsabilités du commerçant sont couverts.",
+        "Les règles sanitaires ou professionnelles dépendent des produits et opérations exercés; elles ne sont pas une garantie d’assurance."
+    ], "note": "Les pages métiers orientent la recherche; elles ne confirment ni l’acceptation d’un risque ni la disponibilité d’un partenaire."}
+])
