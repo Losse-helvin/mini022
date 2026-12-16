@@ -200,7 +200,12 @@ P2_TRADE_DETAILS = {
         ["Transport pour compte propre ou pour des clients.", "Marchandises, valeur, modes et zones de transport.", "Entrepôts, manutention, préparation, sous-traitants et temps de garde.", "Flotte, conducteurs, procédures de sécurité et suivi des expéditions."],
         ["Activités, véhicules, sites et marchandises déclarés.", "Responsabilités, limites et exclusions par étape de la prestation.", "Franchises, sous-limites et exigences de sécurité.", "Articulation entre assurance automobile, biens et responsabilité du transporteur."],
         [("Une assurance véhicule couvre-t-elle les marchandises ?", "Pas automatiquement. Vérifiez les garanties portant sur les biens et trajets concernés."), ("Le stockage temporaire est-il inclus ?", "Les périodes et lieux de stockage doivent être définis dans les documents de l’assureur."), ("La sous-traitance doit-elle être déclarée ?", "Décrivez votre organisation et les responsabilités confiées; vérifiez les clauses de sous-traitance." )],
-        "metiers/logistique-entrepot.jpg", "Des opérateurs préparent des marchandises dans un espace logistique."),
+        "metiers/transport-logistique-expedition.jpg", "Deux opérateurs sécurisent des colis dans un véhicule de livraison.",
+        extra_sections=[
+            {"type": "visual", "title": "Relier chaque étape de la prestation", "image": "metiers/logistique-entrepot.jpg", "alt": "Des professionnels vérifient des informations dans un entrepôt.", "caption": "Transport, manutention et stockage peuvent mobiliser des responsabilités distinctes."},
+            {"type": "table", "title": "Cartographier les opérations à examiner", "headers": ["Étape", "Informations à réunir"], "rows": [["Prise en charge", "Nature des biens, documents et réserves formulées."], ["Acheminement", "Véhicules, trajets, conducteurs et recours à des sous-traitants."], ["Stockage", "Lieux, durée, conditions de garde et accès."], ["Livraison", "Preuve de remise, incidents signalés et interlocuteurs concernés."]], "compact": True},
+            {"type": "steps", "title": "Préparer une description utile", "steps": ["Lister les prestations réalisées en propre et celles confiées à des tiers.", "Décrire les marchandises, les lieux et les phases de garde.", "Rassembler les contrats de transport et procédures de suivi.", "Faire confirmer séparément les conditions de chaque activité déclarée."]},
+        ]),
     "/metiers/transport-logistique/taxi-vtc": _trade(
         "Assurance taxi et VTC : véhicule, activité et passagers | Comparateur Pro",
         "Taxi ou VTC : vérifiez les usages professionnels, conducteurs, passagers et obligations réglementaires propres à votre situation.",
@@ -209,7 +214,12 @@ P2_TRADE_DETAILS = {
         ["Taxi ou VTC, statut et documents professionnels en vigueur.", "Véhicule, conducteurs autorisés, remplacement ou location.", "Trajets, territoires, plateformes et modalités de prise en charge.", "Historique, équipements et usage réel du véhicule."],
         ["Usage professionnel et transport de passagers déclarés.", "Conducteurs, garanties, exclusions, franchises et assistance.", "Conditions applicables à un véhicule de remplacement ou loué.", "Obligations professionnelles et justificatifs à vérifier auprès des autorités."],
         [("Une assurance auto classique suffit-elle pour un VTC ?", "Ne le présumez pas. Vérifiez que le transport rémunéré de passagers est explicitement déclaré et accepté."), ("Un conducteur remplaçant peut-il utiliser le véhicule ?", "Les conducteurs autorisés et conditions de prêt doivent être confirmés par l’assureur."), ("Où vérifier les exigences du métier ?", "Consultez les textes et autorités compétentes pour le statut taxi ou VTC et la zone d’activité." )],
-        "assurances/vehicule-utilitaire.jpg", "Un professionnel prépare son véhicule pour une activité de transport."),
+        "metiers/taxi-vtc-accueil-passager.jpg", "Un chauffeur accueille une passagère près de son véhicule en ville.",
+        extra_sections=[
+            {"type": "visual", "title": "Un usage professionnel à décrire avec précision", "image": "assurances/vehicule-utilitaire.jpg", "alt": "Un véhicule professionnel utilisé pour des déplacements d’activité.", "caption": "L’image illustre un déplacement professionnel; elle ne décrit pas une garantie d’assurance."},
+            {"type": "table", "title": "Vérifier le véhicule et son usage", "headers": ["Sujet", "À faire préciser"], "rows": [["Conducteurs", "Personnes autorisées et éventuelles conditions de remplacement."], ["Activité", "Transport rémunéré, statut et modalités de prise en charge."], ["Véhicule", "Propriété, location, remplacement et équipements."], ["Déplacements", "Zones, trajets professionnels et assistance prévue."]], "compact": True},
+            {"type": "steps", "title": "Avant de comparer une proposition", "steps": ["Décrire le statut et les services de transport réellement exercés.", "Recenser les véhicules, conducteurs et périodes d’utilisation.", "Vérifier les justificatifs professionnels auprès des autorités compétentes.", "Demander une confirmation écrite de l’usage déclaré et des conditions applicables."]},
+        ]),
     "/metiers/associations": _trade(
         "Assurance association : activités, bénévoles et événements | Comparateur Pro",
         "Association : décrivez vos activités, lieux, bénévoles et événements pour examiner les responsabilités et biens à protéger.",
@@ -218,7 +228,12 @@ P2_TRADE_DETAILS = {
         ["Objet et activités exercées, y compris les ateliers ou événements.", "Adhérents, bénévoles, salariés, visiteurs et publics accueillis.", "Locaux, équipements, véhicules et biens empruntés ou prêtés.", "Fréquence des manifestations, déplacements et partenaires impliqués."],
         ["Personnes, activités et événements explicitement déclarés.", "Responsabilités, limites et exclusions selon les situations.", "Biens associatifs et conditions de prêt ou d’utilisation.", "Obligations de sécurité, franchises et formalités à respecter."],
         [("Les bénévoles sont-ils couverts automatiquement ?", "Les personnes assurées et circonstances doivent être vérifiées dans le contrat."), ("Un événement ponctuel est-il inclus ?", "Décrivez les manifestations et demandez confirmation des conditions avant leur organisation."), ("L’association doit-elle assurer un local qu’elle occupe ?", "Cela dépend du bail, de l’usage et des obligations applicables. Relisez les documents et faites confirmer les exigences." )],
-        "equipe/equipe-dirigeants.jpg", "Des membres d’une association échangent autour d’un projet collectif."),
+        "metiers/association-equipe-benevoles.jpg", "Des bénévoles organisent ensemble une activité associative.",
+        extra_sections=[
+            {"type": "visual", "title": "Les activités associatives prennent des formes variées", "image": "metiers/association-organisation-evenement.jpg", "alt": "Des membres préparent un événement associatif dans une salle.", "caption": "Les événements et activités ponctuelles sont à décrire selon leur nature et leur organisation."},
+            {"type": "table", "title": "Préparer les informations de l’association", "headers": ["Domaine", "Éléments à préciser"], "rows": [["Activités", "Objet, ateliers réguliers et événements ponctuels."], ["Personnes", "Bénévoles, adhérents, salariés et publics accueillis."], ["Lieux et biens", "Locaux occupés, matériel, véhicules et objets prêtés."], ["Organisation", "Déplacements, encadrement et interlocuteurs partenaires."]], "compact": True},
+            {"type": "steps", "title": "Construire un état des lieux", "steps": ["Décrire les activités réellement exercées et les publics concernés.", "Distinguer les biens propres, empruntés et mis à disposition.", "Lister les événements et lieux utilisés au cours de l’année.", "Faire confirmer les personnes, activités et circonstances prévues au contrat."]},
+        ]),
     "/metiers/garages-automobile": _trade(
         "Assurance garage automobile : atelier, véhicules confiés et essais | Comparateur Pro",
         "Garage, réparateur ou carrossier : distinguez véhicules confiés, essais, atelier, équipements et activités de vente.",
@@ -227,7 +242,12 @@ P2_TRADE_DETAILS = {
         ["Réparation, carrosserie, entretien, dépannage, vente ou gardiennage.", "Véhicules confiés, pièces détachées, équipements et outillage.", "Essais routiers, déplacements, remorquage et conducteurs.", "Stockage, accueil de clientèle, sous-traitance et horaires d’ouverture."],
         ["Activités de l’atelier déclarées et acceptées.", "Véhicules confiés et responsabilités pendant les opérations.", "Essais, déplacements et conditions de garde.", "Franchises, exclusions, plafonds et mesures de sécurité des locaux."],
         [("Les véhicules des clients sont-ils couverts dans le garage ?", "Leur prise en compte dépend du contrat et des activités déclarées; faites préciser les phases couvertes."), ("Les essais après réparation sont-ils inclus ?", "Vérifiez les conducteurs, trajets et conditions applicables aux essais routiers."), ("La vente de véhicules doit-elle être déclarée ?", "Décrivez les activités de vente et de stockage et demandez confirmation de leur prise en compte." )],
-        "assurances/vehicule-utilitaire.jpg", "Un professionnel prépare un véhicule dans un atelier automobile."),
+        "metiers/garage-atelier-controle.jpg", "Un mécanicien inspecte un véhicule sur un pont élévateur dans un atelier.",
+        extra_sections=[
+            {"type": "visual", "title": "Distinguer les phases où le véhicule est confié", "image": "metiers/garage-vehicule-confie.jpg", "alt": "Un professionnel accueille un véhicule confié par un client.", "caption": "Le dépôt, les travaux, la garde et les essais peuvent soulever des questions différentes."},
+            {"type": "table", "title": "Établir le périmètre des activités du garage", "headers": ["Activité ou bien", "Points à clarifier"], "rows": [["Atelier", "Réparation, entretien, carrosserie et procédés employés."], ["Véhicules confiés", "Périodes de dépôt, garde et responsabilités pendant les travaux."], ["Essais et déplacements", "Conducteurs, trajets, remorquage et véhicules de remplacement."], ["Stock et locaux", "Pièces, outillage, équipements et mesures de prévention."]], "compact": True},
+            {"type": "steps", "title": "Faire le point avant une demande", "steps": ["Lister les activités exercées, y compris vente, dépannage ou gardiennage.", "Décrire les véhicules, les étapes de prise en charge et leur durée de garde.", "Recenser les conducteurs et usages lors des essais ou déplacements.", "Comparer les déclarations aux exclusions, franchises et conditions du contrat."]},
+        ]),
     "/metiers/e-commerce": _trade(
         "Assurance e-commerce : stock, site web et expédition | Comparateur Pro",
         "Vente en ligne : examinez stocks, préparation, données, prestataires et expédition selon le modèle réel de votre activité.",
