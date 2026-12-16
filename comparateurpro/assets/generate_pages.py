@@ -64,6 +64,11 @@ NON_DIRECT_LEAD_ROUTES = {
     "/metiers/nettoyage",
     "/metiers/securite",
     "/metiers/formation",
+    "/entreprises",
+    "/entreprises/micro-entrepreneurs",
+    "/entreprises/creation-entreprise",
+    "/entreprises/tpe-pme",
+    "/entreprises/eti-grandes-entreprises",
 }
 EDITORIAL_MOTION_ROUTES = {
     "/assurances/rc-pro/rc-dirigeants",
@@ -125,6 +130,11 @@ EDITORIAL_MOTION_ROUTES = {
     "/metiers/nettoyage",
     "/metiers/securite",
     "/metiers/formation",
+    "/entreprises",
+    "/entreprises/micro-entrepreneurs",
+    "/entreprises/creation-entreprise",
+    "/entreprises/tpe-pme",
+    "/entreprises/eti-grandes-entreprises",
 }
 
 REPO = Path(__file__).resolve().parents[2]
