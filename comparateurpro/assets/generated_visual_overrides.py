@@ -308,4 +308,50 @@ SECTION_VISUALS = {
             "Un travailleur indépendant échange avec une praticienne dans une salle de consultation.",
         ),
     },
+    "/assurances/sante-prevoyance/prevoyance-independants": {
+        "Mettre en regard les besoins et les prestations": (
+            "generated/prevoyance-independent-practitioner.jpg",
+            "Un mécanicien indépendant échange avec une professionnelle de santé dans un cabinet.",
+        ),
+        "Les éléments à décrire": (
+            "generated/prevoyance-independent-work-continuity.jpg",
+            "Une céramiste indépendante organise son travail à l’établi de son atelier.",
+        ),
+    },
+    "/assurances/sante-prevoyance/prevoyance-dirigeant": {
+        "Distinguer statut du dirigeant et besoins de l’entreprise": (
+            "generated/prevoyance-dirigeant-workplace-walkthrough.jpg",
+            "Une dirigeante et une professionnelle de prévention échangent dans l’atelier de l’entreprise.",
+        ),
+        "Les éléments à décrire": (
+            "generated/prevoyance-dirigeant-status-planning.jpg",
+            "Un dirigeant et une conseillère examinent ensemble des documents neutres dans un bureau d’atelier.",
+        ),
+    },
+    "/assurances/sante-prevoyance/protection-sociale-collective": {
+        "Associer les personnes concernées à la réflexion": (
+            "generated/collective-protection-warehouse-team.jpg",
+            "Une responsable RH échange avec des salariés d’entrepôt au début d’un service.",
+        ),
+        "Distinguer les besoins collectifs": (
+            "generated/collective-protection-restaurant-team.jpg",
+            "Une responsable de restaurant discute avec deux membres de son équipe avant l’ouverture.",
+        ),
+    },
+    "/assurances/sante-prevoyance/mutuelle-collective": {
+        "Lire les garanties poste par poste": (
+            "generated/mutuelle-collective-coverage-review.jpg",
+            "Une responsable RH et un salarié consultent ensemble un livret neutre.",
+        ),
+    },
+    "/assurances/sante-prevoyance/prevoyance-collective": {
+        "Associer les bonnes catégories à l’étude": (
+            "generated/prevoyance-collective-shift-briefing.jpg",
+            "Une responsable RH échange avec des employés avant la prise de poste dans un atelier.",
+        ),
+        "Les éléments à décrire": (
+            "generated/prevoyance-collective-health-team.jpg",
+            "Des membres d’une équipe de santé préparent ensemble le déroulement d’un service.",
+        ),
+    },
 }
