@@ -1877,9 +1877,16 @@ h3 {
 
 .rich-visual img {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   transition: transform 420ms ease;
+}
+
+@media (max-width: 820px) {
+  .rich-visual img {
+    aspect-ratio: 4 / 3;
+  }
 }
 
 .rich-visual:hover img {
