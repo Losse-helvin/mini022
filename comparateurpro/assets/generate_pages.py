@@ -37,6 +37,13 @@ from editorial_data import (
 )
 
 RICH_DETAILS = {**BUSINESS_DETAILS, **INSURANCE_DETAILS, **SERVICE_DETAILS, **LEGAL_DETAILS, **P2_INSURANCE_DETAILS, **P2_TRADE_DETAILS, **P2_REMAINING_DETAILS, **PREVIEW_PAGES}
+NON_DIRECT_LEAD_ROUTES = {
+    "/metiers/commerce-de-gros",
+    "/metiers/hotellerie-restauration",
+    "/metiers/hotellerie-restauration/restaurant",
+    "/metiers/hotellerie-restauration/hotel",
+    "/metiers/artisanat",
+}
 EDITORIAL_MOTION_ROUTES = {
     "/assurances/rc-pro/rc-dirigeants",
     "/assurances/rc-pro/rc-medicale",
@@ -517,13 +524,14 @@ def render_header(tree: dict, current_route: str) -> str:
         }[family]
         nav.append(f'''      <button class="nav-trigger" type="button" id="{trigger_id}" aria-controls="site-navigation-panel" aria-expanded="false" data-menu-template="{template_id}" data-menu-key="{menu_key}">{esc(NAV_LABELS[family])}</button>''')
         templates.append(render_menu_template(family, item, menu_index, current_route))
+    header_cta_label = "Consulter les parcours disponibles" if current_route in NON_DIRECT_LEAD_ROUTES else "Demander des devis"
     return f'''<a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="{esc(index_href('/', current_route))}" aria-label="Comparateur Pro — accueil"><img src="{{ASSET_PREFIX}}img/black_logo_comparateurpro-p-1080.png" alt="Comparateur Pro" width="240" height="52"></a>
     <nav class="main-navigation" aria-label="Navigation principale">
 {chr(10).join(nav)}
-      <a class="header-cta" href="{esc(index_href('/contact/devis', current_route))}">Demander des devis</a>
+      <a class="header-cta" href="{esc(index_href('/contact/devis', current_route))}">{esc(header_cta_label)}</a>
     </nav>
   </div>
   <div class="mega-menu" id="site-navigation-panel" role="region" aria-label="Navigation secondaire" hidden></div>
@@ -1189,6 +1197,11 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
         "/metiers/commerces": "Consulter les parcours disponibles",
         "/metiers/commerces/boulangerie": "Consulter les parcours disponibles",
         "/metiers/commerces/commerce-alimentaire": "Consulter les parcours disponibles",
+        "/metiers/commerce-de-gros": "Consulter les parcours disponibles",
+        "/metiers/hotellerie-restauration": "Consulter les parcours disponibles",
+        "/metiers/hotellerie-restauration/restaurant": "Consulter les parcours disponibles",
+        "/metiers/hotellerie-restauration/hotel": "Consulter les parcours disponibles",
+        "/metiers/artisanat": "Consulter les parcours disponibles",
         "/assistance/nous-contacter": "Comprendre le fonctionnement du service",
         "/assistance/suivi-demande": "Comprendre le fonctionnement du service",
     }
