@@ -1516,6 +1516,16 @@ h3 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+
+  .rich-visual img,
+  .rich-link-card {
+    transform: none !important;
+  }
+
+  .rich-section[data-reveal].reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* Editorial preview: shared home identity, with page-specific composition rather than a copied template. */
@@ -1829,6 +1839,12 @@ h3 {
   height: 100%;
   padding: 1rem 0;
   text-decoration: none;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.rich-link-card:hover,
+.rich-link-card:focus-visible {
+  transform: translateY(-2px);
 }
 
 .rich-link-card span {
@@ -1863,6 +1879,22 @@ h3 {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  transition: transform 420ms ease;
+}
+
+.rich-visual:hover img {
+  transform: scale(1.012);
+}
+
+.rich-section[data-reveal].reveal-pending {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 480ms ease, transform 480ms ease;
+}
+
+.rich-section[data-reveal].reveal-pending.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .rich-visual figcaption {

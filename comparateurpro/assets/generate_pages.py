@@ -37,6 +37,13 @@ from editorial_data import (
 )
 
 RICH_DETAILS = {**BUSINESS_DETAILS, **INSURANCE_DETAILS, **SERVICE_DETAILS, **LEGAL_DETAILS, **P2_INSURANCE_DETAILS, **P2_TRADE_DETAILS, **P2_REMAINING_DETAILS, **PREVIEW_PAGES}
+EDITORIAL_MOTION_ROUTES = {
+    "/assurances/rc-pro/rc-dirigeants",
+    "/assurances/rc-pro/rc-medicale",
+    "/assurances/multirisque-pro",
+    "/assurances/multirisque-pro/perte-exploitation",
+    "/assurances/multirisque-pro/materiel-marchandises",
+}
 
 REPO = Path(__file__).resolve().parents[2]
 SITE = Path(__file__).resolve().parents[1]
@@ -958,7 +965,8 @@ def render_rich_content(page: dict[str, str], content: dict) -> str:
         note = f'<aside class="rich-note">{esc(section["note"])}</aside>' if section.get("note") else ""
         source = section.get("source")
         source_html = f'<p class="rich-source">Source officielle : <a href="{esc(source[1])}" target="_blank" rel="noopener noreferrer">{esc(source[0])}</a>.</p>' if source else ""
-        rendered.append(f'<section class="rich-section rich-section--{esc(kind)} rich-section--{index}">{heading}{lead}{body}{source_html}{note}</section>')
+        reveal_attr = ' data-reveal="true"' if page["url_proposee"] in EDITORIAL_MOTION_ROUTES else ""
+        rendered.append(f'<section class="rich-section rich-section--{esc(kind)} rich-section--{index}"{reveal_attr}>{heading}{lead}{body}{source_html}{note}</section>')
     return "\n".join(rendered)
 
 
