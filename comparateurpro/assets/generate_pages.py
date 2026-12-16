@@ -69,6 +69,11 @@ NON_DIRECT_LEAD_ROUTES = {
     "/entreprises/creation-entreprise",
     "/entreprises/tpe-pme",
     "/entreprises/eti-grandes-entreprises",
+    "/besoins",
+    "/besoins/changer-assurance-professionnelle",
+    "/besoins/renouvellement-assurance-professionnelle",
+    "/besoins/assurance-apres-resiliation",
+    "/besoins/assurance-multi-etablissements",
 }
 EDITORIAL_MOTION_ROUTES = {
     "/assurances/rc-pro/rc-dirigeants",
@@ -135,6 +140,11 @@ EDITORIAL_MOTION_ROUTES = {
     "/entreprises/creation-entreprise",
     "/entreprises/tpe-pme",
     "/entreprises/eti-grandes-entreprises",
+    "/besoins",
+    "/besoins/changer-assurance-professionnelle",
+    "/besoins/renouvellement-assurance-professionnelle",
+    "/besoins/assurance-apres-resiliation",
+    "/besoins/assurance-multi-etablissements",
 }
 
 REPO = Path(__file__).resolve().parents[2]
