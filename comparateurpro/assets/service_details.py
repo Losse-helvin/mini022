@@ -52,12 +52,22 @@ SERVICE_DETAILS = {
         ],
     },
     "/entreprises": {
-        "layout": "universe", "image": "equipe/equipe-dirigeants.jpg", "alt": "Une petite équipe professionnelle échange autour d’un plan de travail.",
+        "layout": "universe", "image": "entreprises/parcours-profil-entreprise.jpg", "alt": "Deux entrepreneurs organisent ensemble les étapes de leur projet d’entreprise.",
         "title": "Assurance professionnelle selon le profil de l’entreprise | Comparateur Pro",
         "description": "Création, activité indépendante, TPE, PME ou grande entreprise : repérez les questions d’assurance selon votre organisation.",
         "sections": [
             {"type": "copy", "title": "Le statut est un repère, pas une réponse automatique", "lead": "Le profil de l’entreprise aide à organiser la recherche, mais les assurances dépendent d’abord de l’activité, des biens, des personnes et des engagements concernés.", "paragraphs": ["Un créateur, un indépendant et une entreprise avec plusieurs équipes ne rencontrent pas les mêmes questions. La taille, le statut, les sites et les contrats existants permettent d’orienter les sujets à examiner.", "La situation du dirigeant doit être distinguée des protections collectives et des biens de l’entreprise."]},
             {"type": "list", "title": "Choisir une entrée", "items": ["Création : activité prévue, statut, date de lancement et locaux.", "Indépendant : missions, équipements, déplacements et protection personnelle.", "TPE et PME : sites, responsabilités, salariés et biens professionnels.", "Entreprise de taille plus importante : organisation, implantations et risques par activité."]},
+            {"type": "steps", "title": "Orienter votre recherche en quatre repères", "steps": ["Situer votre projet : création, activité déjà lancée ou évolution de l’organisation.", "Décrire les activités réelles, les personnes concernées et les biens professionnels.", "Choisir le profil correspondant à votre taille et à votre mode d’exercice.", "Consulter les parcours associés et vérifier les destinataires avant toute demande."]},
+            {"type": "table", "title": "Quel point d’entrée correspond à votre situation ?", "headers": ["Profil", "Repères utiles"], "rows": [["Création", "Activité envisagée, date de démarrage, statut et local éventuel."], ["Indépendant", "Missions, matériel, déplacements et besoins personnels distincts."], ["TPE ou PME", "Activités, établissements, salariés, équipements et échéances."], ["ETI ou grand groupe", "Entités, sites, responsabilités et gouvernance des risques."]], "compact": True},
+            {"type": "links", "title": "Accéder aux pages par profil", "lead": "Ces pages aident à structurer la recherche; elles ne confirment ni l’existence d’une offre ni l’acceptation d’un dossier.", "items": [
+                {"route": "/entreprises/creation-entreprise", "label": "Création d’entreprise", "description": "Préparer le lancement et les sujets à étudier."},
+                {"route": "/entreprises/micro-entrepreneurs", "label": "Micro-entrepreneurs et freelances", "description": "Distinguer besoins professionnels et personnels."},
+                {"route": "/entreprises/tpe-pme", "label": "TPE et PME", "description": "Cartographier activité, équipe et biens."},
+                {"route": "/entreprises/eti-grandes-entreprises", "label": "ETI et grandes entreprises", "description": "Organiser le périmètre de groupes et de sites."}
+            ]},
+            {"type": "criteria", "title": "Avant de transmettre une demande", "items": ["La page correspond bien au profil et au besoin recherchés.", "Les informations décrivent l’activité et les biens concernés sans donnée confidentielle inutile.", "Les destinataires et modalités du parcours sont indiqués et compris.", "Les garanties et conditions éventuelles seront à vérifier dans les documents de l’assureur."]},
+            {"type": "faq", "title": "Questions fréquentes", "items": [("Le statut suffit-il à déterminer les assurances nécessaires ?", "Non. Les activités, les lieux, les personnes et les biens sont également à examiner."), ("Les profils indiquent-ils les offres disponibles ?", "Non. Ils orientent vers des pages et parcours existants; l’étude et les conditions dépendent des partenaires concernés.")]},
         ],
     },
     "/besoins": {
