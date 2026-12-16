@@ -43,6 +43,11 @@ EDITORIAL_MOTION_ROUTES = {
     "/assurances/multirisque-pro",
     "/assurances/multirisque-pro/perte-exploitation",
     "/assurances/multirisque-pro/materiel-marchandises",
+    "/assurances/multirisque-pro/locaux-professionnels",
+    "/assurances/multirisque-pro/locaux-professionnels/local-commercial",
+    "/assurances/multirisque-pro/locaux-professionnels/entrepot",
+    "/assurances/multirisque-pro/locaux-professionnels/usine-locaux-industriels",
+    "/assurances/multirisque-pro/locaux-professionnels/bureaux",
 }
 
 REPO = Path(__file__).resolve().parents[2]
