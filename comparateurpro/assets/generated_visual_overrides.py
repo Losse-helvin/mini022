@@ -202,4 +202,64 @@ SECTION_VISUALS = {
             "Un conducteur professionnel contrôle un pneu avant de commencer sa tournée.",
         ),
     },
+    "/assurances": {
+        "Distinguer les besoins à examiner": (
+            "generated/assurances-business-risk-context.jpg",
+            "Un propriétaire et un collègue observent les machines et l’espace d’un atelier de métallurgie.",
+        ),
+    },
+    "/assurances/rc-pro": {
+        "Des situations différentes selon votre métier": (
+            "generated/rc-pro-print-shop-service.jpg",
+            "Un technicien intervient sur une imprimante grand format dans l’atelier d’un client.",
+        ),
+    },
+    "/assurances/rc-pro/rc-exploitation": {
+        "Les éléments à décrire": (
+            "generated/rc-exploitation-client-repair.jpg",
+            "Un électricien vérifie un luminaire dans une boutique pendant que la propriétaire observe.",
+        ),
+    },
+    "/assurances/rc-pro/rc-dirigeants": {
+        "Les éléments à décrire": (
+            "generated/rc-dirigeants-workshop-governance.jpg",
+            "Deux dirigeants discutent du fonctionnement de leur atelier depuis une mezzanine.",
+        ),
+    },
+    "/assurances/rc-pro/rc-medicale": {
+        "Les éléments à décrire": (
+            "generated/rc-medicale-clinic-team.jpg",
+            "Une médecin et une infirmière examinent un chariot médical dans une salle de consultation.",
+        ),
+    },
+    "/assurances/multirisque-pro": {
+        "Des risques différents dans une même activité": (
+            "generated/multirisque-florist-workplace.jpg",
+            "Une fleuriste et son assistante préparent des bouquets entre la boutique, l’établi et la vitrine froide.",
+        ),
+    },
+    "/assurances/multirisque-pro/materiel-marchandises": {
+        "Les éléments à décrire": (
+            "generated/materials-event-equipment-inventory.jpg",
+            "Un technicien événementiel inventorie des flight-cases et des équipements de sonorisation en coulisses.",
+        ),
+    },
+    "/assurances/multirisque-pro/locaux-professionnels": {
+        "Choisir la page correspondant à votre type de local": (
+            "generated/professional-premises-types.jpg",
+            "Un entrepreneur visite un bâtiment où se distinguent bureaux, boutique et atelier professionnel.",
+        ),
+    },
+    "/assurances/multirisque-pro/locaux-professionnels/local-commercial": {
+        "Décrire les biens et l’activité du commerce": (
+            "generated/local-clothing-shop-inventory.jpg",
+            "Une commerçante organise les portants et l’aménagement de sa boutique de vêtements.",
+        ),
+    },
+    "/assurances/multirisque-pro/locaux-professionnels/pno-professionnel": {
+        "Distinguer le bâtiment des biens utilisés par le locataire": (
+            "generated/pno-building-tenant-fixtures.jpg",
+            "Un propriétaire montre les éléments fixes d’un local à un locataire qui examine des rayonnages mobiles.",
+        ),
+    },
 }
