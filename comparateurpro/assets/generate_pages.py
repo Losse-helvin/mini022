@@ -68,6 +68,11 @@ EDITORIAL_MOTION_ROUTES = {
     "/assurances/sante-prevoyance/protection-sociale-collective",
     "/assurances/sante-prevoyance/mutuelle-collective",
     "/assurances/sante-prevoyance/prevoyance-collective",
+    "/assurances/epargne-retraite",
+    "/assurances/epargne-retraite/retraite-dirigeant",
+    "/assurances/epargne-retraite/per-individuel",
+    "/assurances/epargne-retraite/gestion-patrimoine-dirigeants",
+    "/assurances/epargne-retraite/epargne-salariale",
 }
 
 REPO = Path(__file__).resolve().parents[2]
@@ -1165,6 +1170,8 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
         "/contact/rappel": "Consulter les options de contact",
         "/contact/diagnostic-assurances": "Voir les étapes du parcours",
         "/assurances/epargne-retraite/per-individuel": "Consulter les options de contact",
+        "/assurances/epargne-retraite/gestion-patrimoine-dirigeants": "Consulter les options de contact",
+        "/assurances/epargne-retraite/epargne-salariale": "Consulter les options de contact",
         "/assistance/nous-contacter": "Comprendre le fonctionnement du service",
         "/assistance/suivi-demande": "Comprendre le fonctionnement du service",
     }
