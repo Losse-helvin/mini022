@@ -90,12 +90,22 @@ SERVICE_DETAILS = {
         ],
     },
     "/conseils": {
-        "layout": "guide", "image": "conseils/analyser-cotisation.jpg", "alt": "Un artisan examine un dossier de dépenses à son bureau dans l’atelier.",
+        "layout": "guide", "image": "conseils/guide-pratique-entreprise.jpg", "alt": "Une professionnelle consulte un guide pour préparer ses questions sur l’assurance de son entreprise.",
         "title": "Conseils en assurance professionnelle : comprendre et comparer | Comparateur Pro",
         "description": "Prix, obligations, prévention et choix d’un contrat : consultez des repères pour préparer votre recherche d’assurance professionnelle.",
         "sections": [
             {"type": "copy", "title": "Des repères pour poser les bonnes questions", "lead": "Les guides présentent des notions générales pour mieux comprendre les contrats et préparer une demande. Ils ne remplacent pas une lecture des conditions d’assurance ni un conseil adapté à votre situation.", "paragraphs": ["Les obligations et garanties varient selon l’activité, les textes en vigueur et les propositions de chaque assureur. Pour toute question juridique ou fiscale, consultez une source officielle ou un professionnel compétent.", "Utilisez les guides pour repérer les termes à vérifier, puis confirmez les réponses dans les documents contractuels."]},
             {"type": "list", "title": "Parcourir les sujets", "items": ["Comprendre les facteurs qui font varier une cotisation, sans tarif inventé.", "Distinguer responsabilité professionnelle et protection des biens.", "Vérifier les obligations selon les métiers et les textes applicables.", "Préparer des mesures de prévention adaptées au risque réel de l’entreprise."]},
+            {"type": "table", "title": "Choisir un guide selon la question", "headers": ["Question de départ", "Repère utile"], "rows": [["Quelles assurances peuvent être obligatoires ?", "Partir du métier et vérifier les textes applicables auprès de sources officielles."], ["Pourquoi les prix diffèrent-ils ?", "Comparer les facteurs déclarés, les garanties et les conditions sans présumer d’un montant."], ["RC Pro ou multirisque ?", "Distinguer les responsabilités professionnelles des biens et événements couverts."], ["Comment prévenir les risques ?", "Repérer les situations de travail, lieux, outils et mesures adaptées à l’activité."]], "compact": True},
+            {"type": "steps", "title": "Utiliser un guide efficacement", "steps": ["Choisir le sujet qui correspond à la question rencontrée.", "Relever les éléments généraux à vérifier dans sa propre situation.", "Consulter les sources officielles ou professionnelles lorsque le sujet est réglementaire.", "Confirmer garanties et modalités dans les documents de l’assureur."]},
+            {"type": "links", "title": "Accéder aux guides", "items": [
+                {"route": "/conseils/assurances-obligatoires", "label": "Assurances obligatoires", "description": "Méthode pour vérifier les règles propres à son activité."},
+                {"route": "/conseils/prix-assurance-pro", "label": "Prix d’une assurance professionnelle", "description": "Facteurs qui peuvent influencer une proposition, sans tarif inventé."},
+                {"route": "/conseils/rc-pro-ou-multirisque", "label": "RC Pro ou multirisque ?", "description": "Repères pour distinguer responsabilités et protection des biens."},
+                {"route": "/conseils/prevention-risques", "label": "Prévention des risques", "description": "Pistes générales à adapter aux situations de travail."}
+            ]},
+            {"type": "criteria", "title": "À garder en tête", "items": ["Les guides donnent des repères généraux, pas une décision juridique ou assurantielle.", "Les textes et leurs effets doivent être vérifiés à la date et selon l’activité concernée.", "Les définitions, limites et exclusions du contrat écrit prévalent sur les intitulés généraux.", "Aucun prix, niveau de garantie ou résultat de demande n’est garanti par cette rubrique."]},
+            {"type": "faq", "title": "Questions fréquentes", "items": [("Les guides remplacent-ils l’avis d’un professionnel ?", "Non. Ils aident à préparer les questions; la situation doit être vérifiée auprès des sources compétentes et de l’assureur concerné."), ("Les pages indiquent-elles toutes les offres disponibles ?", "Non. Elles présentent des repères et des parcours existants, sans comparaison exhaustive du marché.")]},
         ],
     },
     "/contact": {

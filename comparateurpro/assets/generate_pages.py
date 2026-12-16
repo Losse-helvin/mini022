@@ -74,6 +74,11 @@ NON_DIRECT_LEAD_ROUTES = {
     "/besoins/renouvellement-assurance-professionnelle",
     "/besoins/assurance-apres-resiliation",
     "/besoins/assurance-multi-etablissements",
+    "/conseils",
+    "/conseils/assurances-obligatoires",
+    "/conseils/prix-assurance-pro",
+    "/conseils/rc-pro-ou-multirisque",
+    "/conseils/prevention-risques",
 }
 EDITORIAL_MOTION_ROUTES = {
     "/assurances/rc-pro/rc-dirigeants",
@@ -145,6 +150,11 @@ EDITORIAL_MOTION_ROUTES = {
     "/besoins/renouvellement-assurance-professionnelle",
     "/besoins/assurance-apres-resiliation",
     "/besoins/assurance-multi-etablissements",
+    "/conseils",
+    "/conseils/assurances-obligatoires",
+    "/conseils/prix-assurance-pro",
+    "/conseils/rc-pro-ou-multirisque",
+    "/conseils/prevention-risques",
 }
 
 REPO = Path(__file__).resolve().parents[2]

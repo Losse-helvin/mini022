@@ -323,12 +323,15 @@ IMAGE_BY_ROUTE_PREFIX = [
     (("/besoins/assurance-apres-resiliation",), "besoins/resiliation-courrier-preparer-suite.jpg", "Un chef d’entreprise examine un courrier reçu et prépare les prochaines questions à poser."),
     (("/besoins/assurance-multi-etablissements",), "besoins/assurance-multi-sites-cartographie.jpg", "Une responsable d’exploitation examine une carte de plusieurs sites d’entreprise."),
     (("/besoins",), "besoins/choisir-parcours-besoin.jpg", "Une cheffe d’entreprise trie des dossiers pour identifier le parcours adapté à sa situation."),
-    (("/conseils/prevention-risques",), "metiers/industrie-production.jpg", "Des salariés vérifient une machine et leur environnement de travail."),
+    (("/conseils/assurances-obligatoires",), "conseils/verification-obligations-activite.jpg", "Une entrepreneuse vérifie des informations professionnelles sur son ordinateur et dans un dossier."),
+    (("/conseils/prix-assurance-pro",), "conseils/cotisation-comparer-facteurs.jpg", "Un artisan examine des propositions d’assurance à côté de son outillage, sans montant affiché."),
+    (("/conseils/rc-pro-ou-multirisque",), "conseils/rc-pro-biens-distinguer.jpg", "Une consultante explique la différence entre risques d’activité et biens d’entreprise."),
+    (("/conseils/prevention-risques",), "conseils/prevention-visite-atelier.jpg", "Un responsable inspecte visuellement les zones de travail et les accès d’un atelier."),
     (("/conseils/faq", "/conseils/glossaire"), "assurances/bureaux-cabinet.jpg", "Des professionnels consultent des documents de travail."),
     (("/metiers",), "metiers/artisan-atelier.jpg", "Une artisane travaille dans son atelier."),
     (("/entreprises",), "entreprises/parcours-profil-entreprise.jpg", "Deux entrepreneurs organisent ensemble les étapes de leur projet d’entreprise."),
     (("/contact",), "illustrations/role-du-service.svg", "Schéma du rôle de Comparateur Pro dans une demande de mise en relation."),
-    (("/conseils",), "conseils/analyser-cotisation.jpg", "Un artisan examine un dossier de dépenses à son bureau."),
+    (("/conseils",), "conseils/guide-pratique-entreprise.jpg", "Une professionnelle consulte un guide pour préparer ses questions sur l’assurance de son entreprise."),
 ]
 DEFAULT_EDITORIAL_IMAGE = ("equipe/equipe-dirigeants.jpg", "Une petite équipe échange autour d’un plan dans son espace de travail.")
 
