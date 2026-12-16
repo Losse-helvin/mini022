@@ -54,6 +54,11 @@ NON_DIRECT_LEAD_ROUTES = {
     "/metiers/sante-professions-liberales/droit-chiffre",
     "/metiers/immobilier",
     "/metiers/immobilier/syndics-gestionnaires",
+    "/metiers/transport-logistique",
+    "/metiers/transport-logistique/taxi-vtc",
+    "/metiers/associations",
+    "/metiers/agriculture",
+    "/metiers/garages-automobile",
 }
 EDITORIAL_MOTION_ROUTES = {
     "/assurances/rc-pro/rc-dirigeants",
@@ -105,6 +110,11 @@ EDITORIAL_MOTION_ROUTES = {
     "/metiers/sante-professions-liberales/droit-chiffre",
     "/metiers/immobilier",
     "/metiers/immobilier/syndics-gestionnaires",
+    "/metiers/transport-logistique",
+    "/metiers/transport-logistique/taxi-vtc",
+    "/metiers/associations",
+    "/metiers/agriculture",
+    "/metiers/garages-automobile",
 }
 
 REPO = Path(__file__).resolve().parents[2]
@@ -1196,6 +1206,8 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
     custom_content = RICH_DETAILS.get(route)
     objective = custom_content["description"] if custom_content else visitor_copy(page)
     cta_label = preview.get("cta", page.get("cta_principal", "Demander des devis")) if preview else page.get("cta_principal", "Demander des devis")
+    if route in NON_DIRECT_LEAD_ROUTES and cta_label == "Demander des devis":
+        cta_label = "Consulter les parcours disponibles"
     cta_overrides = {
         "/assurances/activite-professionnelle": "Faire le point sur mes besoins",
         "/assurances/rc-pro/rc-exploitation": "Préparer ma demande RC exploitation",
