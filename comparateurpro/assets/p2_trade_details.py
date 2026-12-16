@@ -122,7 +122,7 @@ P2_TRADE_DETAILS = {
         ["Développement, conseil, intégration, maintenance ou support réellement fourni.", "Données traitées, accès aux systèmes et hébergement éventuel.", "Livrables, engagements de service, secteurs clients et sous-traitants.", "Interventions sur site, équipements confiés et travail à distance."],
         ["Activités informatiques et obligations déclarées.", "Dommages et réclamations visés, exclusions et limites.", "Conditions liées aux incidents cyber ou aux données, si proposées.", "Territoire, sous-traitance, période de garantie et procédure de déclaration."],
         [("Une RC professionnelle couvre-t-elle un incident cyber ?", "Pas nécessairement. Vérifiez les garanties dédiées et les conditions relatives aux incidents numériques."), ("Les missions de développement et de conseil sont-elles identiques ?", "Les activités et responsabilités diffèrent. Décrivez précisément vos livrables et votre rôle."), ("Un client peut-il demander un niveau de garantie particulier ?", "Examinez ses exigences et comparez-les aux limites et conditions documentées par l’assureur." )],
-        "assurances/consultant-projet.jpg", "Un indépendant et une cliente examinent un projet numérique."),
+        "metiers/freelance-informatique.jpg", "Un développeur indépendant travaille sur un ordinateur portable à son bureau."),
     "/metiers/services-conseil/agence-communication": _trade(
         "Assurance agence de communication : création, conseil et campagnes | Comparateur Pro",
         "Agence de communication : précisez stratégie, créations, campagnes, achats médias et prestations réellement réalisées.",
@@ -131,7 +131,7 @@ P2_TRADE_DETAILS = {
         ["Conseil stratégique, création, production, événementiel ou gestion de campagnes.", "Livrables, validation, calendrier et engagements envers les clients.", "Droits sur les images, contenus, marques et supports utilisés.", "Sous-traitants, achats médias, déplacements et organisation de l’équipe."],
         ["Prestations et activités déclarées au contrat.", "Réclamations, erreurs ou dommages visés et exclusions.", "Responsabilités contractuelles, plafonds et franchises.", "Conditions relatives aux droits, données et prestations sous-traitées."],
         [("Les prestations numériques et événementielles sont-elles couvertes ?", "Vérifiez que chaque activité est déclarée et que les conditions traitent les risques concernés."), ("Les litiges de droits d’auteur sont-ils pris en charge ?", "Ne le présumez pas. Consultez les exclusions et les clauses spécifiques de la proposition."), ("Faut-il déclarer les achats média réalisés pour les clients ?", "Décrivez les rôles et flux financiers impliqués et demandez à l’assureur de confirmer les activités couvertes." )],
-        "assurances/consultant-projet.jpg", "Une équipe de communication prépare des éléments pour un projet client."),
+        "metiers/agence-communication.jpg", "Deux professionnels de la communication examinent des maquettes et un projet visuel."),
     "/metiers/sante-professions-liberales/professionnels-sante": _trade(
         "Assurance professionnels de santé : actes, exercice et obligations | Comparateur Pro",
         "Profession de santé : précisez les actes, lieux et statuts d’exercice; vérifiez les obligations propres à votre métier.",
