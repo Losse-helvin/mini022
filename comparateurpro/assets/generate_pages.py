@@ -53,6 +53,11 @@ EDITORIAL_MOTION_ROUTES = {
     "/assurances/construction/decennale",
     "/assurances/construction/tous-risques-chantier",
     "/assurances/construction/dommages-ouvrage",
+    "/assurances/vehicules-pro",
+    "/assurances/vehicules-pro/auto-utilitaire",
+    "/assurances/vehicules-pro/flotte-automobile",
+    "/assurances/vehicules-pro/marchandises-transportees",
+    "/assurances/cyber",
 }
 
 REPO = Path(__file__).resolve().parents[2]
