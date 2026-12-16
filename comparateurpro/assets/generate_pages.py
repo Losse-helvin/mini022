@@ -48,6 +48,11 @@ EDITORIAL_MOTION_ROUTES = {
     "/assurances/multirisque-pro/locaux-professionnels/entrepot",
     "/assurances/multirisque-pro/locaux-professionnels/usine-locaux-industriels",
     "/assurances/multirisque-pro/locaux-professionnels/bureaux",
+    "/assurances/multirisque-pro/locaux-professionnels/pno-professionnel",
+    "/assurances/construction",
+    "/assurances/construction/decennale",
+    "/assurances/construction/tous-risques-chantier",
+    "/assurances/construction/dommages-ouvrage",
 }
 
 REPO = Path(__file__).resolve().parents[2]
