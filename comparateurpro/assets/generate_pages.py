@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import html
+import json
 import posixpath
 import shutil
 from pathlib import Path
@@ -554,21 +555,68 @@ def get_related(page: dict[str, str], by_levels: dict[tuple[str, ...], dict[str,
     return related
 
 
-def render_breadcrumb(page: dict[str, str], by_levels: dict[tuple[str, ...], dict[str, str]], current_route: str) -> str:
-    if page["url_proposee"] == "/":
-        return '<nav class="breadcrumbs" aria-label="Fil d’Ariane"><ol><li><span aria-current="page">Accueil</span></li></ol></nav>'
+def breadcrumb_items(page: dict[str, str], by_levels: dict[tuple[str, ...], dict[str, str]]) -> list[dict[str, str | bool]]:
+    current_route = page["url_proposee"]
+    if current_route == "/":
+        return []
+
+    items: list[dict[str, str | bool]] = [{"route": "/", "label": "Accueil", "current": False}]
+    seen = {"/"}
     levels = tuple(page.get(f"niveau_{n}", "") for n in range(1, 5) if page.get(f"niveau_{n}"))
-    crumbs = [route_anchor("/", "Accueil", current_route=current_route)]
-    for n in range(1, len(levels) + 1):
-        ancestor = by_levels.get(levels[:n])
+    for depth in range(1, len(levels) + 1):
+        ancestor = by_levels.get(levels[:depth])
         if not ancestor:
             continue
-        label = page_label(ancestor)
-        if ancestor["url_proposee"] == page["url_proposee"]:
-            crumbs.append(f'<span aria-current="page">{esc(label)}</span>')
+        route = ancestor["url_proposee"]
+        if route in seen:
+            continue
+        items.append({
+            "route": route,
+            "label": page_label(ancestor),
+            "current": route == current_route,
+        })
+        seen.add(route)
+
+    if current_route not in seen:
+        items.append({"route": current_route, "label": page_label(page), "current": True})
+    else:
+        items[-1]["current"] = True
+    return items
+
+
+def render_breadcrumb(page: dict[str, str], by_levels: dict[tuple[str, ...], dict[str, str]], current_route: str) -> str:
+    items = breadcrumb_items(page, by_levels)
+    if not items:
+        return ""
+    crumbs = []
+    for item in items:
+        label = esc(str(item["label"]))
+        if item["current"]:
+            crumbs.append(f'<li><span aria-current="page">{label}</span></li>')
         else:
-            crumbs.append(route_anchor(ancestor["url_proposee"], label, current_route=current_route))
-    return '<nav class="breadcrumbs" aria-label="Fil d’Ariane"><ol>' + ''.join(f'<li>{x}</li>' for x in crumbs) + '</ol></nav>'
+            crumbs.append(f'<li>{route_anchor(str(item["route"]), label, current_route=current_route)}</li>')
+    return "<nav class=\"breadcrumbs\" aria-label=\"Fil d'Ariane\"><ol class=\"breadcrumb-list\">" + "".join(crumbs) + "</ol></nav>"
+
+
+def breadcrumb_json_ld(page: dict[str, str], by_levels: dict[tuple[str, ...], dict[str, str]]) -> str:
+    items = breadcrumb_items(page, by_levels)
+    if not items:
+        return ""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": position,
+                "name": item["label"],
+                "item": f"https://www.comparateurpro.fr{item['route']}",
+            }
+            for position, item in enumerate(items, start=1)
+        ],
+    }
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">{payload}</script>'
 
 
 def direct_children(page: dict[str, str], pages: list[dict[str, str]]) -> list[dict[str, str]]:
@@ -1068,7 +1116,7 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
         body_class += f' content-system content-system--{esc(layout)}'
     intro_class = "home-masthead" if route == "/" else ("page-intro page-intro--with-image" if image_slot else "page-intro")
     canonical = f'<link rel="canonical" href="https://www.comparateurpro.fr{route if route != "/" else "/"}">'
-    return f'''<!doctype html>
+    markup = f'''<!doctype html>
 <html lang="fr" data-page-priority="{esc(page.get('priorite', ''))}">
 <head>
   <meta charset="utf-8">
@@ -1076,16 +1124,17 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
 {canonical}
+  {breadcrumb_json_ld(page, by_levels)}
   <link rel="stylesheet" href="{asset_prefix}style.css">
   <script src="{asset_prefix}script.js" defer></script>
 </head>
 <body class="{body_class}">
 {render_header(tree, route).replace('{ASSET_PREFIX}', asset_prefix)}
 <main id="contenu">
-  {render_breadcrumb(page, by_levels, route)}
   <article data-source-row="{esc(page.get('source_row', ''))}" data-page-type="{esc(page.get('type_page', ''))}">
     <header class="{intro_class}">
       <p class="eyebrow">{esc(page_kicker(page))}</p>
+      {render_breadcrumb(page, by_levels, route)}
       <h1>{esc(h1)}</h1>
       <p class="intro-copy">{esc(objective)}</p>
       {cta}
@@ -1100,6 +1149,7 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
 </body>
 </html>
 '''
+    return "\n".join(line.rstrip() for line in markup.splitlines()) + "\n"
 
 
 def main() -> None:
