@@ -43,6 +43,7 @@ NON_DIRECT_LEAD_ROUTES = {
     "/metiers/hotellerie-restauration/restaurant",
     "/metiers/hotellerie-restauration/hotel",
     "/metiers/artisanat",
+    "/metiers/artisanat/coiffure-esthetique",
 }
 EDITORIAL_MOTION_ROUTES = {
     "/assurances/rc-pro/rc-dirigeants",
@@ -1202,6 +1203,7 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
         "/metiers/hotellerie-restauration/restaurant": "Consulter les parcours disponibles",
         "/metiers/hotellerie-restauration/hotel": "Consulter les parcours disponibles",
         "/metiers/artisanat": "Consulter les parcours disponibles",
+        "/metiers/artisanat/coiffure-esthetique": "Consulter les parcours disponibles",
         "/assistance/nous-contacter": "Comprendre le fonctionnement du service",
         "/assistance/suivi-demande": "Comprendre le fonctionnement du service",
     }
