@@ -1054,6 +1054,8 @@ def render_rich_content(page: dict[str, str], content: dict) -> str:
         heading = f'<h2>{esc(section["title"])}</h2>'
         lead = f'<p class="rich-lead">{esc(section["lead"])}</p>' if section.get("lead") else ""
         body = ""
+        route = page["url_proposee"]
+        section_override = SECTION_VISUALS.get(route, {}).get(section["title"])
         if kind == "copy":
             body = "".join(f'<p>{esc(paragraph)}</p>' for paragraph in section.get("paragraphs", []))
         elif kind in {"list", "criteria"}:
@@ -1073,16 +1075,20 @@ def render_rich_content(page: dict[str, str], content: dict) -> str:
                 cards.append(f'<li><a class="rich-link-card" href="{esc(index_href(item["route"], page["url_proposee"]))}"><span>{esc(item["label"])}</span><p>{esc(item["description"])}</p></a></li>')
             body = f'<ul class="rich-link-cards">{"".join(cards)}</ul>'
         elif kind == "visual":
-            route = page["url_proposee"]
             depth = len(route.strip("/").split("/")) if route != "/" else 0
-            override = SECTION_VISUALS.get(route, {}).get(section["title"])
-            image, alt = override if override else (section["image"], section["alt"])
+            image, alt = section_override if section_override else (section["image"], section["alt"])
             image_src = "../" * depth + "img/" + image
             caption = f'<figcaption>{esc(section["caption"])}</figcaption>' if section.get("caption") else ""
             body = f'<figure class="rich-visual"><img src="{esc(image_src)}" alt="{esc(alt)}" width="1264" height="848" loading="lazy" decoding="async">{caption}</figure>'
         elif kind == "faq":
             entries = "".join(f'<details><summary>{esc(question)}</summary><p>{esc(answer)}</p></details>' for question, answer in section["items"])
             body = f'<div class="rich-faq">{entries}</div>'
+        if kind != "visual" and section_override:
+            depth = len(route.strip("/").split("/")) if route != "/" else 0
+            image, alt = section_override
+            image_src = "../" * depth + "img/" + image
+            visual = f'<figure class="rich-visual"><img src="{esc(image_src)}" alt="{esc(alt)}" width="1264" height="848" loading="lazy" decoding="async"></figure>'
+            body = visual + body
         note = f'<aside class="rich-note">{esc(section["note"])}</aside>' if section.get("note") else ""
         source = section.get("source")
         source_html = f'<p class="rich-source">Source officielle : <a href="{esc(source[1])}" target="_blank" rel="noopener noreferrer">{esc(source[0])}</a>.</p>' if source else ""
@@ -1223,6 +1229,12 @@ def render_home_shortcuts(pages: list[dict[str, str]], current_route: str = "/")
         "      <li>" + route_anchor(route, label, current_route=current_route) + "</li>"
         for route, label in wanted
     )
+    home_visual = SECTION_VISUALS.get("/", {}).get("Que cherchez-vous à protéger\u00a0?")
+    if home_visual:
+        image, alt = home_visual
+        home_visual_html = f'<figure class="rich-visual home-needs-visual"><img src="img/{esc(image)}" alt="{esc(alt)}" width="1264" height="848" loading="lazy" decoding="async"></figure>'
+    else:
+        home_visual_html = ""
     return f'''<section class="home-needs" aria-labelledby="needs-heading">
   <div class="home-needs-inner">
     <div class="home-needs-intro">
@@ -1237,6 +1249,7 @@ def render_home_shortcuts(pages: list[dict[str, str]], current_route: str = "/")
     </div>
     <div class="home-needs-list">
       <p class="needs-label">Quelques recherches fréquentes</p>
+{home_visual_html}
       <ul>
 {needs_html}
       </ul>
