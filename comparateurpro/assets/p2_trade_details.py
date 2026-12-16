@@ -275,3 +275,85 @@ _electricien["sections"].append({
     "type": "copy", "title": "Assurance décennale et travaux concernés", "paragraphs": ["La garantie décennale concerne les opérations et responsabilités définies par la loi; l’activité et les travaux déclarés au contrat doivent être vérifiés avant l’intervention."],
     "source": ("Service-Public — Garantie décennale des constructeurs", "https://www.service-public.gouv.fr/particuliers/vosdroits/F2034")
 })
+
+# Lot 10: trade-specific visuals, official references, and comparison details.
+_LOT10_IMAGES = {
+    "/metiers/btp/macon": ("metiers/macon-chantier.jpg", "Un maçon examine un ouvrage en cours sur un chantier de rénovation."),
+    "/metiers/btp/peintre": ("metiers/peintre-finition.jpg", "Un peintre applique une finition sur un mur intérieur protégé pendant des travaux."),
+    "/metiers/commerces/boulangerie": ("metiers/boulangerie-fourni.jpg", "Une boulangère vérifie des pains et des pâtisseries dans un fournil professionnel."),
+    "/metiers/commerces/commerce-alimentaire": ("metiers/commerce-alimentaire-froid.jpg", "Un employé vérifie des produits dans une vitrine réfrigérée propre d’un commerce alimentaire.")
+}
+for _route, (_image, _alt) in _LOT10_IMAGES.items():
+    P2_TRADE_DETAILS[_route]["image"] = _image
+    P2_TRADE_DETAILS[_route]["alt"] = _alt
+
+P2_TRADE_DETAILS["/metiers/btp/macon"]["h1"] = "Maçon : préparer vos assurances professionnelles"
+P2_TRADE_DETAILS["/metiers/btp/macon"]["description"] = "Gros œuvre, rénovation et maçonnerie : décrivez procédés, chantiers et responsabilités pour étudier les conditions d’assurance d’un maçon."
+P2_TRADE_DETAILS["/metiers/btp/macon"]["sections"].append({
+    "type": "copy", "title": "Qualification et assurance des travaux", "paragraphs": ["Les conditions de qualification du métier et l’assurance de responsabilité décennale dépendent du cadre légal et de la nature des travaux. Vérifiez les exigences officielles et les activités inscrites sur l’attestation de l’entreprise avant le chantier."],
+    "source": ("Entreprendre.Service-Public — Maçon : conditions d’accès et d’exercice", "https://entreprendre.service-public.gouv.fr/vosdroits/F39037")
+})
+P2_TRADE_DETAILS["/metiers/btp/macon"]["sections"].append({
+    "type": "copy", "title": "Champ de la garantie décennale", "paragraphs": ["La décennale concerne les opérations et responsabilités prévues par les textes; elle ne se déduit pas du seul intitulé maçonnerie. Faites vérifier le rôle, l’ouvrage, les travaux et l’activité déclarée."],
+    "source": ("Service-Public — Garantie décennale des constructeurs", "https://www.service-public.gouv.fr/particuliers/vosdroits/F2034")
+})
+P2_TRADE_DETAILS["/metiers/btp/peintre"]["h1"] = "Peintre en bâtiment : préparer vos assurances professionnelles"
+P2_TRADE_DETAILS["/metiers/btp/peintre"]["description"] = "Peinture intérieure ou extérieure, finitions et revêtements : précisez travaux, supports et procédés pour comparer les conditions d’assurance."
+P2_TRADE_DETAILS["/metiers/btp/peintre"]["sections"].append({
+    "type": "table", "title": "Distinguer les travaux à déclarer", "compact": True, "headers": ["Type de prestation", "Points à décrire"], "rows": [
+        ["Peinture intérieure", "Préparation du support, finitions, pièces et interventions annexes."],
+        ["Façade et extérieur", "Hauteur, accès, supports, produits et organisation du chantier."],
+        ["Revêtements ou isolation", "Procédés réellement exécutés et articulation avec les autres corps de métier."],
+        ["Biens et matériel", "Échafaudages, outillage, peintures, matériel transporté et biens confiés."]
+    ]
+})
+P2_TRADE_DETAILS["/metiers/btp/peintre"]["sections"].append({
+    "type": "copy", "title": "Qualification et décennale selon les travaux", "paragraphs": ["La fiche officielle du métier précise les conditions d’accès et distingue les travaux concernés par la responsabilité décennale. Vérifiez son champ et les conditions du contrat avec l’assureur; ne généralisez pas à toute peinture décorative ou à tous revêtements."],
+    "source": ("Entreprendre.Service-Public — Peintre en bâtiment : conditions d’accès et d’exercice", "https://entreprendre.service-public.gouv.fr/vosdroits/F39038")
+})
+P2_TRADE_DETAILS["/metiers/btp/peintre"]["sections"].append({
+    "type": "copy", "title": "Repères sur la responsabilité décennale", "paragraphs": ["Les obligations se vérifient à partir de la nature des travaux et des responsabilités en cause, ainsi que des activités indiquées sur l’attestation."],
+    "source": ("Service-Public — Garantie décennale des constructeurs", "https://www.service-public.gouv.fr/particuliers/vosdroits/F2034")
+})
+P2_TRADE_DETAILS["/metiers/commerces/boulangerie"]["h1"] = "Boulangerie-pâtisserie : préparer vos assurances professionnelles"
+P2_TRADE_DETAILS["/metiers/commerces/boulangerie"]["sections"].append({
+    "type": "table", "title": "Préparer l’inventaire du fournil et du magasin", "compact": True, "headers": ["Zone", "À recenser"], "rows": [
+        ["Fournil", "Fours, pétrins, chambres de pousse, installations et entretien."],
+        ["Froid et réserves", "Chambres froides, matières premières, produits finis et valeurs de stock."],
+        ["Boutique", "Vitrine, caisse, mobilier, accueil, vente à emporter ou consommation sur place."],
+        ["Livraison", "Véhicule, produits transportés, tournées et conditions de conservation."]
+    ]
+})
+P2_TRADE_DETAILS["/metiers/commerces/boulangerie"]["sections"].append({
+    "type": "steps", "title": "Vérifier les protections sans supposer une garantie", "steps": [
+        "Lister les locaux, équipements, stocks et activités effectivement exploités.",
+        "Préciser production, vente, livraison, horaires et éventuelle consommation sur place.",
+        "Vérifier les événements déclencheurs et conditions en cas d’incendie, de panne ou de perte de denrées.",
+        "Comparer franchises, plafonds, exclusions, obligations de prévention et modalités de déclaration."
+    ]
+})
+P2_TRADE_DETAILS["/metiers/commerces/boulangerie"]["sections"].append({
+    "type": "copy", "title": "Conditions professionnelles et hygiène", "paragraphs": ["Les exigences d’accès à la profession et les règles d’hygiène sont distinctes des garanties d’assurance. Consultez la fiche officielle et les autorités compétentes pour confirmer leur application à l’activité exercée."],
+    "source": ("Entreprendre.Service-Public — Boulanger-pâtissier : conditions d’accès et d’exercice", "https://entreprendre.service-public.gouv.fr/vosdroits/F38497")
+})
+P2_TRADE_DETAILS["/metiers/commerces/commerce-alimentaire"]["h1"] = "Commerce alimentaire : préparer vos assurances professionnelles"
+P2_TRADE_DETAILS["/metiers/commerces/commerce-alimentaire"]["sections"].append({
+    "type": "table", "title": "Décrire les denrées, les équipements et les flux", "compact": True, "headers": ["Sujet", "À préciser"], "rows": [
+        ["Produits", "Familles de denrées, volumes, rotation et valeurs de stock."],
+        ["Conservation", "Équipements frigorifiques, consignes, suivi de température et maintenance."],
+        ["Activité", "Vente au détail, livraison, préparation, dégustation ou consommation sur place."],
+        ["Incident", "Panne, coupure, perte de denrées, procédure d’alerte et preuves disponibles."]
+    ]
+})
+P2_TRADE_DETAILS["/metiers/commerces/commerce-alimentaire"]["sections"].append({
+    "type": "steps", "title": "Comparer les conditions liées aux stocks", "steps": [
+        "Inventorier les stocks, équipements et lieux de stockage concernés.",
+        "Demander quels événements et conditions sont prévus en cas de panne ou de rupture de froid.",
+        "Vérifier les obligations de surveillance, d’entretien, de déclaration et les limites applicables.",
+        "Faire préciser les règles propres aux transports, aux biens confiés et à l’accueil de clientèle."
+    ]
+})
+P2_TRADE_DETAILS["/metiers/commerces/commerce-alimentaire"]["sections"].append({
+    "type": "copy", "title": "Règles pour certaines denrées d’origine animale", "paragraphs": ["Selon les produits, la préparation et le circuit de vente, une déclaration ou un agrément sanitaire peut être requis pour certaines activités de manipulation de denrées d’origine animale. Ce point ne s’applique pas indistinctement à tous les commerces alimentaires : vérifiez le cas précis auprès de l’administration compétente."],
+    "source": ("Entreprendre.Service-Public — Déclaration de manipulation de denrées alimentaires d’origine animale et agrément sanitaire", "https://entreprendre.service-public.gouv.fr/vosdroits/F33822")
+})

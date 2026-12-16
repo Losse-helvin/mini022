@@ -77,6 +77,11 @@ EDITORIAL_MOTION_ROUTES = {
     "/metiers",
     "/metiers/btp",
     "/metiers/btp/electricien",
+    "/metiers/btp/macon",
+    "/metiers/btp/peintre",
+    "/metiers/commerces",
+    "/metiers/commerces/boulangerie",
+    "/metiers/commerces/commerce-alimentaire",
 }
 
 REPO = Path(__file__).resolve().parents[2]
@@ -1179,6 +1184,11 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
         "/assurances/epargne-retraite/retraite-collective": "Consulter les parcours disponibles",
         "/metiers/btp": "Consulter les parcours disponibles",
         "/metiers/btp/electricien": "Consulter les parcours disponibles",
+        "/metiers/btp/macon": "Consulter les parcours disponibles",
+        "/metiers/btp/peintre": "Consulter les parcours disponibles",
+        "/metiers/commerces": "Consulter les parcours disponibles",
+        "/metiers/commerces/boulangerie": "Consulter les parcours disponibles",
+        "/metiers/commerces/commerce-alimentaire": "Consulter les parcours disponibles",
         "/assistance/nous-contacter": "Comprendre le fonctionnement du service",
         "/assistance/suivi-demande": "Comprendre le fonctionnement du service",
     }
