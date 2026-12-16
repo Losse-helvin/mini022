@@ -156,4 +156,50 @@ SECTION_VISUALS = {
             "Une équipe organise et protège des matériaux avant la prochaine étape d’un chantier.",
         ),
     },
+    "/assurances/vehicules-pro": {
+        "Mobilité et matériel professionnel se croisent": (
+            "generated/vehicles-professional-mobility.jpg",
+            "Un technicien indépendant charge son matériel dans un utilitaire avant une intervention chez un client.",
+        ),
+        "Trois entrées pour préciser votre besoin": (
+            "generated/vehicles-uses-dispatch.jpg",
+            "Deux responsables examinent une tournée près de plusieurs véhicules professionnels dans un dépôt.",
+        ),
+    },
+    "/assurances/vehicules-pro/flotte-automobile": {
+        "Un parc regroupe des usages différents": (
+            "generated/fleet-automobile-depot.jpg",
+            "Un gestionnaire coordonne plusieurs voitures et utilitaires dans un dépôt professionnel.",
+        ),
+    },
+    "/assurances/vehicules-pro/marchandises-transportees": {
+        "Suivre les biens jusqu’à leur remise": (
+            "generated/transported-goods-handover.jpg",
+            "Un livreur remet une caisse sécurisée à un professionnel sur un quai de livraison.",
+        ),
+        "Les éléments à décrire": (
+            "generated/transported-goods-unloading.jpg",
+            "Une commerçante réceptionne des cartons livrés à l’entrée de sa réserve.",
+        ),
+    },
+    "/metiers/transport-logistique": {
+        "Relier chaque étape de la prestation": (
+            "generated/logistics-quay-handover.jpg",
+            "Une coordinatrice et un chauffeur organisent la remise d’une palette sur un quai logistique.",
+        ),
+        "Cartographier les opérations à examiner": (
+            "generated/logistics-flow-planning.jpg",
+            "Un responsable observe le déplacement d’une palette dans une allée d’entrepôt.",
+        ),
+    },
+    "/metiers/transport-logistique/taxi-vtc": {
+        "Un usage professionnel à décrire avec précision": (
+            "generated/taxi-vtc-passenger-pickup.jpg",
+            "Un conducteur accueille un passager près d’une voiture en ville.",
+        ),
+        "Vérifier le véhicule et son usage": (
+            "generated/taxi-vtc-vehicle-check.jpg",
+            "Un conducteur professionnel contrôle un pneu avant de commencer sa tournée.",
+        ),
+    },
 }
