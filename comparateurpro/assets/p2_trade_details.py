@@ -113,7 +113,7 @@ P2_TRADE_DETAILS = {
         ["Prestations de coiffure, soins, vente de produits et services complémentaires.", "Appareils, mobilier, produits, réserves et aménagements du local.", "Accueil du public, rendez-vous à domicile ou interventions extérieures.", "Qualifications, équipe et pratiques nouvelles à signaler si requises."],
         ["Liste des prestations et appareils déclarés.", "Responsabilités et exclusions liées aux soins ou produits utilisés.", "Protection du local, du mobilier et du matériel.", "Conditions de déclaration et franchises propres à chaque garantie."],
         [("Les soins esthétiques sont-ils inclus avec la coiffure ?", "Seules les activités déclarées et acceptées sont couvertes. Faites confirmer chaque prestation et appareil utilisé."), ("Les rendez-vous à domicile sont-ils pris en compte ?", "Vérifiez les lieux et modalités d’intervention ainsi que le matériel transporté."), ("Le contrat couvre-t-il les produits vendus ?", "Les stocks et responsabilités liés à la vente doivent être vérifiés dans l’offre." )],
-        "metiers/artisan-atelier.jpg", "Une professionnelle prépare son espace de travail et ses outils de soin."),
+        "metiers/salon-coiffure-esthetique.jpg", "Une coiffeuse réalise une prestation dans un salon professionnel."),
     "/metiers/services-conseil/freelance-informatique": _trade(
         "Assurance freelance informatique : missions, données et livrables | Comparateur Pro",
         "Développeur, consultant ou technicien informatique indépendant : décrivez vos missions, systèmes et responsabilités contractuelles.",
