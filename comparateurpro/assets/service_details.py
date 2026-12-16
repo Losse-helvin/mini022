@@ -71,12 +71,22 @@ SERVICE_DETAILS = {
         ],
     },
     "/besoins": {
-        "layout": "journey", "image": "besoins/revoir-contrat.jpg", "alt": "Un dirigeant examine des documents de contrat et les prochaines échéances.",
+        "layout": "journey", "image": "besoins/choisir-parcours-besoin.jpg", "alt": "Une cheffe d’entreprise trie des dossiers pour identifier le parcours adapté à sa situation.",
         "title": "Assurance professionnelle : trouver un parcours par besoin | Comparateur Pro",
         "description": "Changer ou renouveler une assurance, assurer des locaux ou plusieurs sites : choisissez un parcours correspondant à votre demande.",
         "sections": [
             {"type": "copy", "title": "Partir de la question qui vous amène", "lead": "Une recherche peut commencer par un contrat à renouveler, une évolution de l’entreprise ou un bien à assurer. Les pages par besoin aident à rassembler les éléments pertinents avant de comparer.", "paragraphs": ["La date d’échéance, les biens concernés, l’activité et les changements récents orientent la démarche. Les règles de résiliation et les garanties éventuelles dépendent toutefois du contrat et de la situation.", "Choisissez la page correspondant au problème rencontré, puis vérifiez les modalités propres à votre contrat auprès de l’assureur concerné."]},
             {"type": "steps", "title": "Un cheminement utile", "steps": ["Identifiez le contrat ou le bien concerné.", "Rassemblez les dates, documents et changements d’activité.", "Consultez les points de vigilance liés à ce besoin.", "Faites confirmer les modalités et conditions par l’assureur avant d’agir."]},
+            {"type": "table", "title": "Choisir le parcours selon la situation", "headers": ["Situation", "Point de départ"], "rows": [["Changer", "Contrat actuel, échéance, raison de la recherche et continuité souhaitée."], ["Renouveler", "Date d’échéance, garanties en place et changements de l’activité."], ["Après résiliation", "Courrier reçu, date de fin et éléments exacts du dossier."], ["Plusieurs sites", "Établissements, activités, biens et entités qui les exploitent."]], "compact": True},
+            {"type": "links", "title": "Accéder aux parcours par situation", "lead": "Chaque page donne des repères pour préparer la démarche; elle ne confirme pas qu’un partenaire accepte le dossier.", "items": [
+                {"route": "/besoins/changer-assurance-professionnelle", "label": "Changer d’assurance professionnelle", "description": "Comparer le contrat actuel et préparer une éventuelle transition."},
+                {"route": "/besoins/renouvellement-assurance-professionnelle", "label": "Renouveler mon assurance professionnelle", "description": "Préparer l’échéance et vérifier les déclarations."},
+                {"route": "/besoins/assurance-apres-resiliation", "label": "Après résiliation", "description": "Présenter la situation avec exactitude, sans garantie d’acceptation."},
+                {"route": "/besoins/assurance-multi-etablissements", "label": "Assurer plusieurs établissements", "description": "Cartographier les sites et le périmètre à examiner."}
+            ]},
+            {"type": "list", "title": "Documents à avoir sous la main", "items": ["Contrat et avenants concernés, sans transmettre de pièce non demandée.", "Échéances, dates d’effet et courriers reçus.", "Description des activités, lieux et biens concernés.", "Questions à clarifier sur les garanties, exclusions et destinataires du parcours."]},
+            {"type": "criteria", "title": "Avant de transmettre une demande", "items": ["Vérifier que le parcours correspond bien à l’intention recherchée.", "Lire les modalités, destinataires et informations demandées.", "Ne pas supposer qu’une transmission entraîne une étude ou une proposition.", "Confirmer les règles du contrat actuel auprès de son assureur avant toute modification."]},
+            {"type": "faq", "title": "Questions fréquentes", "items": [("Un parcours garantit-il une nouvelle assurance ?", "Non. Une éventuelle proposition dépend de l’étude et des critères de l’assureur concerné."), ("Puis-je résilier depuis cette rubrique ?", "Non. Les démarches de résiliation doivent être vérifiées et réalisées auprès de l’assureur actuel selon le contrat et les règles applicables.")]},
         ],
     },
     "/conseils": {
