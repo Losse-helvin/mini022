@@ -336,3 +336,34 @@ P2_INSURANCE_DETAILS.update({
             {"type": "copy", "title": "Plans d’épargne retraite d’entreprise", "paragraphs": ["Les règles d’adhésion, d’alimentation et de sortie dépendent du plan et des accords concernés."], "source": ("Service-Public — Plan d’épargne retraite d’entreprise collectif", "https://www.service-public.gouv.fr/particuliers/vosdroits/F36526/1")}
         ]),
 })
+
+# Enriched lot 09: retirement collective, with plan distinctions and official references.
+P2_INSURANCE_DETAILS["/assurances/epargne-retraite/retraite-collective"] = _offer(
+    "Retraite collective : comparer les dispositifs d’entreprise | Comparateur Pro",
+    "Employeur ou salarié : distinguez PER collectif et PER obligatoire, puis vérifiez les règles, bénéficiaires, frais, risques et modalités de sortie.",
+    "La retraite collective d’entreprise peut recouvrir des dispositifs différents. Le PER d’entreprise collectif (PERECO/PERECOL) est en principe facultatif pour le salarié, mais son règlement peut prévoir une adhésion automatique dans les conditions prévues par les textes. Le PER d’entreprise obligatoire (PERO) concerne des catégories définies, pour lesquelles l’adhésion peut être obligatoire. Les anciens PERCO peuvent encore exister, avec un cadre qui n’est pas identique au PERECO.",
+    ["Avant d’étudier une solution, demandez le nom exact du plan et consultez son règlement, les accords applicables et les documents remis aux bénéficiaires. Ne confondez pas ces plans avec un PEE, qui répond à un autre horizon et à d’autres règles de disponibilité.", "Les sources officielles précisent les conditions générales, mais la mise en place, l’adhésion, les catégories, les versements, les frais, les risques et les sorties dépendent aussi du dispositif de l’entreprise et du contrat de gestion.", "Cette page ne confirme pas qu’un employeur doit instaurer un plan donné ni qu’un salarié est éligible à un dispositif particulier. Les conséquences sociales et fiscales doivent être vérifiées pour la situation concernée."],
+    ["Dispositif exact : PER collectif, PER obligatoire, PERCO existant ou autre régime.", "Effectif, catégories de salariés, accords, règles d’adhésion et éventuelle ancienneté.", "Sources de versements, contribution de l’employeur, abondement éventuel et frais.", "Supports proposés, niveau de risque, horizon, transfert et options de sortie."],
+    ["Règlement du plan et documents d’information remis aux salariés.", "Catégories bénéficiaires, adhésion facultative ou obligatoire et modalités d’information.", "Frais, supports, risques de perte et gestion de l’épargne.", "Blocage, cas de déblocage anticipé, transfert et modalités de sortie.", "Traitement social et fiscal applicable à l’entreprise et aux bénéficiaires."],
+    [("Un PER collectif et un PER obligatoire sont-ils identiques ?", "Non. Le PER collectif est en principe facultatif pour le salarié; le PER obligatoire s’applique aux catégories prévues par le régime. Vérifiez l’accord et le règlement."), ("Un PERCO peut-il encore exister ?", "Des PERCO mis en place auparavant peuvent continuer d’exister. Ils ne sont pas identiques aux nouveaux PERECO; demandez au gestionnaire quel plan est en vigueur."), ("L’adhésion au PER collectif est-elle toujours automatique ?", "Non. Elle est en principe facultative, mais un règlement peut prévoir l’adhésion automatique avec information des salariés et possibilité de refus dans le délai légal. Vérifiez les modalités exactes dans le règlement."), ("Les sommes sont-elles accessibles à tout moment ?", "Non. Les règles de disponibilité dépendent du plan et de l’origine des versements, avec des cas de déblocage définis par les textes."), ("Cette page permet-elle de demander un devis spécialisé ?", "Aucune LP partenaire dédiée n’est identifiée dans l’arborescence pour cette ligne. Le bouton mène au parcours de contact général; la disponibilité d’un partenaire doit être confirmée.")],
+    "metiers/retraite-collective-equipe.jpg", "Une responsable RH échange avec des salariés sur un dispositif d’épargne retraite d’entreprise.", layout="guide",
+    extra_sections=[
+        {"type": "visual", "title": "Présenter clairement les règles du plan aux équipes", "image": "assurances/equipe-salaries.jpg", "alt": "Des collègues échangent autour d’un document dans un espace de travail.", "caption": "L’information remise aux salariés doit correspondre au plan et aux règles effectivement applicables dans l’entreprise."},
+        {"type": "table", "title": "Comparer le plan et ses modalités", "compact": True, "headers": ["Point", "À examiner dans les documents"], "rows": [
+            ["Nature du plan", "PERECO/PERECOL, PERO ou PERCO existant; ne pas confondre avec un PEE."],
+            ["Population", "Salariés et catégories concernés, conditions d’ancienneté et règles d’adhésion."],
+            ["Alimentation", "Versements, épargne salariale, cotisations obligatoires et contribution éventuelle de l’employeur."],
+            ["Gestion et sortie", "Frais, supports et risques, transfert, disponibilité, cas de sortie anticipée et forme de liquidation."]
+        ]},
+        {"type": "steps", "title": "Vérifier le dispositif avant de le comparer", "steps": [
+            "Identifier le plan exact et vérifier s’il est nouveau ou déjà en place.",
+            "Relire l’accord, le règlement, les catégories et les règles d’adhésion.",
+            "Comparer les frais, supports, risques, versements et conditions de sortie.",
+            "Faire valider les conséquences sociales, fiscales et d’information des salariés."
+        ]},
+        {"type": "copy", "title": "Source officielle : PER d’entreprise collectif", "paragraphs": ["La fiche officielle décrit les règles générales du PERECO, son adhésion et ses modalités de sortie. Vérifiez également le règlement du plan proposé par l’entreprise."], "source": ("Service-Public — PER d’entreprise collectif", "https://www.service-public.gouv.fr/particuliers/vosdroits/F36526/1")},
+        {"type": "copy", "title": "Source officielle : PER d’entreprise obligatoire", "paragraphs": ["Le PERO peut être ouvert à tous les salariés ou à certaines catégories définies selon des critères objectifs; les conditions d’application sont à lire dans les documents du régime."], "source": ("Service-Public — PER d’entreprise obligatoire", "https://www.service-public.gouv.fr/particuliers/vosdroits/F36526/2")},
+        {"type": "copy", "title": "Ancien PERCO", "paragraphs": ["Un PERCO existant et un PERECO ne sont pas le même dispositif; les règles et possibilités doivent être vérifiées selon le plan conservé dans l’entreprise."], "source": ("Service-Public — Plan d’épargne pour la retraite collectif (Perco)", "https://www.service-public.gouv.fr/particuliers/vosdroits/F10260")}
+    ],
+    h1="Retraite collective : quels dispositifs comparer ?"
+)

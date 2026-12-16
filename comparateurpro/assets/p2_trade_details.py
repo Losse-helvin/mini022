@@ -250,3 +250,28 @@ P2_TRADE_DETAILS = {
         [("La formation à distance est-elle incluse ?", "Vérifiez que les modalités numériques et activités déclarées sont prises en compte."), ("Les ateliers pratiques ont-ils des conditions différentes ?", "Décrivez les exercices, équipements et risques associés pour obtenir une réponse précise de l’assureur."), ("Un organisme doit-il vérifier des obligations particulières ?", "Les règles dépendent de la nature de l’activité. Consultez les sources officielles et organismes compétents." )],
         "equipe/equipe-dirigeants.jpg", "Une équipe prépare une session et des supports de formation."),
 }
+
+# Lot 09: distinguish the electrician's activities and give a trade-specific visual/source.
+_electricien = P2_TRADE_DETAILS["/metiers/btp/electricien"]
+_electricien["image"] = "metiers/electricien-intervention.jpg"
+_electricien["alt"] = "Un électricien vérifie un tableau électrique avec un appareil de mesure pendant une intervention professionnelle."
+_electricien["h1"] = "Électricien : préparer vos assurances professionnelles"
+_electricien["description"] = "Installations, rénovation, dépannage et maintenance : décrivez les travaux d’un électricien et vérifiez les activités déclarées et conditions d’assurance."
+_electricien["sections"][0]["paragraphs"].append("Précisez également si vous intervenez sur des tableaux, des installations neuves ou anciennes, des équipements connectés ou photovoltaïques. Ces exemples servent à décrire votre activité et ne confirment pas leur inclusion dans une offre.")
+_electricien["sections"][1]["items"].extend([
+    "Installations de production ou d’équipements spécifiques, si ces prestations sont réellement exercées.",
+    "Dommages possibles aux installations existantes, aux biens confiés ou aux personnes pendant l’intervention."
+])
+_electricien["sections"][2]["items"].extend([
+    "Correspondance entre l’activité exacte, les procédés réalisés et les catégories déclarées à l’assureur.",
+    "Conditions de responsabilité pour les dommages après intervention et les travaux soumis à des règles particulières."
+])
+_electricien["sections"][3]["items"].append(("Une assurance décennale s’applique-t-elle à tous les travaux d’électricité ?", "Cela dépend notamment de la nature des travaux et des responsabilités en cause. Vérifiez le champ prévu par les textes et faites confirmer votre situation par l’assureur."))
+_electricien["sections"].append({
+    "type": "copy", "title": "Qualifications et règles du métier", "paragraphs": ["Les conditions d’accès et d’exercice de la profession sont définies par les textes et peuvent dépendre de la situation. Consultez la fiche officielle et les organismes compétents pour vérifier les exigences applicables."],
+    "source": ("Entreprendre.Service-Public — Électricien : conditions d’accès et d’exercice", "https://entreprendre.service-public.gouv.fr/vosdroits/F38552")
+})
+_electricien["sections"].append({
+    "type": "copy", "title": "Assurance décennale et travaux concernés", "paragraphs": ["La garantie décennale concerne les opérations et responsabilités définies par la loi; l’activité et les travaux déclarés au contrat doivent être vérifiés avant l’intervention."],
+    "source": ("Service-Public — Garantie décennale des constructeurs", "https://www.service-public.gouv.fr/particuliers/vosdroits/F2034")
+})
