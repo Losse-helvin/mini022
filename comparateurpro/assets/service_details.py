@@ -109,43 +109,59 @@ SERVICE_DETAILS = {
         ],
     },
     "/contact": {
-        "layout": "journey", "image": "illustrations/role-du-service.svg", "alt": "Schéma du rôle de la personne, de Comparateur Pro et de l’assureur dans une demande.",
+        "layout": "journey", "image": "contact/orienter-une-demande.jpg", "alt": "Une professionnelle consulte les informations du service et organise les prochaines étapes de sa demande.",
         "title": "Devis et contact : choisir le bon parcours | Comparateur Pro",
         "description": "Accédez aux parcours de demande, de rappel ou de diagnostic selon l’assurance professionnelle que vous souhaitez étudier.",
         "sections": [
             {"type": "copy", "title": "Choisir la démarche correspondant à votre besoin", "lead": "Les parcours du site ont des destinations différentes. Sélectionnez une page correspondant au sujet recherché et lisez les informations affichées avant de transmettre des coordonnées.", "paragraphs": ["Selon le parcours, une demande peut être mise en relation avec un assureur partenaire. Les conditions, propositions et décisions relèvent de l’assureur qui étudie le dossier.", "Aucun devis instantané ni souscription directe n’est proposé par Comparateur Pro. Les pages disponibles ne représentent pas toutes les assurances du marché."]},
             {"type": "list", "title": "Avant d’envoyer une demande", "items": ["Décrivez votre activité et le besoin à examiner.", "Vérifiez les informations et coordonnées requises dans le parcours.", "Lisez les destinataires et modalités de transmission affichés avant l’envoi.", "Pour une question sur un contrat existant ou un sinistre, contactez l’assureur qui le gère."]},
+            {"type": "links", "title": "Choisir un parcours", "items": [
+                {"route": "/contact/devis", "label": "Préparer une demande de devis", "description": "Repérer les informations utiles et les modalités du parcours."},
+                {"route": "/contact/rappel", "label": "Consulter le parcours de rappel", "description": "Vérifier les disponibilités et le destinataire affichés avant l’envoi."},
+                {"route": "/contact/diagnostic-assurances", "label": "Structurer un diagnostic de besoins", "description": "Rassembler les éléments utiles sans présumer d’une recommandation ou d’une offre."}
+            ]},
+            {"type": "faq", "title": "Questions fréquentes", "items": [("La demande engage-t-elle une souscription ?", "Non. Une demande de mise en relation ne constitue pas une souscription; les contrats relèvent des assureurs."), ("Comparateur Pro présente-t-il toutes les offres du marché ?", "Non. Les parcours couvrent uniquement les possibilités indiquées et ne constituent pas une comparaison exhaustive."), ("Qui répond sur un contrat déjà souscrit ?", "L’assureur ou l’intermédiaire qui gère le contrat est l’interlocuteur pour ses garanties, documents et sinistres.")]},
         ],
     },
     "/informations": {
-        "layout": "guide", "image": "illustrations/mentions-a-verifier.svg", "alt": "Liste des informations publiques à vérifier avant publication.",
+        "layout": "guide", "image": "informations/centre-informations.jpg", "alt": "Un bureau organisé rassemble des dossiers sur le fonctionnement du service, les partenaires et les règles d’information.",
         "title": "Informations sur Comparateur Pro et son fonctionnement | Comparateur Pro",
         "description": "Comprenez le rôle du service et consultez les informations publiques à vérifier sur son éditeur, ses partenaires et ses modalités.",
         "sections": [
             {"type": "copy", "title": "Comprendre le service et ses limites", "lead": "Comparateur Pro est un service de mise en relation pour certaines demandes d’assurance professionnelle. Il n’est pas un assureur et ne fixe pas les conditions des contrats.", "paragraphs": ["Les assureurs partenaires étudient les demandes et déterminent leurs propres offres, garanties et conditions. Les parcours, destinataires et informations à communiquer doivent être précisés sur chaque page concernée.", "Les informations juridiques, de confidentialité et de transparence nécessitent une validation par le responsable compétent avant publication."]},
             {"type": "list", "title": "Les informations à consulter", "items": ["Fonctionnement du service et étapes de la mise en relation.", "Rôle des assureurs et éléments de transparence sur les partenaires.", "Informations relatives aux données, cookies et réclamations.", "Identité de l’éditeur et coordonnées, à confirmer dans les mentions validées."]},
+            {"type": "links", "title": "Explorer les rubriques d’information", "items": [
+                {"route": "/informations/qui-sommes-nous", "label": "Qui sommes-nous ?", "description": "Comprendre le rôle du service et les informations à valider sur son éditeur."},
+                {"route": "/informations/fonctionnement", "label": "Comment fonctionne le service ?", "description": "Parcourir les étapes possibles d’une demande et les rôles concernés."},
+                {"route": "/informations/partenaires-transparence", "label": "Partenaires et transparence", "description": "Repérer les informations à fournir sur les partenaires et les mises en relation."},
+                {"route": "/informations/confidentialite", "label": "Confidentialité", "description": "Consulter les éléments à vérifier avant toute transmission de données."},
+                {"route": "/informations/cookies", "label": "Cookies", "description": "Retrouver les informations qui doivent correspondre aux traceurs réellement utilisés."},
+                {"route": "/informations/mentions-legales", "label": "Mentions légales", "description": "Voir les éléments d’identification à compléter et valider avant publication."}
+            ]},
         ],
     },
     "/contact/devis": {
-        "layout": "journey", "image": "illustrations/role-du-service.svg", "alt": "Schéma du parcours de demande entre la personne, le service et l’assureur.",
+        "layout": "journey", "image": "contact/preparer-demande-assurance.jpg", "alt": "Une professionnelle prépare une demande en consultant son ordinateur et en prenant des notes.",
         "title": "Demander des devis d’assurance professionnelle | Comparateur Pro",
         "description": "Choisissez un parcours existant et préparez les informations sur votre activité avant une éventuelle transmission à un assureur partenaire.",
         "sections": [
             {"type": "copy", "title": "Un devis dépend de l’assurance recherchée", "lead": "La destination d’une demande dépend du produit et du parcours disponible. Sélectionnez une page correspondant à votre besoin afin de consulter les étapes et informations qui s’y appliquent.", "paragraphs": ["Les éléments demandés peuvent varier selon l’activité et l’assureur susceptible d’étudier la situation. Avant tout envoi, prenez connaissance des destinataires et de l’usage de vos coordonnées.", "Comparateur Pro ne fournit ni devis instantané, ni souscription directe, ni comparaison exhaustive de l’ensemble du marché."]},
             {"type": "steps", "title": "Avant de poursuivre", "steps": ["Choisissez une catégorie d’assurance ou une page liée à votre métier.", "Décrivez précisément l’activité, les biens et le besoin concernés.", "Consultez les informations de transmission et de confidentialité du parcours.", "L’assureur destinataire, s’il étudie la demande, précise ses propres conditions."]},
+            {"type": "faq", "title": "Questions fréquentes", "items": [("Une demande de devis garantit-elle une proposition ?", "Non. La transmission n’assure ni étude ni réponse; cela dépend du parcours et de l’assureur concerné."), ("La demande vaut-elle souscription ?", "Non. Une souscription implique des étapes et documents distincts auprès de l’assureur."), ("Quels documents transmettre ?", "Consultez la liste affichée dans le parcours et ne transmettez que les éléments demandés et utiles.")]},
         ],
     },
     "/contact/rappel": {
-        "layout": "journey", "image": "illustrations/role-du-service.svg", "alt": "Schéma du rôle du service et de l’assureur dans le traitement d’une demande.",
+        "layout": "journey", "image": "contact/preparer-echange-telephone.jpg", "alt": "Une professionnelle note ses questions avant un éventuel échange au sujet de son besoin.",
         "title": "Demande de rappel pour une assurance professionnelle | Comparateur Pro",
         "description": "Consultez les modalités du parcours de rappel et vérifiez qui recevra votre demande avant de communiquer vos coordonnées.",
         "sections": [
             {"type": "copy", "title": "Vérifier les modalités du parcours", "lead": "Les modalités de rappel dépendent de la page ou du partenaire concerné. Consultez les informations présentées dans le parcours avant de transmettre vos coordonnées.", "paragraphs": ["Précisez le sujet de votre recherche, votre activité et toute échéance utile lorsque le parcours le demande. Ne transmettez que les informations nécessaires à la démarche choisie.", "La disponibilité d’un rappel, son délai et l’identité de son interlocuteur ne sont pas garantis par cette page; ils doivent être indiqués dans le parcours concerné."]},
             {"type": "list", "title": "À vérifier avant l’envoi", "items": ["Quel sujet ou besoin concerne votre demande ?", "À quelle organisation vos coordonnées seront-elles transmises ?", "Quelles sont les modalités et disponibilités affichées ?", "Où trouver l’information relative à l’usage des données ?"]},
+            {"type": "faq", "title": "Questions fréquentes", "items": [("Quand serai-je rappelé ?", "Aucun délai n’est garanti ici. Fiez-vous uniquement aux disponibilités annoncées dans le parcours utilisé."), ("Qui peut me contacter ?", "L’identité du destinataire doit être indiquée dans le parcours avant l’envoi; vérifiez cette information avant de communiquer vos coordonnées."), ("Puis-je demander un rappel pour un sinistre ?", "Pour un sinistre ou un contrat en cours, contactez l’assureur ou le gestionnaire indiqué dans vos documents." )]},
         ],
     },
     "/contact/diagnostic-assurances": {
-        "layout": "journey", "image": "illustrations/role-du-service.svg", "alt": "Schéma du parcours de préparation d’une demande d’assurance professionnelle.",
+        "layout": "journey", "image": "contact/faire-le-point-sur-ses-assurances.jpg", "alt": "Une dirigeante examine des dossiers et organise les besoins d’assurance de son entreprise.",
         "title": "Diagnostic des besoins en assurance professionnelle | Comparateur Pro",
         "description": "Préparez votre recherche en décrivant activité, statut, locaux et besoins, puis vérifiez les informations avant toute transmission.",
         "sections": [
@@ -155,12 +171,14 @@ SERVICE_DETAILS = {
         ],
     },
     "/assistance/nous-contacter": {
-        "layout": "journey", "image": "illustrations/qui-contacter.svg", "alt": "Schéma qui distingue les demandes liées à un contrat de celles portant sur le service.",
+        "layout": "journey", "image": "assistance/nous-contacter.jpg", "alt": "Une professionnelle trie ses questions entre celles qui concernent le service et celles qui relèvent de son contrat.",
         "title": "Contacter Comparateur Pro : fonctionnement du service | Comparateur Pro",
         "description": "Pour une question sur le service de mise en relation, retrouvez les repères de contact; pour un contrat ou un sinistre, écrivez à l’assureur.",
         "sections": [
             {"type": "copy", "title": "Contacter le bon interlocuteur", "lead": "Comparateur Pro peut répondre aux questions portant sur le fonctionnement du service et des parcours. Les garanties, documents contractuels et sinistres relèvent de l’assureur qui gère le contrat.", "paragraphs": ["Les coordonnées et modalités de contact doivent être celles qui ont été validées pour le service. Cette page ne publie pas de numéro, d’adresse ou d’horaires non confirmés.", "Si vous avez déjà un contrat, consultez vos documents pour retrouver les coordonnées de l’assureur ou de l’intermédiaire qui le gère."]},
             {"type": "list", "title": "Choisir le sujet de votre demande", "items": ["Question sur une demande ou sur la mise en relation : utilisez les coordonnées du service validées et affichées ici.", "Question sur une garantie, une attestation ou un sinistre : contactez l’assureur gestionnaire.", "Question sur les données transmises : consultez les mentions de confidentialité et les voies de contact indiquées."]},
+            {"type": "steps", "title": "Préparer votre prise de contact", "steps": ["Identifier si la question concerne le service, un parcours ou un contrat assuré.", "Rassembler uniquement les références utiles déjà communiquées.", "Vérifier le destinataire et le canal de contact confirmé par le service ou l’assureur.", "Éviter d’envoyer des données sensibles avant d’avoir vérifié le destinataire et l’usage prévu."]},
+            {"type": "faq", "title": "Questions fréquentes", "items": [("Puis-je contacter Comparateur Pro pour un sinistre ?", "Non. Déclarez et suivez le sinistre auprès de l’assureur ou du gestionnaire indiqué dans le contrat."), ("Où trouver les coordonnées du service ?", "Utilisez uniquement les coordonnées effectivement publiées et validées sur le site ou communiquées dans votre parcours."), ("Que faire si ma demande concerne mes données ?", "Consultez la page de confidentialité validée et les voies de contact qui y sont indiquées.")]},
         ],
     },
 }
