@@ -95,7 +95,7 @@ P2_TRADE_DETAILS = {
         ["Chambres, espaces communs, cuisines, salles ou dépendances présentes.", "Services proposés : petit-déjeuner, restauration, événementiel ou autres activités.", "Équipements, mobilier, linge et biens confiés par la clientèle.", "Occupation saisonnière, effectif, sous-traitants et entretien du site."],
         ["Bâtiments, dépendances et activités mentionnés aux documents.", "Responsabilités liées à l’accueil et aux biens confiés, selon les clauses.", "Exigences de sécurité, maintenance et prévention indiquées par l’assureur.", "Périodes de fermeture, exclusions, limites et modalités de déclaration."],
         [("Les biens des clients sont-ils couverts ?", "Le traitement des biens confiés dépend des clauses et limites du contrat. Faites préciser le périmètre."), ("Un espace de restauration doit-il être déclaré séparément ?", "Décrivez tous les services et zones exploités pour que l’assureur confirme les activités prises en compte."), ("Une fermeture saisonnière change-t-elle les conditions ?", "Les obligations peuvent varier pendant une inoccupation. Vérifiez les clauses et mesures à respecter." )],
-        "metiers/hotellerie-restauration.jpg", "Des professionnels coordonnent la préparation d’un service dans un établissement."),
+        "metiers/hotel-accueil.jpg", "Une responsable d’hôtel et une collègue préparent une chambre pour les clients."),
     "/metiers/artisanat": _trade(
         "Assurance artisan : atelier, outils et interventions | Comparateur Pro",
         "Artisan ou artisan d’art : identifiez les activités, outils, matières, locaux et ventes concernés avant d’étudier des offres.",
