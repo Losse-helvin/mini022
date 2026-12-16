@@ -59,6 +59,11 @@ NON_DIRECT_LEAD_ROUTES = {
     "/metiers/associations",
     "/metiers/agriculture",
     "/metiers/garages-automobile",
+    "/metiers/e-commerce",
+    "/metiers/franchises",
+    "/metiers/nettoyage",
+    "/metiers/securite",
+    "/metiers/formation",
 }
 EDITORIAL_MOTION_ROUTES = {
     "/assurances/rc-pro/rc-dirigeants",
@@ -115,6 +120,11 @@ EDITORIAL_MOTION_ROUTES = {
     "/metiers/associations",
     "/metiers/agriculture",
     "/metiers/garages-automobile",
+    "/metiers/e-commerce",
+    "/metiers/franchises",
+    "/metiers/nettoyage",
+    "/metiers/securite",
+    "/metiers/formation",
 }
 
 REPO = Path(__file__).resolve().parents[2]
