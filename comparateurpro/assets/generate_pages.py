@@ -555,6 +555,21 @@ def get_related(page: dict[str, str], by_levels: dict[tuple[str, ...], dict[str,
     return related
 
 
+BREADCRUMB_LABELS = {
+    "/assurances/activite-professionnelle": "Activité professionnelle",
+    "/assurances/rc-pro": "Responsabilité civile",
+    "/assurances/rc-pro/rc-medicale": "RC médicale",
+    "/assurances/sante-prevoyance": "Protection sociale TNS",
+    "/assurances/sante-prevoyance/prevoyance-dirigeant": "Prévoyance du dirigeant",
+    "/assurances/epargne-retraite": "Épargne et retraite",
+    "/assurances/multirisque-pro/locaux-professionnels": "Locaux professionnels",
+}
+
+
+def breadcrumb_label(page: dict[str, str]) -> str:
+    return BREADCRUMB_LABELS.get(page["url_proposee"], page_label(page))
+
+
 def breadcrumb_items(page: dict[str, str], by_levels: dict[tuple[str, ...], dict[str, str]]) -> list[dict[str, str | bool]]:
     current_route = page["url_proposee"]
     if current_route == "/":
@@ -572,13 +587,13 @@ def breadcrumb_items(page: dict[str, str], by_levels: dict[tuple[str, ...], dict
             continue
         items.append({
             "route": route,
-            "label": page_label(ancestor),
+            "label": breadcrumb_label(ancestor),
             "current": route == current_route,
         })
         seen.add(route)
 
     if current_route not in seen:
-        items.append({"route": current_route, "label": page_label(page), "current": True})
+        items.append({"route": current_route, "label": breadcrumb_label(page), "current": True})
     else:
         items[-1]["current"] = True
     return items
@@ -1131,10 +1146,10 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
 <body class="{body_class}">
 {render_header(tree, route).replace('{ASSET_PREFIX}', asset_prefix)}
 <main id="contenu">
+  {render_breadcrumb(page, by_levels, route)}
   <article data-source-row="{esc(page.get('source_row', ''))}" data-page-type="{esc(page.get('type_page', ''))}">
     <header class="{intro_class}">
       <p class="eyebrow">{esc(page_kicker(page))}</p>
-      {render_breadcrumb(page, by_levels, route)}
       <h1>{esc(h1)}</h1>
       <p class="intro-copy">{esc(objective)}</p>
       {cta}

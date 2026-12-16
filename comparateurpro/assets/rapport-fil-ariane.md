@@ -5,19 +5,22 @@
 - Un seul rendu de breadcrumb est produit par `render_breadcrumb()`; la liste de niveaux est calculée dans `breadcrumb_items()` à partir des seuls préfixes présents dans les niveaux de `urls.csv`. Aucune route intermédiaire n’est fabriquée.
 - Navigation sémantique `nav` avec `aria-label="Fil d'Ariane"`, liste ordonnée stylée horizontalement sans marqueur numéroté, séparateur typographique `›`, liens réels pour les ancêtres et dernier niveau non cliquable avec `aria-current="page"`.
 - JSON-LD `BreadcrumbList` généré depuis la même source de données pour les sous-pages; pas de breadcrumb affiché sur l’accueil.
-- Breadcrumb placé dans le hero, dans la colonne éditoriale et juste avant le H1; marges hautes réduites. Sur petits écrans, le hero s’empile, le fil se replie naturellement et ne requiert pas de scroll horizontal.
+- Breadcrumb indépendant du Hero, immédiatement sous le header et au-dessus de l’article; il utilise la largeur du conteneur (max. 100rem) pour préserver l’espace disponible aux chemins longs.
+- Les libellés peuvent être raccourcis à l’affichage pour garder la hiérarchie lisible, sans modifier les routes ni supprimer des niveaux. Ancêtres cliquables, page courante non cliquable et indiquée par `aria-current="page"`.
+- Hero desktop à deux colonnes : image spécifique à gauche; catégorie, H1, introduction et CTA propres à la page à droite. Couleurs et contenus existants restent adaptés au type de page.
+- Sur mobile, le breadcrumb se replie naturellement sans scroll interne; le Hero s’empile, avec le texte avant l’image.
 
 ## Contrôles
 
-- 111 routes générées, dont 110 sous-pages avec breadcrumb commun; l’accueil conserve son hero et son placement spécifique.
-- Audit de chaque chemin, label, destination réelle, état du dernier élément et JSON-LD : 0 écart sur 110 sous-pages.
-- Vérification du lien CSS et du H1 sur 111 pages : 0 erreur; parsing CSS et compilation Python réussis.
-- Pages représentatives contrôlées : `/`, `/assurances/activite-professionnelle`, `/assurances/rc-pro`, `/assurances/rc-pro/rc-medicale`, `/assurances/sante-prevoyance/loi-madelin`, `/metiers/btp/plombier`, `/entreprises/tpe-pme`.
-- Les breakpoints et les règles de reflow mobile/desktop sont contrôlés statiquement. La validation visuelle réelle aux différentes résolutions reste à faire dans le navigateur, conformément à la demande d’attendre l’approbation avant l’étape suivante.
+- 111 routes régénérées; breadcrumb sur les 110 sous-pages, sans breadcrumb visible sur l’accueil.
+- Audit exhaustif des niveaux, labels, destinations réelles, état du dernier élément, position indépendante et données JSON-LD `BreadcrumbList` : 0 écart sur 110 sous-pages.
+- Vérification du lien CSS et du H1 sur 111 pages : 0 erreur; parsing CSS, compilation Python, syntaxe JavaScript et `git diff --check` réussis.
+- Prototype visuel présenté puis validé par l’utilisateur sur six pages : `/assurances`, `/assurances/sante-prevoyance/prevoyance-dirigeant`, `/assurances/rc-pro/rc-medicale`, `/assurances/sante-prevoyance/protection-sociale-collective`, `/metiers/btp/plombier`, `/entreprises/tpe-pme`.
+- La validation du prototype a précédé la régénération générale des sous-pages.
 
 ## Liste des pages utilisant le composant
 
-Le composant s’applique à chaque sous-page de l’inventaire. L’accueil `/` est volontairement exclu du fil visible. Routes complètes :
+Le composant s’applique à chaque sous-page de l’inventaire. L’accueil `/` est volontairement exclu du fil visible. La liste ci-dessous conserve les intitulés hiérarchiques source; quelques libellés affichés sont raccourcis selon `BREADCRUMB_LABELS` pour alléger les chemins longs.
 
 ### Assurances à comparer (40)
 
