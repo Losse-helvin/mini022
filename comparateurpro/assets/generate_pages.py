@@ -49,6 +49,11 @@ NON_DIRECT_LEAD_ROUTES = {
     "/metiers/services-conseil/consultant",
     "/metiers/services-conseil/freelance-informatique",
     "/metiers/services-conseil/agence-communication",
+    "/metiers/sante-professions-liberales",
+    "/metiers/sante-professions-liberales/professionnels-sante",
+    "/metiers/sante-professions-liberales/droit-chiffre",
+    "/metiers/immobilier",
+    "/metiers/immobilier/syndics-gestionnaires",
 }
 EDITORIAL_MOTION_ROUTES = {
     "/assurances/rc-pro/rc-dirigeants",
@@ -95,6 +100,11 @@ EDITORIAL_MOTION_ROUTES = {
     "/metiers/commerces",
     "/metiers/commerces/boulangerie",
     "/metiers/commerces/commerce-alimentaire",
+    "/metiers/sante-professions-liberales",
+    "/metiers/sante-professions-liberales/professionnels-sante",
+    "/metiers/sante-professions-liberales/droit-chiffre",
+    "/metiers/immobilier",
+    "/metiers/immobilier/syndics-gestionnaires",
 }
 
 REPO = Path(__file__).resolve().parents[2]
@@ -1214,6 +1224,11 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
         "/metiers/services-conseil/consultant": "Consulter le parcours indiqué",
         "/metiers/services-conseil/freelance-informatique": "Consulter les parcours disponibles",
         "/metiers/services-conseil/agence-communication": "Consulter les parcours disponibles",
+        "/metiers/sante-professions-liberales": "Consulter les parcours disponibles",
+        "/metiers/sante-professions-liberales/professionnels-sante": "Consulter les parcours disponibles",
+        "/metiers/sante-professions-liberales/droit-chiffre": "Consulter les parcours disponibles",
+        "/metiers/immobilier": "Consulter les parcours disponibles",
+        "/metiers/immobilier/syndics-gestionnaires": "Consulter les parcours disponibles",
         "/assistance/nous-contacter": "Comprendre le fonctionnement du service",
         "/assistance/suivi-demande": "Comprendre le fonctionnement du service",
     }
