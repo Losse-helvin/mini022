@@ -35,6 +35,7 @@ from editorial_data import (
     QUALIFICATION_POINTS,
     SERVICE_COPY,
 )
+from generated_visual_overrides import HERO_VISUALS, SECTION_VISUALS
 
 RICH_DETAILS = {**BUSINESS_DETAILS, **INSURANCE_DETAILS, **SERVICE_DETAILS, **LEGAL_DETAILS, **P2_INSURANCE_DETAILS, **P2_TRADE_DETAILS, **P2_REMAINING_DETAILS, **PREVIEW_PAGES}
 NON_DIRECT_LEAD_ROUTES = {
@@ -1074,9 +1075,11 @@ def render_rich_content(page: dict[str, str], content: dict) -> str:
         elif kind == "visual":
             route = page["url_proposee"]
             depth = len(route.strip("/").split("/")) if route != "/" else 0
-            image_src = "../" * depth + "img/" + section["image"]
+            override = SECTION_VISUALS.get(route, {}).get(section["title"])
+            image, alt = override if override else (section["image"], section["alt"])
+            image_src = "../" * depth + "img/" + image
             caption = f'<figcaption>{esc(section["caption"])}</figcaption>' if section.get("caption") else ""
-            body = f'<figure class="rich-visual"><img src="{esc(image_src)}" alt="{esc(section["alt"])}" width="1264" height="848" loading="lazy" decoding="async">{caption}</figure>'
+            body = f'<figure class="rich-visual"><img src="{esc(image_src)}" alt="{esc(alt)}" width="1264" height="848" loading="lazy" decoding="async">{caption}</figure>'
         elif kind == "faq":
             entries = "".join(f'<details><summary>{esc(question)}</summary><p>{esc(answer)}</p></details>' for question, answer in section["items"])
             body = f'<div class="rich-faq">{entries}</div>'
@@ -1149,12 +1152,14 @@ def render_content_sections(page: dict[str, str], pages: list[dict[str, str]], b
 def page_image(page: dict[str, str], asset_prefix: str) -> str:
     route = page["url_proposee"]
     detail = RICH_DETAILS.get(route)
-    if detail:
+    if route in HERO_VISUALS:
+        filename, alt = HERO_VISUALS[route]
+    elif detail:
         filename, alt = detail["image"], detail["alt"]
     else:
         filename, alt = DEFAULT_EDITORIAL_IMAGE
     for prefixes, candidate, candidate_alt in IMAGE_BY_ROUTE_PREFIX:
-        if detail:
+        if detail or route in HERO_VISUALS:
             break
         if any(route.startswith(prefix) for prefix in prefixes):
             filename, alt = candidate, candidate_alt
