@@ -354,4 +354,54 @@ SECTION_VISUALS = {
             "Des membres d’une équipe de santé préparent ensemble le déroulement d’un service.",
         ),
     },
+    "/assurances/epargne-retraite": {
+        "Séparer les questions personnelles et collectives": (
+            "generated/retraite-business-owner-options.jpg",
+            "Une architecte indépendante organise des documents personnels et professionnels dans son studio.",
+        ),
+        "Choisir la bonne entrée": (
+            "generated/retraite-personal-collective-paths.jpg",
+            "Un dirigeant et une responsable RH discutent dans les locaux de leur entreprise.",
+        ),
+    },
+    "/assurances/epargne-retraite/per-individuel": {
+        "Lire les documents avant de choisir": (
+            "generated/per-notice-independent-review.jpg",
+            "Un photographe indépendant consulte un livret neutre avec une conseillère dans son studio.",
+        ),
+        "Éléments à réunir avant de comparer": (
+            "generated/per-document-preparation.jpg",
+            "Une couturière indépendante rassemble des chemises de documents dans son atelier.",
+        ),
+    },
+    "/assurances/epargne-retraite/gestion-patrimoine-dirigeants": {
+        "Mettre au clair les sujets à aborder": (
+            "generated/patrimoine-director-scenario-review.jpg",
+            "Une dirigeante et une conseillère examinent des documents neutres dans un espace de production.",
+        ),
+        "Préparer une demande sans partager trop d’informations": (
+            "generated/patrimoine-confidential-preparation.jpg",
+            "Un dirigeant prend un dossier fermé dans un meuble de rangement avant un rendez-vous.",
+        ),
+    },
+    "/assurances/epargne-retraite/epargne-salariale": {
+        "Présenter le dispositif et ses règles aux équipes": (
+            "generated/epargne-salariale-shopfloor-briefing.jpg",
+            "Une responsable RH présente un livret neutre à des employés dans un espace de pause.",
+        ),
+        "À vérifier dans chaque proposition": (
+            "generated/epargne-salariale-employee-review.jpg",
+            "Une conseillère échange avec une employée dans l’arrière-boutique d’un magasin.",
+        ),
+    },
+    "/assurances/epargne-retraite/retraite-collective": {
+        "Présenter clairement les règles du plan aux équipes": (
+            "generated/retraite-collective-workshop.jpg",
+            "Une responsable avantages présente des repères à un groupe de salariés.",
+        ),
+        "À vérifier dans chaque proposition": (
+            "generated/retraite-collective-employee-review.jpg",
+            "Un salarié échange avec une conseillère dans un espace de repos d’entrepôt.",
+        ),
+    },
 }
