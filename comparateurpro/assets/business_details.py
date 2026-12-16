@@ -146,3 +146,27 @@ BUSINESS_DETAILS = {
         ],
     },
 }
+
+# Additional lot-specific detail for the BTP sector landing page.
+BUSINESS_DETAILS["/metiers/btp"]["sections"].extend([
+    {"type": "table", "title": "Distinguer les sujets d’assurance du chantier", "compact": True, "headers": ["Sujet", "Informations à vérifier"], "rows": [
+        ["Responsabilité professionnelle", "Missions exécutées, dommages possibles, personnes concernées et périmètre des activités déclarées."],
+        ["Construction et décennale", "Rôle dans l’opération, nature des travaux et ouvrages; vérifier si le régime d’assurance obligatoire s’applique au cas précis."],
+        ["Locaux et matériel", "Atelier, outillage, équipements, matériaux et conditions de stockage ou de transport."],
+        ["Véhicules", "Usages, conducteurs, véhicules et biens transportés dans le cadre de l’activité."]
+    ]},
+    {"type": "links", "title": "Parcourir les métiers du bâtiment", "lead": "Les activités et procédés réellement exercés doivent être décrits séparément; les pages métiers donnent des repères, pas une validation d’assurabilité.", "items": [
+        {"route": "/metiers/btp/plombier", "label": "Plombier-chauffagiste", "description": "Dépannage, installation, entretien et rénovation à différencier."},
+        {"route": "/metiers/btp/electricien", "label": "Électricien", "description": "Installations, maintenance, chantiers et activités à déclarer."},
+        {"route": "/metiers/btp/macon", "label": "Maçon", "description": "Ouvrages, procédés, matériaux et rôle dans l’opération."},
+        {"route": "/metiers/btp/peintre", "label": "Peintre en bâtiment", "description": "Travaux, supports, produits et conditions d’intervention."}
+    ]},
+    {"type": "steps", "title": "Préparer une comparaison BTP", "steps": [
+        "Recenser les travaux, procédés et activités réellement exercés, y compris les activités secondaires.",
+        "Décrire le rôle de l’entreprise, les sous-traitants, les sites et les types d’ouvrages.",
+        "Rassembler les attestations et contrats existants et vérifier leur période et activités déclarées.",
+        "Faire confirmer par l’assureur les garanties, exclusions et obligations applicables avant le chantier."
+    ]},
+    {"type": "copy", "title": "Qualifications professionnelles dans le bâtiment", "paragraphs": ["Les conditions d’accès à certaines activités artisanales et les règles de qualification varient selon le métier et la situation. Consultez la fiche officielle et les organismes compétents plutôt que de déduire une exigence du seul intitulé BTP."], "source": ("Entreprendre.Service-Public — Entrepreneur en bâtiment : conditions d’accès et d’exercice", "https://entreprendre.service-public.gouv.fr/vosdroits/F39041")},
+    {"type": "copy", "title": "Assurance décennale : vérifier le cas précis", "paragraphs": ["Les obligations de responsabilité décennale concernent certaines opérations et responsabilités définies par les textes. Vérifiez si les travaux, le rôle de l’entreprise et les ouvrages entrent dans le champ applicable; les activités doivent aussi correspondre aux documents d’assurance."], "source": ("Service-Public — Garantie décennale des constructeurs", "https://www.service-public.gouv.fr/particuliers/vosdroits/F2034")}
+])

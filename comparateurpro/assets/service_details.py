@@ -29,6 +29,26 @@ SERVICE_DETAILS = {
         "sections": [
             {"type": "copy", "title": "Les risques se décrivent dans le travail quotidien", "lead": "Le secteur d’activité donne un contexte, mais les tâches réellement effectuées comptent davantage pour préparer une recherche d’assurance. Deux entreprises d’un même métier peuvent utiliser des locaux, outils ou modes d’intervention différents.", "paragraphs": ["Les pages métiers aident à recenser les responsabilités, les équipements, les déplacements et les personnes concernés. Elles orientent ensuite vers les assurances à examiner selon le besoin.", "Elles ne déterminent ni les obligations légales ni les garanties disponibles. Celles-ci doivent être vérifiées selon l’activité et les contrats proposés."]},
             {"type": "steps", "title": "Comment choisir votre parcours", "steps": ["Sélectionnez le secteur qui ressemble le plus à votre activité principale.", "Ouvrez la page du métier ou des prestations réellement exercées.", "Repérez les biens, responsabilités et situations utiles à décrire.", "Consultez les pages d’assurance liées et comparez leurs conditions avec l’assureur."]},
+            {"type": "links", "title": "Parcourir les secteurs d’activité", "lead": "Ces pages donnent des repères de départ. Les offres et conditions dépendent des activités exercées et des partenaires disponibles.", "items": [
+                {"route": "/metiers/btp", "label": "Bâtiment et travaux publics", "description": "Travaux, chantiers, équipements et responsabilités à décrire."},
+                {"route": "/metiers/commerces", "label": "Commerce de proximité", "description": "Point de vente, accueil, stocks et équipements à examiner."},
+                {"route": "/metiers/commerce-de-gros", "label": "Commerce de gros et distribution", "description": "Stocks, flux, entrepôts et marchandises à préciser."},
+                {"route": "/metiers/hotellerie-restauration", "label": "Hôtellerie et restauration", "description": "Établissement, équipes, équipements et services proposés."},
+                {"route": "/metiers/artisanat", "label": "Artisanat", "description": "Atelier, matériel, produits et interventions selon le métier."},
+                {"route": "/metiers/industrie", "label": "Industrie", "description": "Sites, procédés, équipements et continuité d’activité."},
+                {"route": "/metiers/services-conseil", "label": "Services, conseil et numérique", "description": "Missions, livrables, systèmes et responsabilités professionnelles."},
+                {"route": "/metiers/sante-professions-liberales", "label": "Santé et professions libérales", "description": "Activités réglementées et besoins à vérifier selon la profession."},
+                {"route": "/metiers/immobilier", "label": "Immobilier", "description": "Missions de transaction, gestion ou conseil à distinguer."},
+                {"route": "/metiers/transport-logistique", "label": "Transport et logistique", "description": "Véhicules, marchandises, conducteurs et opérations."},
+                {"route": "/metiers/associations", "label": "Associations", "description": "Activités, locaux, bénévoles et responsabilités à examiner."},
+                {"route": "/metiers/agriculture", "label": "Agriculture", "description": "Exploitation, bâtiments, matériels et productions selon le cas."},
+                {"route": "/metiers/garages-automobile", "label": "Garages et automobile", "description": "Atelier, véhicules confiés, essais et équipements."},
+                {"route": "/metiers/e-commerce", "label": "E-commerce", "description": "Vente en ligne, stocks, expéditions et risques numériques."},
+                {"route": "/metiers/franchises", "label": "Franchisés", "description": "Activité, local et articulation avec le réseau à clarifier."},
+                {"route": "/metiers/nettoyage", "label": "Entreprises de nettoyage", "description": "Sites d’intervention, équipes, produits et matériel."},
+                {"route": "/metiers/securite", "label": "Entreprises de sécurité", "description": "Missions, personnels et responsabilités à faire préciser."},
+                {"route": "/metiers/formation", "label": "Organismes de formation", "description": "Sessions, locaux, intervenants et prestations proposées."}
+            ]},
         ],
     },
     "/entreprises": {

@@ -111,3 +111,9 @@ PREVIEW_PAGES = {
         ],
     },
 }
+
+# Preserve the approved plumber page while linking its general legal reminders to official references.
+PREVIEW_PAGES["/metiers/btp/plombier"]["sections"].append({
+    "type": "copy", "title": "Vérifier les règles propres aux travaux", "paragraphs": ["Les exigences de qualification et d’assurance dépendent de l’activité exercée, du rôle dans l’opération et des travaux concernés. Consultez les textes et la fiche officielle avant de conclure qu’une règle s’applique à chaque intervention."],
+    "source": ("Entreprendre.Service-Public — Entrepreneur en bâtiment : conditions d’accès et d’exercice", "https://entreprendre.service-public.gouv.fr/vosdroits/F39041")
+})
