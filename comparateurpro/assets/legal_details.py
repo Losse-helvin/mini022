@@ -17,16 +17,17 @@ LEGAL_DETAILS = {
         ],
     },
     "/conseils/faq": {
-        "layout": "guide", "image": "assurances/bureaux-cabinet.jpg", "alt": "Des professionnels consultent des documents de travail dans leur bureau.",
+        "layout": "guide", "image": "conseils/faq-questions-assurance.jpg", "alt": "Une commerçante consulte une page de questions sur son ordinateur et note ses propres questions.",
         "title": "FAQ assurance professionnelle : contrats, devis et garanties | Comparateur Pro",
         "description": "Réponses générales aux questions sur les assurances professionnelles, la comparaison des contrats et le fonctionnement de Comparateur Pro.",
         "sections": [
             {"type": "copy", "title": "Des réponses générales, à rapprocher de votre contrat", "lead": "Les termes et garanties varient selon les contrats. Ces réponses aident à préparer une recherche; elles ne remplacent pas les documents de l’assureur ni un avis adapté à votre activité.", "paragraphs": ["Pour une situation précise, consultez la proposition, les conditions générales et particulières et demandez à l’assureur de confirmer les points importants." ]},
-            {"type": "faq", "title": "Questions sur les contrats et les garanties", "items": [("Une assurance professionnelle couvre-t-elle tout risque ?", "Non. Chaque contrat définit les événements, activités, limites, franchises et exclusions applicables."), ("Les garanties sont-elles identiques d’un assureur à l’autre ?", "Non. Comparez les termes écrits et les conditions plutôt que les intitulés commerciaux."), ("Comment savoir si une assurance est obligatoire ?", "Les obligations dépendent de l’activité, des textes et parfois du rôle de l’entreprise. Vérifiez les sources officielles et professionnelles."), ("Le prix suffit-il à choisir ?", "Non. Mettez en regard garanties, limites, franchises, exclusions, obligations et coût."), ("Comparateur Pro est-il un assureur ?", "Non. Le service peut mettre certaines demandes en relation avec des assureurs partenaires; les contrats et conditions relèvent des assureurs."), ("Un devis est-il instantané ?", "Aucun devis instantané n’est promis. La réponse éventuelle dépend du parcours et de l’assureur qui étudie la demande.")]},
+            {"type": "faq", "title": "Questions sur les contrats et les garanties", "items": [("Une assurance professionnelle couvre-t-elle tout risque ?", "Non. Chaque contrat définit les événements, activités, limites, franchises et exclusions applicables."), ("Les garanties sont-elles identiques d’un assureur à l’autre ?", "Non. Comparez les termes écrits et les conditions plutôt que les intitulés commerciaux."), ("Comment savoir si une assurance est obligatoire ?", "Les obligations dépendent de l’activité, des textes et parfois du rôle de l’entreprise. Vérifiez les sources officielles et professionnelles."), ("Le prix suffit-il à choisir ?", "Non. Mettez en regard garanties, limites, franchises, exclusions, obligations et coût."), ("Comparateur Pro est-il un assureur ?", "Non. Le service peut mettre certaines demandes en relation avec des assureurs partenaires; les contrats et conditions relèvent des assureurs."), ("Un devis est-il instantané ?", "Aucun devis instantané n’est promis. La réponse éventuelle dépend du parcours et de l’assureur qui étudie la demande."), ("Une demande de mise en relation m’engage-t-elle ?", "Non. Elle ne vaut pas souscription. Lisez les informations du parcours et les documents de l’assureur avant toute décision."), ("Où poser une question sur un contrat en cours ?", "Adressez-vous à l’assureur ou à l’intermédiaire qui gère le contrat, à partir des coordonnées figurant sur vos documents.")]},
+            {"type": "list", "title": "Comment utiliser ces réponses", "items": ["Repérez le thème de votre question : garanties, obligations, prix ou fonctionnement du service.", "Vérifiez les définitions et modalités dans les documents du contrat concerné.", "Pour un point réglementaire, consultez une source officielle à jour ou un professionnel compétent.", "Pour une demande déjà transmise, reportez-vous aux informations du parcours et à l’interlocuteur indiqué."]},
         ],
     },
     "/informations/qui-sommes-nous": {
-        "layout": "guide", "image": "illustrations/role-du-service.svg", "alt": "Schéma du rôle de Comparateur Pro entre la personne et l’assureur.",
+        "layout": "guide", "image": "informations/qui-sommes-nous.jpg", "alt": "Deux collègues échangent autour d’un schéma de fonctionnement du service.",
         "title": "Qui est Comparateur Pro ? Rôle et fonctionnement du service",
         "description": "Comparateur Pro facilite certaines mises en relation entre demandes d’assurance professionnelle et assureurs partenaires; il n’est pas assureur.",
         "sections": [
@@ -36,7 +37,7 @@ LEGAL_DETAILS = {
         ],
     },
     "/informations/fonctionnement": {
-        "layout": "guide", "image": "illustrations/role-du-service.svg", "alt": "Schéma des étapes entre une demande, le service de mise en relation et un assureur.",
+        "layout": "guide", "image": "informations/fonctionnement-demande.jpg", "alt": "Une personne organise les étapes possibles d’une demande avec des cartes sans texte.",
         "title": "Comment fonctionne Comparateur Pro ? | Mise en relation assurance",
         "description": "Comprenez les étapes d’une demande et le rôle respectif de Comparateur Pro et des assureurs partenaires.",
         "sections": [
@@ -46,7 +47,7 @@ LEGAL_DETAILS = {
         ],
     },
     "/informations/partenaires-transparence": {
-        "layout": "guide", "image": "illustrations/role-du-service.svg", "alt": "Schéma séparant le service d’orientation des assureurs qui établissent leurs offres.",
+        "layout": "guide", "image": "informations/partenaires-transparence.jpg", "alt": "Une professionnelle examine des dossiers de partenaires sans données d’entreprise visibles.",
         "title": "Partenaires et transparence : rôle des assureurs | Comparateur Pro",
         "description": "Comprenez le rôle des assureurs partenaires et les informations de transparence à vérifier dans le parcours de mise en relation.",
         "sections": [
@@ -56,7 +57,7 @@ LEGAL_DETAILS = {
         ],
     },
     "/informations/mentions-legales": {
-        "layout": "guide", "image": "illustrations/mentions-a-verifier.svg", "alt": "Liste des informations juridiques qui nécessitent une vérification avant publication.",
+        "layout": "guide", "image": "informations/mentions-legales.jpg", "alt": "Une personne vérifie des documents d’identité d’éditeur et une liste de publication.",
         "title": "Mentions légales Comparateur Pro : informations à valider",
         "description": "Consultez les rubriques nécessaires aux mentions légales et faites confirmer l’identité de l’éditeur et les coordonnées avant publication.",
         "sections": [
@@ -66,7 +67,7 @@ LEGAL_DETAILS = {
         ],
     },
     "/informations/confidentialite": {
-        "layout": "guide", "image": "illustrations/points-donnees.svg", "alt": "Schéma des questions à comprendre sur les données, leur usage et leurs destinataires.",
+        "layout": "guide", "image": "informations/confidentialite.jpg", "alt": "Une professionnelle consulte des réglages de confidentialité abstraits sur son ordinateur.",
         "title": "Politique de confidentialité Comparateur Pro | Données à valider",
         "description": "Comprenez les informations à vérifier sur les données collectées, leurs finalités, destinataires et durées de conservation.",
         "sections": [
@@ -76,7 +77,7 @@ LEGAL_DETAILS = {
         ],
     },
     "/informations/cookies": {
-        "layout": "guide", "image": "illustrations/points-donnees.svg", "alt": "Repères à vérifier pour expliquer l’usage des cookies et autres traceurs.",
+        "layout": "guide", "image": "informations/cookies.jpg", "alt": "Une personne choisit des préférences de confidentialité sur une tablette.",
         "title": "Cookies Comparateur Pro : usage des traceurs à vérifier",
         "description": "Vérifiez l’inventaire des cookies, leurs finalités, durées et mécanismes de choix avant de publier une information sur les traceurs.",
         "sections": [
@@ -86,7 +87,7 @@ LEGAL_DETAILS = {
         ],
     },
     "/informations/reclamations": {
-        "layout": "guide", "image": "illustrations/qui-contacter.svg", "alt": "Schéma distinguant les questions de service des réclamations qui relèvent de l’assureur.",
+        "layout": "guide", "image": "informations/reclamations.jpg", "alt": "Une dirigeante rédige un compte rendu factuel et organise des échanges dans un dossier.",
         "title": "Réclamation assurance professionnelle : interlocuteur et procédure | Comparateur Pro",
         "description": "Pour une réclamation sur un contrat ou un sinistre, identifiez l’assureur gestionnaire et vérifiez la procédure applicable.",
         "sections": [
