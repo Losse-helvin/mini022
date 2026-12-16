@@ -5,6 +5,18 @@ under ``comparateurpro/img``. Alt text describes only visible subjects.
 """
 
 HERO_VISUALS = {
+    "/assurances/multirisque-pro/locaux-professionnels": (
+        "generated/professional-premises-hero.jpg",
+        "Une entrepreneuse et un gestionnaire visitent un local commercial vide avant sa location.",
+    ),
+    "/assurances/multirisque-pro/locaux-professionnels/usine-locaux-industriels": (
+        "generated/industrial-factory-hero.jpg",
+        "Un technicien de maintenance inspecte une machine de production dans un atelier industriel.",
+    ),
+    "/assurances/multirisque-pro/locaux-professionnels/pno-professionnel": (
+        "generated/pno-commercial-unit-hero.jpg",
+        "Un propriétaire et un gestionnaire inspectent un local commercial vacant entre deux locations.",
+    ),
     "/assurances/activite-professionnelle": (
         "generated/activite-professionnelle-hero.jpg",
         "Une électricienne vérifie un tableau de commande dans un local professionnel avec la responsable du site.",
@@ -102,6 +114,46 @@ SECTION_VISUALS = {
         "Les biens peuvent changer de lieu au fil d’une journée": (
             "generated/materiel-transport-client.jpg",
             "Un technicien sécurise des coffrets de matériel dans un utilitaire avant de rejoindre un client.",
+        ),
+    },
+    "/assurances/multirisque-pro/locaux-professionnels/entrepot": {
+        "Cartographier le site et ses flux": (
+            "generated/warehouse-stockflow-review.jpg",
+            "Une responsable de stock contrôle les rayonnages et les flux dans un entrepôt.",
+        ),
+    },
+    "/assurances/multirisque-pro/locaux-professionnels/usine-locaux-industriels": {
+        "Les éléments à décrire": (
+            "generated/industrial-equipment-inventory.jpg",
+            "Un technicien et une responsable de production examinent les équipements d’un atelier industriel.",
+        ),
+    },
+    "/assurances/multirisque-pro/locaux-professionnels/bureaux": {
+        "Faire l’inventaire des espaces et équipements": (
+            "generated/professional-office-inventory.jpg",
+            "Une équipe utilise les postes, l’imprimante et les équipements d’un bureau professionnel.",
+        ),
+    },
+    "/assurances/multirisque-pro/locaux-professionnels/pno-professionnel": {
+        "Les éléments à décrire": (
+            "generated/pno-building-condition-inspection.jpg",
+            "Un gestionnaire vérifie les fenêtres et les équipements fixes d’un local commercial vacant.",
+        ),
+    },
+    "/assurances/construction/decennale": {
+        "Décrire ce qui est réellement exécuté sur le chantier": (
+            "generated/decennale-masonry-work.jpg",
+            "Un maçon pose des briques et applique du mortier sur un chantier de rénovation.",
+        ),
+        "Construire l’inventaire des activités": (
+            "generated/decennale-work-scope-review.jpg",
+            "Un artisan et un responsable de chantier examinent les travaux réalisés dans un bâtiment en rénovation.",
+        ),
+    },
+    "/assurances/construction/tous-risques-chantier": {
+        "Situer les biens dans le déroulement des travaux": (
+            "generated/construction-site-materials-staging.jpg",
+            "Une équipe organise et protège des matériaux avant la prochaine étape d’un chantier.",
         ),
     },
 }
