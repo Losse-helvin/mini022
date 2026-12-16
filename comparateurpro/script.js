@@ -1,3 +1,24 @@
+// Subtle, progressive reveal for editorial sections. Content stays visible if motion is
+// reduced, IntersectionObserver is unavailable, or JavaScript does not run.
+(() => {
+  const targets = document.querySelectorAll("[data-reveal='true']");
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  if (!targets.length || reduceMotion || !("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver((entries, activeObserver) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-revealed");
+      activeObserver.unobserve(entry.target);
+    }
+  }, { threshold: 0.12, rootMargin: "0px 0px -4% 0px" });
+
+  for (const target of targets) {
+    target.classList.add("reveal-pending");
+    observer.observe(target);
+  }
+})();
+
 // Navigation éditoriale à panneau unique. Les boutons natifs assurent l'activation
 // clavier et tactile; un seul état central pilote le panneau et ses sous-rubriques.
 (() => {
