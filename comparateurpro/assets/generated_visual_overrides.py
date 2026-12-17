@@ -5,6 +5,10 @@ under ``comparateurpro/img``. Alt text describes only visible subjects.
 """
 
 HERO_VISUALS = {
+    "/metiers/services-conseil": (
+        "generated/services-conseil-project-workshop-hero.jpg",
+        "Une consultante et un client examinent un schéma de travail dans un atelier de projet.",
+    ),
     "/metiers/hotellerie-restauration": (
         "generated/hospitality-reception-hero.jpg",
         "Une réceptionniste accueille une cliente dans le hall d’un hôtel avec vue sur les espaces d’hébergement.",
@@ -502,6 +506,46 @@ SECTION_VISUALS = {
         "Points à faire confirmer": (
             "generated/restaurant-kitchen-plating.jpg",
             "Deux membres d’une équipe dressent des assiettes au passe d’une cuisine professionnelle.",
+        ),
+    },
+    "/metiers/services-conseil": {
+        "Les engagements de prestation au centre de la recherche": (
+            "generated/services-conseil-delivery-scope.jpg",
+            "Une consultante et une commerçante observent les opérations dans une réserve professionnelle.",
+        ),
+        "Avant de comparer une RC Pro ou une protection numérique": (
+            "generated/services-conseil-cyber-workflow.jpg",
+            "Un consultant informatique et un responsable vérifient ensemble un équipement réseau dans leur bureau.",
+        ),
+    },
+    "/metiers/services-conseil/consultant": {
+        "Une activité de conseil se lit dans les missions confiées": (
+            "generated/consultant-client-deliverable-review.jpg",
+            "Un consultant présente un document de travail à sa cliente dans un atelier de projet.",
+        ),
+        "Vérifier dans chaque contrat": (
+            "generated/consultant-process-walkthrough.jpg",
+            "Une consultante observe le travail d’un artisan dans son atelier pour comprendre son processus.",
+        ),
+    },
+    "/metiers/services-conseil/freelance-informatique": {
+        "Décrire l’activité telle qu’elle est exercée": (
+            "generated/freelance-it-hardware-setup.jpg",
+            "Un technicien informatique indépendant installe un équipement réseau sous un bureau client.",
+        ),
+        "Points à faire confirmer": (
+            "generated/freelance-it-network-diagnostic.jpg",
+            "Un technicien informatique teste une connexion réseau dans un bureau professionnel.",
+        ),
+    },
+    "/metiers/services-conseil/agence-communication": {
+        "Décrire l’activité telle qu’elle est exercée": (
+            "generated/agency-print-proof-review.jpg",
+            "Une équipe d’agence examine des épreuves imprimées sur une table de studio.",
+        ),
+        "Points à faire confirmer": (
+            "generated/agency-campaign-production.jpg",
+            "Une photographe et un directeur artistique préparent une prise de vue en studio.",
         ),
     },
 }
