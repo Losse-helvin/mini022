@@ -13,6 +13,10 @@ HERO_VISUALS = {
         "generated/droit-chiffre-accounting-advice-hero.jpg",
         "Une comptable indépendante échange avec le dirigeant d’une entreprise dans un bureau attenant à l’atelier.",
     ),
+    "/metiers/commerce-de-gros": (
+        "generated/wholesale-b2b-depot-hero.jpg",
+        "Un préparateur vérifie une palette de marchandises B2B dans un dépôt de distribution.",
+    ),
     "/metiers/services-conseil": (
         "generated/services-conseil-project-workshop-hero.jpg",
         "Une consultante et un client examinent un schéma de travail dans un atelier de projet.",
@@ -666,6 +670,42 @@ SECTION_VISUALS = {
         "Points à faire confirmer": (
             "generated/esthetique-skincare-treatment.jpg",
             "Une esthéticienne effectue un soin des mains dans son institut.",
+        ),
+    },
+    "/metiers/commerce-de-gros": {
+        "Décrire l’activité telle qu’elle est exercée": (
+            "generated/wholesale-order-picking.jpg",
+            "Une préparatrice sélectionne des cagettes de produits frais pour une commande professionnelle.",
+        ),
+        "Points à faire confirmer": (
+            "generated/wholesale-dispatch-check.jpg",
+            "Deux employés contrôlent une palette avant son départ vers un client professionnel.",
+        ),
+    },
+    "/metiers/hotellerie-restauration": {
+        "Des lieux qui accueillent du public et des équipes": (
+            "generated/hospitality-public-areas-flow.jpg",
+            "Une réceptionniste accueille un client dans un hall ouvert sur les espaces de l’hôtel.",
+        ),
+        "Les points de contrat à examiner": (
+            "generated/hospitality-contract-operations-review.jpg",
+            "Une responsable d’hôtel et un collègue parcourent un couloir de chambres avec un chariot d’entretien.",
+        ),
+    },
+    "/metiers/hotellerie-restauration/hotel": {
+        "Les particularités à préciser": (
+            "generated/hotel-guest-checkin-service.jpg",
+            "Une réceptionniste remet une carte de chambre à un client qui arrive à l’hôtel.",
+        ),
+    },
+    "/metiers/industrie": {
+        "Comprendre le fonctionnement du site": (
+            "generated/industry-production-line-adjustment.jpg",
+            "Une technicienne règle une commande près d’une ligne de production industrielle.",
+        ),
+        "Questions utiles aux assureurs": (
+            "generated/industry-insurer-site-questions.jpg",
+            "Un responsable et un technicien discutent du fonctionnement d’une machine dans l’atelier.",
         ),
     },
 }
