@@ -177,6 +177,10 @@ SECTION_VISUALS = {
         ),
     },
     "/assurances/construction/dommages-ouvrage": {
+        "Examiner le projet avant son démarrage": (
+            "generated/dommages-ouvrage-project-survey.jpg",
+            "Une propriétaire et un professionnel observent la maçonnerie d’une maison avant des travaux prévus.",
+        ),
         "Les éléments à décrire": (
             "generated/dommages-ouvrage-project-readiness.jpg",
             "Un maître d’ouvrage et une architecte situent un projet de maison avant le début des travaux.",
@@ -206,6 +210,10 @@ SECTION_VISUALS = {
         "Un parc regroupe des usages différents": (
             "generated/fleet-automobile-depot.jpg",
             "Un gestionnaire coordonne plusieurs voitures et utilitaires dans un dépôt professionnel.",
+        ),
+        "Les éléments à décrire": (
+            "generated/fleet-automobile-yard-review.jpg",
+            "Un gestionnaire de flotte échange avec un conducteur devant plusieurs véhicules professionnels.",
         ),
     },
     "/assurances/vehicules-pro/auto-utilitaire": {
@@ -302,6 +310,10 @@ SECTION_VISUALS = {
         "Les éléments à décrire": (
             "generated/materials-event-equipment-inventory.jpg",
             "Un technicien événementiel inventorie des flight-cases et des équipements de sonorisation en coulisses.",
+        ),
+        "Les biens peuvent changer de lieu au fil d’une journée": (
+            "generated/materiel-stage-equipment-indoors.jpg",
+            "Deux techniciens déplacent des flight-cases d’éclairage dans une salle avant un événement.",
         ),
     },
     "/assurances/multirisque-pro/locaux-professionnels": {
@@ -411,6 +423,10 @@ SECTION_VISUALS = {
             "generated/mutuelle-collective-coverage-review.jpg",
             "Une responsable RH et un salarié consultent ensemble un livret neutre.",
         ),
+        "Éléments utiles pour cadrer la demande": (
+            "generated/mutuelle-collective-team-benefits.jpg",
+            "Une responsable des ressources humaines répond aux questions de plusieurs membres de l’équipe.",
+        ),
     },
     "/assurances/sante-prevoyance/prevoyance-collective": {
         "Associer les bonnes catégories à l’étude": (
@@ -430,6 +446,12 @@ SECTION_VISUALS = {
         "Choisir la bonne entrée": (
             "generated/retraite-personal-collective-paths.jpg",
             "Un dirigeant et une responsable RH discutent dans les locaux de leur entreprise.",
+        ),
+    },
+    "/assurances/epargne-retraite/retraite-dirigeant": {
+        "Les éléments à décrire": (
+            "generated/retraite-dirigeant-planning.jpg",
+            "Une indépendante et une conseillère discutent du parcours de retraite dans l’atelier de l’entreprise.",
         ),
     },
     "/assurances/epargne-retraite/per-individuel": {
