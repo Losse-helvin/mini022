@@ -595,7 +595,20 @@ def render_header(tree: dict, current_route: str) -> str:
     return f'''<a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="{esc(index_href('/', current_route))}" aria-label="Comparateur Pro — accueil"><img src="{{ASSET_PREFIX}}img/black_logo_comparateurpro-p-1080.png" alt="Comparateur Pro" width="240" height="52"></a>
+    <div class="header-brand-search">
+      <a class="brand" href="{esc(index_href('/', current_route))}" aria-label="Comparateur Pro — accueil"><img src="{{ASSET_PREFIX}}img/black_logo_comparateurpro-p-1080.png" alt="Comparateur Pro" width="240" height="52"></a>
+      <form class="insurance-search" role="search" aria-label="Rechercher une assurance">
+        <label class="visually-hidden" for="insurance-search-input">Rechercher parmi les assurances proposées</label>
+        <div class="insurance-search-field">
+          <input id="insurance-search-input" type="search" role="combobox" placeholder="Rechercher une assurance" autocomplete="off" aria-autocomplete="list" aria-controls="insurance-search-results" aria-expanded="false" aria-describedby="insurance-search-status">
+          <button class="insurance-search-submit" type="submit" aria-label="Ouvrir la première assurance suggérée">
+            <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg>
+          </button>
+        </div>
+        <ul class="insurance-search-results" id="insurance-search-results" role="listbox" aria-label="Assurances suggérées" hidden></ul>
+        <p class="visually-hidden insurance-search-status" id="insurance-search-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
     <nav class="main-navigation" aria-label="Navigation principale">
 {chr(10).join(nav)}
       <a class="header-cta" href="{esc(index_href('/contact/devis', current_route))}">{esc(header_cta_label)}</a>

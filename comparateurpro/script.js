@@ -167,3 +167,147 @@
   const requestedTrigger = triggers.find((trigger) => trigger.dataset.menuKey === requestedMenu);
   if (requestedTrigger) openPanel(requestedTrigger);
 })();
+
+// Search the insurance routes already listed in the first, sitemap-backed navigation panel.
+(() => {
+  "use strict";
+
+  const form = document.querySelector(".insurance-search");
+  const input = form?.querySelector("input[type='search']");
+  const list = form?.querySelector(".insurance-search-results");
+  const status = form?.querySelector(".insurance-search-status");
+  const menuTemplate = document.getElementById("site-navigation-template-1");
+  if (!form || !input || !list || !status || !(menuTemplate instanceof HTMLTemplateElement)) return;
+
+  const normalize = (value) => value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("fr")
+    .replace(/[’']/g, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+
+  const items = Array.from(menuTemplate.content.querySelectorAll(
+    ".menu-group-title, .menu-leaf-link, .menu-feature-link"
+  )).map((link) => {
+    const label = link.textContent.trim().replace(/\s+/g, " ");
+    const href = link.getAttribute("href");
+    return { label, href, searchText: normalize(`${label} ${href || ""}`) };
+  }).filter((item, index, all) => item.label && item.href && all.findIndex((candidate) => candidate.href === item.href) === index);
+
+  let activeIndex = -1;
+
+  function closeSuggestions() {
+    list.hidden = true;
+    list.replaceChildren();
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+    activeIndex = -1;
+  }
+
+  function setActive(index) {
+    const options = Array.from(list.querySelectorAll("a[role='option']"));
+    if (!options.length) return;
+    activeIndex = (index + options.length) % options.length;
+    options.forEach((option, optionIndex) => {
+      option.setAttribute("aria-selected", String(optionIndex === activeIndex));
+    });
+    input.setAttribute("aria-activedescendant", options[activeIndex].id);
+    options[activeIndex].scrollIntoView({ block: "nearest" });
+  }
+
+  function renderSuggestions() {
+    const query = normalize(input.value);
+    list.replaceChildren();
+    activeIndex = -1;
+    input.removeAttribute("aria-activedescendant");
+
+    if (!query) {
+      closeSuggestions();
+      status.textContent = "";
+      return;
+    }
+
+    const matches = items
+      .map((item, index) => ({ ...item, index, rank: item.searchText === query ? 0 : item.searchText.startsWith(query) ? 1 : item.searchText.includes(query) ? 2 : 3 }))
+      .filter((item) => item.rank < 3)
+      .sort((a, b) => a.rank - b.rank || a.index - b.index)
+      .slice(0, 8);
+
+    if (!matches.length) {
+      closeSuggestions();
+      status.textContent = "Aucune assurance ne correspond à cette recherche.";
+      return;
+    }
+
+    for (const [index, item] of matches.entries()) {
+      const wrapper = document.createElement("li");
+      wrapper.setAttribute("role", "presentation");
+      const option = document.createElement("a");
+      option.id = `${list.id}-option-${index}`;
+      option.href = item.href;
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-selected", "false");
+      option.tabIndex = -1;
+      option.textContent = item.label;
+      wrapper.append(option);
+      list.append(wrapper);
+    }
+
+    list.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    status.textContent = `${matches.length} suggestion${matches.length > 1 ? "s" : ""} disponible${matches.length > 1 ? "s" : ""}.`;
+  }
+
+  function openFirstSuggestion() {
+    const options = list.querySelectorAll("a[role='option']");
+    if (!options.length) return false;
+    const selected = options[activeIndex >= 0 ? activeIndex : 0];
+    window.location.assign(selected.href);
+    return true;
+  }
+
+  input.addEventListener("input", renderSuggestions);
+  input.addEventListener("focus", () => {
+    if (input.value.trim()) renderSuggestions();
+  });
+  input.addEventListener("keydown", (event) => {
+    const options = list.querySelectorAll("a[role='option']");
+    if (event.key === "ArrowDown" && options.length) {
+      event.preventDefault();
+      setActive(activeIndex + 1);
+    } else if (event.key === "ArrowUp" && options.length) {
+      event.preventDefault();
+      setActive(activeIndex < 0 ? options.length - 1 : activeIndex - 1);
+    } else if (event.key === "Escape" && !list.hidden) {
+      event.preventDefault();
+      closeSuggestions();
+    }
+  });
+
+  list.addEventListener("pointerover", (event) => {
+    const option = event.target instanceof Element ? event.target.closest("a[role='option']") : null;
+    if (!option) return;
+    const index = Array.from(list.querySelectorAll("a[role='option']")).indexOf(option);
+    if (index >= 0) setActive(index);
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!input.value.trim()) {
+      input.focus();
+      status.textContent = "Saisissez le nom d’une assurance pour afficher des suggestions.";
+      return;
+    }
+    if (!list.hidden && openFirstSuggestion()) return;
+    renderSuggestions();
+    openFirstSuggestion();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!form.contains(event.target)) closeSuggestions();
+  });
+  document.addEventListener("focusin", (event) => {
+    if (!form.contains(event.target)) closeSuggestions();
+  });
+})();
