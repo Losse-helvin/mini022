@@ -800,4 +800,54 @@ SECTION_VISUALS = {
             "Un formateur et des apprenants examinent ensemble un exercice technique autour d’un établi.",
         ),
     },
+    "/entreprises": {
+        "Le statut est un repère, pas une réponse automatique": (
+            "generated/entreprises-business-status-context.jpg",
+            "Un réparateur de vélos échange avec un conseiller dans son atelier.",
+        ),
+        "Avant de transmettre une demande": (
+            "generated/entreprises-request-preparation.jpg",
+            "Une commerçante et un conseiller préparent un dossier dans une boulangerie.",
+        ),
+    },
+    "/entreprises/micro-entrepreneurs": {
+        "Le régime ne remplace pas la description de l’activité": (
+            "generated/micro-entrepreneur-jewelry-work.jpg",
+            "Une artisane façonne une pièce de bijouterie à son établi.",
+        ),
+        "Comparer sans confondre les besoins": (
+            "generated/micro-entrepreneur-service-call.jpg",
+            "Un électricien indépendant intervient sur un équipement dans une petite boutique.",
+        ),
+    },
+    "/entreprises/creation-entreprise": {
+        "Partir de l’activité et de l’organisation prévues": (
+            "generated/business-creation-workshop-planning.jpg",
+            "Une créatrice mesure les dimensions d’un atelier encore vide avant son aménagement.",
+        ),
+        "Avant de choisir": (
+            "generated/business-creation-shop-setup.jpg",
+            "Une entrepreneuse aménage les étagères et les outils de son nouvel atelier.",
+        ),
+    },
+    "/entreprises/tpe-pme": {
+        "Une entreprise, plusieurs besoins liés entre eux": (
+            "generated/tpe-pme-team-production.jpg",
+            "Une petite équipe coordonne différentes tâches dans un atelier de production alimentaire.",
+        ),
+        "Construire une comparaison pertinente": (
+            "generated/tpe-pme-site-walkthrough.jpg",
+            "Des responsables parcourent les différents espaces d’un atelier et d’un comptoir de vente.",
+        ),
+    },
+    "/entreprises/eti-grandes-entreprises": {
+        "Un besoin qui se construit à l’échelle de l’organisation": (
+            "generated/eti-group-operations-map.jpg",
+            "Une équipe de direction consulte une carte de travail non légendée dans un espace opérationnel.",
+        ),
+        "Points de comparaison à documenter": (
+            "generated/eti-risk-comparison-walkthrough.jpg",
+            "Des responsables visitent différentes zones d’un grand centre de distribution.",
+        ),
+    },
 }
