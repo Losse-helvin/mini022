@@ -701,6 +701,10 @@ SECTION_VISUALS = {
         ),
     },
     "/metiers/hotellerie-restauration/hotel": {
+        "Décrire l’activité telle qu’elle est exercée": (
+            "generated/hotel-room-arrival-service.jpg",
+            "Une employée accompagne une cliente avec une valise dans le couloir de l’hôtel.",
+        ),
         "Les particularités à préciser": (
             "generated/hotel-guest-checkin-service.jpg",
             "Une réceptionniste remet une carte de chambre à un client qui arrive à l’hôtel.",
@@ -754,6 +758,46 @@ SECTION_VISUALS = {
         "Repérer les opérations du commerce en ligne": (
             "generated/ecommerce-parcel-dispatch-flow.jpg",
             "Deux collègues préparent des colis et vérifient les envois dans un espace de stockage.",
+        ),
+    },
+    "/metiers/franchises": {
+        "Décrire l’activité telle qu’elle est exercée": (
+            "generated/franchise-store-opening-team.jpg",
+            "Une équipe prépare l’ouverture d’une boutique et organise les présentoirs.",
+        ),
+        "Points à faire confirmer": (
+            "generated/franchise-format-review.jpg",
+            "Une gérante et un conseiller parcourent un point de vente récemment aménagé.",
+        ),
+    },
+    "/metiers/nettoyage": {
+        "Décrire l’activité telle qu’elle est exercée": (
+            "generated/cleaning-office-floor-care.jpg",
+            "Un agent d’entretien nettoie le sol d’un hall de bureaux avec une autolaveuse.",
+        ),
+        "Points à faire confirmer": (
+            "generated/cleaning-site-scope-check.jpg",
+            "Une responsable et une agente examinent les espaces à entretenir avec leur matériel.",
+        ),
+    },
+    "/metiers/securite": {
+        "Décrire l’activité telle qu’elle est exercée": (
+            "generated/security-site-access-control.jpg",
+            "Une agente de sécurité vérifie l’accès d’un intervenant à un site professionnel.",
+        ),
+        "Points à faire confirmer": (
+            "generated/security-industrial-patrol.jpg",
+            "Un agent effectue une ronde de contrôle le long d’un entrepôt.",
+        ),
+    },
+    "/metiers/formation": {
+        "Décrire l’activité telle qu’elle est exercée": (
+            "generated/training-vocational-workshop.jpg",
+            "Une formatrice montre un geste pratique sur un établi à des adultes en formation.",
+        ),
+        "Points à faire confirmer": (
+            "generated/training-practical-exercise-review.jpg",
+            "Un formateur et des apprenants examinent ensemble un exercice technique autour d’un établi.",
         ),
     },
 }
