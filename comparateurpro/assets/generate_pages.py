@@ -280,7 +280,7 @@ def visitor_copy(page: dict[str, str]) -> str:
         return INFO_COPY[route]["intro"]
 
     fixed = {
-        "/": "Repérez les assurances professionnelles à étudier selon votre activité, vos responsabilités, vos locaux et les personnes concernées.",
+        "/": "Comparez les assurances professionnelles à étudier selon votre activité, vos responsabilités, vos locaux et les personnes à protéger.",
         "/assurances": "Explorez les assurances professionnelles liées à votre activité, vos locaux, vos véhicules, vos responsabilités et votre protection sociale. Découvrez aussi les pistes autour de l’épargne et de la retraite.",
         "/assurances/activite-professionnelle": "Responsabilité civile, locaux, chantiers, véhicules, cyberrisques ou protection juridique : parcourez les protections à étudier selon votre activité.",
         "/assurances/protection-sociale": "Indépendant ou employeur : explorez les solutions de protection sociale individuelle et collective selon votre situation.",
@@ -1124,9 +1124,9 @@ def render_content_sections(page: dict[str, str], pages: list[dict[str, str]], b
         sections.append(f'''<section class="home-orientation" aria-labelledby="home-orientation-heading">
   <p class="section-note">Préparer votre recherche</p>
   <h2 id="home-orientation-heading">Une demande utile commence par votre activité réelle</h2>
-  <p>Avant de comparer, notez les prestations que vous réalisez, les lieux concernés, les personnes impliquées et les biens utilisés. Ces repères aident à décrire un besoin sans supposer qu’une même formule conviendra à toutes les entreprises.</p>
+  <p>Avant de comparer, notez les prestations réalisées, les lieux d’intervention, les personnes impliquées et les biens utilisés. Ces repères vous aident à décrire votre besoin sans présumer qu’une même formule conviendra à toutes les entreprises.</p>
   <ol class="rich-steps">
-    <li><span class="step-number">01</span><span>Décrivez votre activité principale, vos interventions et les changements récents.</span></li>
+    <li><span class="step-number">01</span><span>Décrivez votre activité principale, vos prestations et les changements récents.</span></li>
     <li><span class="step-number">02</span><span>Repérez séparément les responsabilités, les locaux, les équipements, les véhicules et les besoins des personnes.</span></li>
     <li><span class="step-number">03</span><span>Parcourez {route_anchor("/assurances/activite-professionnelle", "les assurances de l’activité professionnelle", current_route=route)} ou les entrées par métier et besoin, puis comparez les conditions écrites avec l’assureur.</span></li>
   </ol>
