@@ -850,4 +850,50 @@ SECTION_VISUALS = {
             "Des responsables visitent différentes zones d’un grand centre de distribution.",
         ),
     },
+    "/besoins": {
+        "Partir de la question qui vous amène": (
+            "generated/besoins-small-business-adviser.jpg",
+            "Un réparateur de vélos échange avec un conseiller dans son atelier.",
+        ),
+        "Avant de transmettre une demande": (
+            "generated/besoins-request-file-preparation.jpg",
+            "Une boulangère rassemble des dossiers vierges à son plan de travail.",
+        ),
+    },
+    "/besoins/changer-assurance-professionnelle": {
+        "Commencer par comprendre le contrat en cours": (
+            "generated/change-insurance-current-contract.jpg",
+            "Une boulangère et une conseillère examinent un dossier dans la boulangerie.",
+        ),
+        "Ce qu’il faut comparer au-delà de la cotisation": (
+            "generated/change-insurance-scope-walkthrough.jpg",
+            "Un dirigeant et une conseillère parcourent une zone de livraison et son utilitaire.",
+        ),
+    },
+    "/besoins/renouvellement-assurance-professionnelle": {
+        "Les points de comparaison": (
+            "generated/renewal-business-change-discussion.jpg",
+            "Une restauratrice présente sa cuisine et ses équipements à une conseillère.",
+        ),
+    },
+    "/besoins/assurance-apres-resiliation": {
+        "Une situation à présenter avec exactitude": (
+            "generated/after-termination-facts-file.jpg",
+            "Un garagiste organise plusieurs dossiers sur son établi.",
+        ),
+        "Exemple : clarifier une date de fin": (
+            "generated/after-termination-date-check.jpg",
+            "Une indépendante compare des dossiers vierges à son bureau.",
+        ),
+    },
+    "/besoins/assurance-multi-etablissements": {
+        "Un même métier, plusieurs réalités de site": (
+            "generated/multi-establishment-site-map.jpg",
+            "Une responsable et ses collègues consultent une carte de sites sans légende.",
+        ),
+        "À confirmer dans les documents": (
+            "generated/multi-establishment-site-walkthrough.jpg",
+            "Une responsable échange avec un collègue entre un espace de vente et un local de stockage.",
+        ),
+    },
 }
