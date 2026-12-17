@@ -404,4 +404,54 @@ SECTION_VISUALS = {
             "Un salarié échange avec une conseillère dans un espace de repos d’entrepôt.",
         ),
     },
+    "/metiers/btp": {
+        "Le chantier, les missions et les responsabilités": (
+            "generated/btp-artisan-site-coordination.jpg",
+            "Un chef de chantier coordonne des artisans près de matériaux sur un chantier de construction.",
+        ),
+        "Assurance décennale : vérifier le cas précis": (
+            "generated/btp-safety-plan-review.jpg",
+            "Un chef de chantier et un artisan examinent un détail de construction à partir d’un plan.",
+        ),
+    },
+    "/metiers/btp/plombier": {
+        "Votre activité réelle guide la recherche": (
+            "generated/plumber-pipe-installation.jpg",
+            "Un plombier resserre un raccord sous un évier en cours de rénovation.",
+        ),
+        "Vérifier les règles propres aux travaux": (
+            "generated/plumber-standards-inspection.jpg",
+            "Un plombier inspecte les raccords d’eau installés dans une pièce technique.",
+        ),
+    },
+    "/metiers/btp/electricien": {
+        "Décrire l’activité telle qu’elle est exercée": (
+            "generated/electrician-site-installation-review.jpg",
+            "Un électricien contrôle le cheminement de gaines dans un local en rénovation.",
+        ),
+        "Assurance décennale et travaux concernés": (
+            "generated/electrician-panel-inspection.jpg",
+            "Un électricien vérifie un tableau de distribution dans un local technique.",
+        ),
+    },
+    "/metiers/btp/macon": {
+        "Décrire l’activité telle qu’elle est exercée": (
+            "generated/mason-brickwork-craft.jpg",
+            "Un maçon pose des briques et vérifie l’alignement d’un mur en construction.",
+        ),
+        "Champ de la garantie décennale": (
+            "generated/mason-structural-work-review.jpg",
+            "Un maçon et un responsable observent un mur maçonné dans un bâtiment en rénovation.",
+        ),
+    },
+    "/metiers/btp/peintre": {
+        "Décrire l’activité telle qu’elle est exercée": (
+            "generated/painter-surface-preparation.jpg",
+            "Une peintre protège une fenêtre et prépare un mur intérieur avant peinture.",
+        ),
+        "Repères sur la responsabilité décennale": (
+            "generated/painter-decennial-interior-work.jpg",
+            "Un peintre examine la finition d’un mur dans un logement rénové.",
+        ),
+    },
 }
