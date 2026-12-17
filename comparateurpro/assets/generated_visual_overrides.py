@@ -5,6 +5,10 @@ under ``comparateurpro/img``. Alt text describes only visible subjects.
 """
 
 HERO_VISUALS = {
+    "/metiers": (
+        "generated/metiers-greenhouse-grower-hero.jpg",
+        "Une professionnelle examine une feuille dans une serre de culture.",
+    ),
     "/metiers/sante-professions-liberales": (
         "generated/professions-sante-clinic-hero.jpg",
         "Une médecin prépare ses instruments dans une salle de consultation avant un rendez-vous.",
@@ -108,12 +112,6 @@ SECTION_VISUALS = {
         "Que cherchez-vous à protéger ?": (
             "generated/home-business-needs.jpg",
             "Deux mécaniciens de vélo examinent un outil dans leur atelier de réparation.",
-        ),
-    },
-    "/assurances": {
-        "Choisir un sujet avant de choisir une formule": (
-            "generated/assurances-workshop-risk-review.jpg",
-            "Un garagiste et un technicien examinent les équipements et le véhicule dans un atelier automobile.",
         ),
     },
     "/assurances/activite-professionnelle": {
@@ -265,9 +263,19 @@ SECTION_VISUALS = {
         ),
     },
     "/assurances": {
+        "Choisir un sujet avant de choisir une formule": (
+            "generated/assurances-activity-garage-review.jpg",
+            "Deux hommes échangent dans un garage où une voiture est stationnée et des ponts élévateurs sont visibles.",
+        ),
         "Distinguer les besoins à examiner": (
             "generated/assurances-business-risk-review.jpg",
             "Une propriétaire de boulangerie examine avec une conseillère l’espace de travail et ses équipements.",
+        ),
+    },
+    "/metiers": {
+        "Les risques se décrivent dans le travail quotidien": (
+            "generated/metiers-bike-repair-daily-work.jpg",
+            "Un mécanicien travaille sur une roue de vélo maintenue sur un pied d’atelier.",
         ),
     },
     "/assurances/cyber": {
