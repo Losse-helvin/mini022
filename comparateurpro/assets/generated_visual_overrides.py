@@ -5,6 +5,10 @@ under ``comparateurpro/img``. Alt text describes only visible subjects.
 """
 
 HERO_VISUALS = {
+    "/metiers/hotellerie-restauration": (
+        "generated/hospitality-reception-hero.jpg",
+        "Une réceptionniste accueille une cliente dans le hall d’un hôtel avec vue sur les espaces d’hébergement.",
+    ),
     "/assurances/multirisque-pro/locaux-professionnels": (
         "generated/professional-premises-hero.jpg",
         "Une entrepreneuse et un gestionnaire visitent un local commercial vide avant sa location.",
@@ -452,6 +456,52 @@ SECTION_VISUALS = {
         "Repères sur la responsabilité décennale": (
             "generated/painter-decennial-interior-work.jpg",
             "Un peintre examine la finition d’un mur dans un logement rénové.",
+        ),
+    },
+    "/metiers/commerces": {
+        "Un commerce se décrit par son activité et son point de vente": (
+            "generated/local-retail-customer-service.jpg",
+            "Une commerçante conseille une cliente dans une boutique d’objets pour la maison.",
+        ),
+        "Points de vigilance": (
+            "generated/local-retail-opening-checklist.jpg",
+            "Une commerçante prépare sa boutique et vérifie l’accès et la circulation avant l’ouverture.",
+        ),
+    },
+    "/metiers/commerces/boulangerie": {
+        "Décrire l’activité telle qu’elle est exercée": (
+            "generated/bakery-dough-preparation.jpg",
+            "Une boulangère façonne une pâte sur un plan de travail au fournil.",
+        ),
+        "Conditions professionnelles et hygiène": (
+            "generated/bakery-oven-batch-check.jpg",
+            "Un boulanger vérifie une fournée près du four professionnel.",
+        ),
+    },
+    "/metiers/commerces/commerce-alimentaire": {
+        "Décrire l’activité telle qu’elle est exercée": (
+            "generated/food-shop-cold-case-stock.jpg",
+            "Un épicier réapprovisionne une vitrine réfrigérée avec des produits frais.",
+        ),
+        "Règles pour certaines denrées d’origine animale": (
+            "generated/food-shop-hygiene-preparation.jpg",
+            "Une employée prépare des légumes sur un plan de travail propre dans l’arrière-boutique.",
+        ),
+    },
+    "/metiers/hotellerie-restauration/hotel": {
+        "Décrire l’activité telle qu’elle est exercée": (
+            "generated/hotel-room-turnover.jpg",
+            "Une employée prépare une chambre d’hôtel entre deux séjours.",
+        ),
+    },
+    "/metiers/hotellerie-restauration/restaurant": {
+        "Décrire l’activité telle qu’elle est exercée": (
+            "generated/restaurant-service-coordination.jpg",
+            "Un responsable coordonne le service avec deux employés dans la salle d’un restaurant.",
+        ),
+        "Points à faire confirmer": (
+            "generated/restaurant-kitchen-plating.jpg",
+            "Deux membres d’une équipe dressent des assiettes au passe d’une cuisine professionnelle.",
         ),
     },
 }
