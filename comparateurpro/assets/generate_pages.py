@@ -573,7 +573,23 @@ def render_menu_template(family: str, item: dict, menu_index: int, current_route
 </template>'''
 
 
-def render_header(tree: dict, current_route: str) -> str:
+def render_search_index(pages: list[dict[str, str]], current_route: str) -> str:
+    entries = []
+    for page in pages:
+        route = page["url_proposee"]
+        label = page_label(page) or route
+        levels = [page.get(f"niveau_{n}", "") for n in range(1, 5) if page.get(f"niveau_{n}")]
+        context = levels[-2] if len(levels) > 1 else ""
+        search_terms = " ".join([label, *levels, route])
+        entries.append(
+            f'    <a href="{esc(index_href(route, current_route))}" '
+            f'data-search-text="{esc(search_terms)}" '
+            f'data-search-context="{esc(context)}">{esc(label)}</a>'
+        )
+    return '<template id="site-search-index">\n' + "\n".join(entries) + "\n</template>"
+
+
+def render_header(tree: dict, current_route: str, pages: list[dict[str, str]]) -> str:
     nav = []
     templates = []
     for menu_index, family in enumerate(NAV_ORDER, start=1):
@@ -597,15 +613,15 @@ def render_header(tree: dict, current_route: str) -> str:
   <div class="header-inner">
     <div class="header-brand-search">
       <a class="brand" href="{esc(index_href('/', current_route))}" aria-label="Comparateur Pro — accueil"><img src="{{ASSET_PREFIX}}img/black_logo_comparateurpro-p-1080.png" alt="Comparateur Pro" width="240" height="52"></a>
-      <form class="insurance-search" role="search" aria-label="Rechercher une assurance">
-        <label class="visually-hidden" for="insurance-search-input">Rechercher parmi les assurances proposées</label>
+      <form class="insurance-search" role="search" aria-label="Rechercher dans les pages du site">
+        <label class="visually-hidden" for="insurance-search-input">Rechercher parmi les pages du site</label>
         <div class="insurance-search-field">
-          <input id="insurance-search-input" type="search" role="combobox" placeholder="Rechercher une assurance" autocomplete="off" aria-autocomplete="list" aria-controls="insurance-search-results" aria-expanded="false" aria-describedby="insurance-search-status">
-          <button class="insurance-search-submit" type="submit" aria-label="Ouvrir la première assurance suggérée">
+          <input id="insurance-search-input" type="search" role="combobox" placeholder="Rechercher sur le site" autocomplete="off" aria-autocomplete="list" aria-controls="insurance-search-results" aria-expanded="false" aria-describedby="insurance-search-status">
+          <button class="insurance-search-submit" type="submit" aria-label="Ouvrir le premier résultat">
             <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg>
           </button>
         </div>
-        <ul class="insurance-search-results" id="insurance-search-results" role="listbox" aria-label="Assurances suggérées" hidden></ul>
+        <ul class="insurance-search-results" id="insurance-search-results" role="listbox" aria-label="Pages suggérées" hidden></ul>
         <p class="visually-hidden insurance-search-status" id="insurance-search-status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -616,6 +632,7 @@ def render_header(tree: dict, current_route: str) -> str:
   </div>
   <div class="mega-menu" id="site-navigation-panel" role="region" aria-label="Navigation secondaire" hidden></div>
 {chr(10).join(templates)}
+{render_search_index(pages, current_route)}
 </header>'''
 
 def render_footer(tree: dict, current_route: str) -> str:
@@ -1358,7 +1375,7 @@ def page_html(page: dict[str, str], pages: list[dict[str, str]], tree: dict, by_
   <script src="{asset_prefix}script.js" defer></script>
 </head>
 <body class="{body_class}">
-{render_header(tree, route).replace('{ASSET_PREFIX}', asset_prefix)}
+{render_header(tree, route, pages).replace('{ASSET_PREFIX}', asset_prefix)}
 <main id="contenu">
   {render_breadcrumb(page, by_levels, route)}
   <article data-source-row="{esc(page.get('source_row', ''))}" data-page-type="{esc(page.get('type_page', ''))}">
