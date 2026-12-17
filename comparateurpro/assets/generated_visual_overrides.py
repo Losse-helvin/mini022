@@ -17,6 +17,14 @@ HERO_VISUALS = {
         "generated/wholesale-b2b-depot-hero.jpg",
         "Un préparateur vérifie une palette de marchandises B2B dans un dépôt de distribution.",
     ),
+    "/metiers/immobilier": (
+        "generated/immobilier-professional-building-hero.jpg",
+        "Une agente immobilière et ses clients visitent un immeuble commercial en ville.",
+    ),
+    "/metiers/immobilier/syndics-gestionnaires": (
+        "generated/syndic-common-area-hero.jpg",
+        "Un gestionnaire de copropriété et un prestataire inspectent le hall et l’escalier d’un immeuble.",
+    ),
     "/metiers/services-conseil": (
         "generated/services-conseil-project-workshop-hero.jpg",
         "Une consultante et un client examinent un schéma de travail dans un atelier de projet.",
@@ -706,6 +714,46 @@ SECTION_VISUALS = {
         "Questions utiles aux assureurs": (
             "generated/industry-insurer-site-questions.jpg",
             "Un responsable et un technicien discutent du fonctionnement d’une machine dans l’atelier.",
+        ),
+    },
+    "/metiers/immobilier": {
+        "Situer les activités exercées": (
+            "generated/immobilier-business-use-assessment.jpg",
+            "Une agente et un commerçant parcourent un local commercial vacant pour en examiner les espaces.",
+        ),
+    },
+    "/metiers/immobilier/syndics-gestionnaires": {
+        "Séparer les périmètres à vérifier": (
+            "generated/syndic-building-systems-review.jpg",
+            "Une gestionnaire et un technicien inspectent les installations communes d’un immeuble.",
+        ),
+    },
+    "/metiers/associations": {
+        "Préparer les informations de l’association": (
+            "generated/association-event-setup.jpg",
+            "Des bénévoles installent les tables et les chaises d’un événement dans une salle commune.",
+        ),
+    },
+    "/metiers/agriculture": {
+        "Faire l’inventaire des activités et des biens": (
+            "generated/agriculture-greenhouse-crop-work.jpg",
+            "Un maraîcher examine les plants de tomates dans une serre de production.",
+        ),
+    },
+    "/metiers/garages-automobile": {
+        "Établir le périmètre des activités du garage": (
+            "generated/garage-car-inspection.jpg",
+            "Un mécanicien examine le dessous d’une voiture levée sur un pont d’atelier.",
+        ),
+    },
+    "/metiers/e-commerce": {
+        "Une commande passe par plusieurs maillons": (
+            "generated/ecommerce-order-packing-hero.jpg",
+            "Une vendeuse emballe une pièce en céramique avec des matériaux de protection dans son atelier.",
+        ),
+        "Repérer les opérations du commerce en ligne": (
+            "generated/ecommerce-parcel-dispatch-flow.jpg",
+            "Deux collègues préparent des colis et vérifient les envois dans un espace de stockage.",
         ),
     },
 }
