@@ -96,10 +96,106 @@ HERO_VISUALS = {
 }
 
 SECTION_VISUALS = {
+    "/conseils/glossaire": {
+        "Lire les termes dans leur contexte": (
+            "generated/conseils-glossary-context.svg",
+            "Un document illustré est examiné à la loupe à côté d’un livre ouvert.",
+        ),
+        "Comment vérifier un terme": (
+            "generated/conseils-glossary-verification.svg",
+            "Un livre, un bouclier, une horloge et une bulle de dialogue représentent des points à vérifier.",
+        ),
+    },
+    "/contact": {
+        "Choisir la démarche correspondant à votre besoin": (
+            "generated/contact-welcome-service-conversation.jpg",
+            "Un professionnel échange avec une conseillère à un comptoir d’accueil.",
+        ),
+    },
+    "/assistance": {
+        "Choisir l’interlocuteur selon votre demande": (
+            "generated/assistance-help-routing.svg",
+            "Quatre pictogrammes représentent des catégories de demandes et de documents.",
+        ),
+    },
+    "/assistance/attestations-contrats": {
+        "Les documents sont délivrés par l’organisme qui gère le contrat": (
+            "generated/assistance-contract-document-retrieval.jpg",
+            "Une personne recherche un dossier vierge dans un classeur de bureau.",
+        ),
+    },
+    "/assistance/nous-contacter": {
+        "Contacter le bon interlocuteur": (
+            "generated/assistance-contact-routing.svg",
+            "Un pictogramme de bâtiment et un document sont reliés par un repère de séparation.",
+        ),
+        "Préparer votre prise de contact": (
+            "generated/assistance-contact-preparation.svg",
+            "Un dossier, une personne et un cadenas illustrent la préparation d’une prise de contact.",
+        ),
+    },
+    "/informations": {
+        "Comprendre le service et ses limites": (
+            "generated/informations-neutral-reference-binder.jpg",
+            "Des classeurs ouverts et vierges sont disposés sur un bureau.",
+        ),
+    },
+    "/informations/qui-sommes-nous": {
+        "Un service d’orientation et de mise en relation": (
+            "generated/information-service-roles.svg",
+            "Des pictogrammes distincts représentent une personne, un organisme et un bâtiment.",
+        ),
+    },
+    "/informations/fonctionnement": {
+        "Les grandes étapes d’une demande": (
+            "generated/information-request-steps.svg",
+            "Quatre pictogrammes reliés représentent une demande et son parcours de transmission.",
+        ),
+    },
+    "/informations/partenaires-transparence": {
+        "Les offres et contrats relèvent des assureurs": (
+            "generated/information-partner-roles.svg",
+            "Deux pictogrammes de bâtiments différents sont présentés côte à côte.",
+        ),
+    },
+    "/informations/mentions-legales": {
+        "Les mentions doivent refléter l’éditeur réel": (
+            "generated/information-legal-fields.svg",
+            "Trois fiches à compléter représentent des rubriques d’information distinctes.",
+        ),
+    },
+    "/informations/confidentialite": {
+        "Décrire les traitements réellement effectués": (
+            "generated/information-data-treatment.svg",
+            "Un dossier, une horloge, un cadenas, des personnes et une cible sont reliés dans un schéma.",
+        ),
+    },
+    "/informations/cookies": {
+        "Une page cookies doit refléter les outils réellement installés": (
+            "generated/information-cookie-audit.svg",
+            "Un pictogramme de cookie et une loupe illustrent l’examen des traceurs.",
+        ),
+    },
+    "/informations/reclamations": {
+        "La réclamation dépend du sujet concerné": (
+            "generated/information-complaint-routing.svg",
+            "Une personne est reliée à deux pictogrammes distincts de prise en charge.",
+        ),
+    },
+    "/informations/accessibilite": {
+        "Décrire l’accessibilité à partir d’un audit réel": (
+            "generated/information-accessibility-audit.svg",
+            "Un curseur et un clavier sont représentés devant un écran lors d’une vérification.",
+        ),
+        "Vérifications utiles sur les parcours": (
+            "generated/information-accessibility-checks.svg",
+            "Un clavier, un curseur et une liste illustrent des vérifications de parcours.",
+        ),
+    },
     "/assurances/rc-pro": {
         "L’activité réelle compte plus que son intitulé": (
-            "generated/rc-pro-activite-reelle.jpg",
-            "Deux professionnels visitent et vérifient un local commercial en activité.",
+            "generated/rc-pro-client-site-service.jpg",
+            "Un technicien informatique vérifie une installation chez un client dans un espace de travail en activité.",
         ),
     },
     "/assurances/rc-pro/rc-exploitation": {
@@ -995,3 +1091,54 @@ SECTION_VISUALS = {
         ),
     },
 }
+
+# Reviewed legacy assets retained from the orphan-file audit and matched to
+# the existing section that best reflects each visible scene.
+SECTION_VISUALS.update({
+    "/assurances/construction/dommages-ouvrage": {
+        "Examiner le projet avant son démarrage": (
+            "assurances/dommages-ouvrage-projet.jpg",
+            "Deux professionnels examinent des plans d’un projet autour d’une table.",
+        ),
+    },
+    "/assurances/multirisque-pro/locaux-professionnels/pno-professionnel": {
+        "Les éléments à décrire": (
+            "generated/pno-building-condition-inspection.jpg",
+            "Un professionnel inspecte l’état d’un local vacant.",
+        ),
+        "Distinguer le bâtiment des biens utilisés par le locataire": (
+            "assurances/pno-proprietaire-bailleur.jpg",
+            "Deux professionnels parcourent un local commercial vacant.",
+        ),
+    },
+    "/metiers/hotellerie-restauration/hotel": {
+        "Décrire l’activité telle qu’elle est exercée": (
+            "generated/hotel-room-turnover.jpg",
+            "Une employée prépare une chambre d’hôtel.",
+        ),
+    },
+    "/assurances/multirisque-pro/materiel-marchandises": {
+        "Les biens peuvent changer de lieu au fil d’une journée": (
+            "generated/materiel-transport-client.jpg",
+            "Un technicien range du matériel dans un véhicule utilitaire.",
+        ),
+    },
+    "/assurances/multirisque-pro": {
+        "Construire l’inventaire des besoins": (
+            "generated/multirisque-inventory-workshop.jpg",
+            "Un artisan utilise une machine dans son atelier de menuiserie.",
+        ),
+    },
+    "/assurances/rc-pro/rc-exploitation": {
+        "Les situations à décrire ne se limitent pas au chantier": (
+            "generated/rc-exploitation-client-premises.jpg",
+            "Des professionnels échangent dans les locaux d’un client lors d’une réception.",
+        ),
+    },
+    "/metiers/commerces": {
+        "Un commerce se décrit par son activité et son point de vente": (
+            "metiers/commerce-boulangerie.jpg",
+            "Deux professionnelles organisent la préparation dans une boulangerie.",
+        ),
+    },
+})
