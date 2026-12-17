@@ -168,7 +168,7 @@
   if (requestedTrigger) openPanel(requestedTrigger);
 })();
 
-// Search the insurance routes already listed in the first, sitemap-backed navigation panel.
+// Search every route exported by the site's page inventory.
 (() => {
   "use strict";
 
@@ -176,8 +176,8 @@
   const input = form?.querySelector("input[type='search']");
   const list = form?.querySelector(".insurance-search-results");
   const status = form?.querySelector(".insurance-search-status");
-  const menuTemplate = document.getElementById("site-navigation-template-1");
-  if (!form || !input || !list || !status || !(menuTemplate instanceof HTMLTemplateElement)) return;
+  const searchTemplate = document.getElementById("site-search-index");
+  if (!form || !input || !list || !status || !(searchTemplate instanceof HTMLTemplateElement)) return;
 
   const normalize = (value) => value
     .normalize("NFD")
@@ -187,12 +187,16 @@
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
-  const items = Array.from(menuTemplate.content.querySelectorAll(
-    ".menu-group-title, .menu-leaf-link, .menu-feature-link"
-  )).map((link) => {
+  const items = Array.from(searchTemplate.content.querySelectorAll("a[href]")).map((link) => {
     const label = link.textContent.trim().replace(/\s+/g, " ");
     const href = link.getAttribute("href");
-    return { label, href, searchText: normalize(`${label} ${href || ""}`) };
+    const context = link.dataset.searchContext || "";
+    return {
+      label,
+      context,
+      href,
+      searchText: normalize(link.dataset.searchText || `${label} ${href || ""}`),
+    };
   }).filter((item, index, all) => item.label && item.href && all.findIndex((candidate) => candidate.href === item.href) === index);
 
   let activeIndex = -1;
@@ -236,7 +240,7 @@
 
     if (!matches.length) {
       closeSuggestions();
-      status.textContent = "Aucune assurance ne correspond à cette recherche.";
+      status.textContent = "Aucune page ne correspond à cette recherche.";
       return;
     }
 
@@ -248,8 +252,18 @@
       option.href = item.href;
       option.setAttribute("role", "option");
       option.setAttribute("aria-selected", "false");
+      option.setAttribute("aria-label", item.context ? `${item.label} — ${item.context}` : item.label);
       option.tabIndex = -1;
-      option.textContent = item.label;
+      const title = document.createElement("span");
+      title.className = "insurance-search-result-title";
+      title.textContent = item.label;
+      option.append(title);
+      if (item.context) {
+        const context = document.createElement("span");
+        context.className = "insurance-search-result-context";
+        context.textContent = item.context;
+        option.append(context);
+      }
       wrapper.append(option);
       list.append(wrapper);
     }
@@ -296,7 +310,7 @@
     event.preventDefault();
     if (!input.value.trim()) {
       input.focus();
-      status.textContent = "Saisissez le nom d’une assurance pour afficher des suggestions.";
+      status.textContent = "Saisissez un terme pour afficher des suggestions.";
       return;
     }
     if (!list.hidden && openFirstSuggestion()) return;
