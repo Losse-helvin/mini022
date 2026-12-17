@@ -942,4 +942,48 @@ SECTION_VISUALS = {
             "Un réparateur de vélos appelle depuis l’atelier tout en prenant une note.",
         ),
     },
+    "/conseils": {
+        "Des repères pour poser les bonnes questions": (
+            "generated/conseils-questions-workshop.jpg",
+            "Deux professionnels échangent devant une imprimante grand format dans un atelier d’impression.",
+        ),
+        "À garder en tête": (
+            "generated/conseils-business-routine-review.jpg",
+            "Deux membres d’une petite équipe parcourent une laverie équipée de machines professionnelles.",
+        ),
+    },
+    "/conseils/rc-pro-ou-multirisque": {
+        "Deux questions différentes à poser": (
+            "generated/multirisque-shop-inventory-walkthrough.jpg",
+            "Un commerçant et une collègue parcourent les rayons d’une épicerie avec un carnet.",
+        ),
+        "Comparer à garanties et conditions équivalentes": (
+            "generated/rcpro-client-equipment-service.jpg",
+            "Un réparateur examine un équipement professionnel pendant qu’une cliente observe.",
+        ),
+    },
+    "/contact/devis": {
+        "Un devis dépend de l’assurance recherchée": (
+            "generated/contact-devis-workscope-notes.jpg",
+            "Un artisan note des éléments dans un carnet ouvert sur son établi.",
+        ),
+    },
+    "/contact/diagnostic-assurances": {
+        "Les étapes de préparation": (
+            "generated/contact-diagnostic-site-walkthrough.jpg",
+            "Deux professionnels échangent dans les rayons d’un commerce, l’un tenant un carnet.",
+        ),
+    },
+    "/assistance/suivi-demande": {
+        "Après l’envoi, se référer aux informations reçues": (
+            "generated/assistance-request-followup-email.jpg",
+            "Un professionnel consulte son ordinateur devant des documents posés sur un bureau.",
+        ),
+    },
+    "/assistance/qui-contacter-sinistre": {
+        "Préparer les échanges avec l’assureur": (
+            "generated/assistance-minor-water-damage-report.jpg",
+            "Une commerçante photographie une petite trace d’humidité sous un évier pendant qu’un plombier l’examine.",
+        ),
+    },
 }
