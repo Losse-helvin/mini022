@@ -73,6 +73,10 @@ HERO_VISUALS = {
         "generated/professionnel-sante-cabinet.jpg",
         "Une médecin prépare son cabinet de consultation et vérifie son stéthoscope et son tensiomètre.",
     ),
+    "/assurances/construction/dommages-ouvrage": (
+        "generated/dommages-ouvrage-building-inspection.jpg",
+        "Un maître d’ouvrage et un professionnel inspectent les finitions d’une maison en construction.",
+    ),
 }
 
 SECTION_VISUALS = {
@@ -156,6 +160,12 @@ SECTION_VISUALS = {
             "Un gestionnaire vérifie les fenêtres et les équipements fixes d’un local commercial vacant.",
         ),
     },
+    "/assurances/construction": {
+        "Trois sujets à ne pas confondre": (
+            "generated/construction-project-coordination.jpg",
+            "Un chef de chantier et un artisan coordonnent leurs travaux sur un bâtiment en rénovation.",
+        ),
+    },
     "/assurances/construction/decennale": {
         "Décrire ce qui est réellement exécuté sur le chantier": (
             "generated/decennale-masonry-work.jpg",
@@ -166,10 +176,20 @@ SECTION_VISUALS = {
             "Un artisan et un responsable de chantier examinent les travaux réalisés dans un bâtiment en rénovation.",
         ),
     },
+    "/assurances/construction/dommages-ouvrage": {
+        "Les éléments à décrire": (
+            "generated/dommages-ouvrage-project-readiness.jpg",
+            "Un maître d’ouvrage et une architecte situent un projet de maison avant le début des travaux.",
+        ),
+    },
     "/assurances/construction/tous-risques-chantier": {
         "Situer les biens dans le déroulement des travaux": (
             "generated/construction-site-materials-staging.jpg",
             "Une équipe organise et protège des matériaux avant la prochaine étape d’un chantier.",
+        ),
+        "Les éléments à décrire": (
+            "generated/chantier-materials-protection.jpg",
+            "Des ouvriers couvrent et sécurisent des matériaux et des outils sur un chantier organisé.",
         ),
     },
     "/assurances/vehicules-pro": {
@@ -186,6 +206,12 @@ SECTION_VISUALS = {
         "Un parc regroupe des usages différents": (
             "generated/fleet-automobile-depot.jpg",
             "Un gestionnaire coordonne plusieurs voitures et utilitaires dans un dépôt professionnel.",
+        ),
+    },
+    "/assurances/vehicules-pro/auto-utilitaire": {
+        "Les éléments à décrire": (
+            "generated/fleet-vehicle-inspection.jpg",
+            "Une mécanicienne et un conducteur vérifient un véhicule utilitaire sur un pont d’atelier.",
         ),
     },
     "/assurances/vehicules-pro/marchandises-transportees": {
@@ -220,8 +246,14 @@ SECTION_VISUALS = {
     },
     "/assurances": {
         "Distinguer les besoins à examiner": (
-            "generated/assurances-business-risk-context.jpg",
-            "Un propriétaire et un collègue observent les machines et l’espace d’un atelier de métallurgie.",
+            "generated/assurances-business-risk-review.jpg",
+            "Une propriétaire de boulangerie examine avec une conseillère l’espace de travail et ses équipements.",
+        ),
+    },
+    "/assurances/cyber": {
+        "Cartographier les outils et les opérations critiques": (
+            "generated/cyber-backup-small-business.jpg",
+            "Deux collègues vérifient un support de sauvegarde et un équipement réseau dans un bureau.",
         ),
     },
     "/assurances/rc-pro": {
@@ -229,11 +261,19 @@ SECTION_VISUALS = {
             "generated/rc-pro-print-shop-service.jpg",
             "Un technicien intervient sur une imprimante grand format dans l’atelier d’un client.",
         ),
+        "L’activité réelle compte plus que son intitulé": (
+            "generated/rc-pro-client-site-service.jpg",
+            "Un technicien informatique vérifie une installation chez un client dans un espace de travail en activité.",
+        ),
     },
     "/assurances/rc-pro/rc-exploitation": {
         "Les éléments à décrire": (
             "generated/rc-exploitation-client-repair.jpg",
             "Un électricien vérifie un luminaire dans une boutique pendant que la propriétaire observe.",
+        ),
+        "Les situations à décrire ne se limitent pas au chantier": (
+            "generated/rc-exploitation-maintenance-visit.jpg",
+            "Un professionnel vérifie une unité de ventilation lors d’une visite de maintenance chez un client.",
         ),
     },
     "/assurances/rc-pro/rc-dirigeants": {
@@ -252,6 +292,10 @@ SECTION_VISUALS = {
         "Des risques différents dans une même activité": (
             "generated/multirisque-florist-workplace.jpg",
             "Une fleuriste et son assistante préparent des bouquets entre la boutique, l’établi et la vitrine froide.",
+        ),
+        "Construire l’inventaire des besoins": (
+            "generated/multirisque-business-inventory.jpg",
+            "Une restauratrice parcourt sa salle et ses équipements avant l’ouverture.",
         ),
     },
     "/assurances/multirisque-pro/materiel-marchandises": {
@@ -276,6 +320,10 @@ SECTION_VISUALS = {
         "Distinguer le bâtiment des biens utilisés par le locataire": (
             "generated/pno-building-tenant-fixtures.jpg",
             "Un propriétaire montre les éléments fixes d’un local à un locataire qui examine des rayonnages mobiles.",
+        ),
+        "Les éléments à décrire": (
+            "generated/pno-commercial-premises-inspection.jpg",
+            "Un propriétaire et un gestionnaire visitent un local commercial vide entre deux locations.",
         ),
     },
     "/assurances/protection-juridique": {
@@ -322,6 +370,10 @@ SECTION_VISUALS = {
         "Comparer à partir des remboursements écrits": (
             "generated/sante-independants-clinic-visit.jpg",
             "Un travailleur indépendant échange avec une praticienne dans une salle de consultation.",
+        ),
+        "Les éléments à décrire": (
+            "generated/sante-independants-practitioner-discussion.jpg",
+            "Une travailleuse indépendante échange avec une professionnelle de santé dans un espace de consultation.",
         ),
     },
     "/assurances/sante-prevoyance/prevoyance-independants": {
