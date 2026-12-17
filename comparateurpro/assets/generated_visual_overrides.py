@@ -5,6 +5,14 @@ under ``comparateurpro/img``. Alt text describes only visible subjects.
 """
 
 HERO_VISUALS = {
+    "/metiers/sante-professions-liberales": (
+        "generated/professions-sante-clinic-hero.jpg",
+        "Une médecin prépare ses instruments dans une salle de consultation avant un rendez-vous.",
+    ),
+    "/metiers/sante-professions-liberales/droit-chiffre": (
+        "generated/droit-chiffre-accounting-advice-hero.jpg",
+        "Une comptable indépendante échange avec le dirigeant d’une entreprise dans un bureau attenant à l’atelier.",
+    ),
     "/metiers/services-conseil": (
         "generated/services-conseil-project-workshop-hero.jpg",
         "Une consultante et un client examinent un schéma de travail dans un atelier de projet.",
@@ -546,6 +554,44 @@ SECTION_VISUALS = {
         "Points à faire confirmer": (
             "generated/agency-campaign-production.jpg",
             "Une photographe et un directeur artistique préparent une prise de vue en studio.",
+        ),
+    },
+    "/metiers/sante-professions-liberales": {
+        "Distinguer les familles de sujets": (
+            "generated/professions-sante-care-pathways.jpg",
+            "Une infirmière et un médecin préparent ensemble une salle de consultation.",
+        ),
+    },
+    "/metiers/sante-professions-liberales/professionnels-sante": {
+        "Quelles informations préciser ?": (
+            "generated/professionnel-sante-consultation-setup.jpg",
+            "Une infirmière prépare une salle d’examen et dispose les outils de consultation.",
+        ),
+    },
+    "/metiers/sante-professions-liberales/droit-chiffre": {
+        "Distinguer les sujets à examiner": (
+            "generated/droit-chiffre-legal-consultation.jpg",
+            "Une juriste échange avec un client dans un bureau professionnel.",
+        ),
+    },
+    "/metiers/artisanat": {
+        "Décrire l’activité telle qu’elle est exercée": (
+            "generated/artisan-ceramics-wheel.jpg",
+            "Un céramiste façonne un récipient sur un tour dans son atelier.",
+        ),
+        "Points à faire confirmer": (
+            "generated/artisan-leatherwork-stitching.jpg",
+            "Une artisane coud un accessoire en cuir à son établi.",
+        ),
+    },
+    "/metiers/artisanat/coiffure-esthetique": {
+        "Décrire l’activité telle qu’elle est exercée": (
+            "generated/coiffure-salon-cutting.jpg",
+            "Une coiffeuse coupe les cheveux d’une cliente dans un salon.",
+        ),
+        "Points à faire confirmer": (
+            "generated/esthetique-skincare-treatment.jpg",
+            "Une esthéticienne effectue un soin des mains dans son institut.",
         ),
     },
 }
