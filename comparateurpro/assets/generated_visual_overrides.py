@@ -883,7 +883,7 @@ SECTION_VISUALS = {
         ),
         "Exemple : clarifier une date de fin": (
             "generated/after-termination-date-check.jpg",
-            "Une indépendante compare des dossiers vierges à son bureau.",
+            "Une indépendante consulte un calendrier papier ouvert à côté d’un dossier fermé.",
         ),
     },
     "/besoins/assurance-multi-etablissements": {
