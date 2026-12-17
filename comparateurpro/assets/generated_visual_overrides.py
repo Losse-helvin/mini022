@@ -917,7 +917,7 @@ SECTION_VISUALS = {
         ),
         "Checklist avant de comparer le coût": (
             "generated/insurance-price-landscaping-kit.jpg",
-            "Un paysagiste indépendant vérifie ses outils et son véhicule de travail avant un chantier.",
+            "Un paysagiste inspecte une tondeuse à gazon stationnée devant son utilitaire.",
         ),
     },
     "/conseils/prevention-risques": {
