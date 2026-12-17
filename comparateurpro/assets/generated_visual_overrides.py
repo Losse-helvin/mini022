@@ -871,6 +871,10 @@ SECTION_VISUALS = {
         ),
     },
     "/besoins/renouvellement-assurance-professionnelle": {
+        "Préparer l’échéance": (
+            "generated/renewal-deadline-calendar-review.jpg",
+            "Un chauffagiste indépendant consulte un calendrier papier dans son atelier.",
+        ),
         "Les points de comparaison": (
             "generated/renewal-business-change-discussion.jpg",
             "Une restauratrice présente sa cuisine et ses équipements à une conseillère.",
@@ -894,6 +898,48 @@ SECTION_VISUALS = {
         "À confirmer dans les documents": (
             "generated/multi-establishment-site-walkthrough.jpg",
             "Une responsable échange avec un collègue entre un espace de vente et un local de stockage.",
+        ),
+    },
+    "/conseils/assurances-obligatoires": {
+        "L’obligation dépend des activités réellement exercées": (
+            "generated/mandatory-insurance-work-activity.jpg",
+            "Un cuisinier vérifie la mise en place de sa cuisine professionnelle avant le service.",
+        ),
+        "Ne pas confondre obligation et niveau de protection": (
+            "generated/mandatory-cover-worksite-scope.jpg",
+            "Un installateur et un responsable parcourent un chantier d’aménagement en cours.",
+        ),
+    },
+    "/conseils/prix-assurance-pro": {
+        "Il n’existe pas de prix unique": (
+            "generated/insurance-price-workshop-factors.jpg",
+            "Un menuisier et une conseillère examinent les machines et l’espace de son atelier.",
+        ),
+        "Checklist avant de comparer le coût": (
+            "generated/insurance-price-landscaping-kit.jpg",
+            "Un paysagiste indépendant vérifie ses outils et son véhicule de travail avant un chantier.",
+        ),
+    },
+    "/conseils/prevention-risques": {
+        "La prévention commence par les situations de travail": (
+            "generated/prevention-machine-guard-check.jpg",
+            "Un responsable et une technicienne vérifient le carter de protection d’une machine.",
+        ),
+        "Vérifier la démarche et les obligations": (
+            "generated/prevention-retail-exit-route.jpg",
+            "Une responsable et un spécialiste vérifient que l’allée d’une réserve reste dégagée.",
+        ),
+    },
+    "/conseils/faq": {
+        "Des réponses générales, à rapprocher de votre contrat": (
+            "generated/advice-faq-client-question.jpg",
+            "Un photographe indépendant pose une question à une conseillère dans son studio.",
+        ),
+    },
+    "/contact/rappel": {
+        "Vérifier les modalités du parcours": (
+            "generated/contact-call-business-owner.jpg",
+            "Un réparateur de vélos appelle depuis l’atelier tout en prenant une note.",
         ),
     },
 }
